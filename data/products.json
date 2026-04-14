@@ -1,0 +1,120 @@
+{
+  "categories": [
+    {
+      "id": "light-roast",
+      "name": "浅烘焙",
+      "nameEn": "Light Roast",
+      "sortOrder": 1
+    },
+    {
+      "id": "medium-roast",
+      "name": "中烘焙",
+      "nameEn": "Medium Roast",
+      "sortOrder": 2
+    },
+    {
+      "id": "dark-blend",
+      "name": "深烘焙/拼配",
+      "nameEn": "Dark/Blend",
+      "sortOrder": 3
+    }
+  ],
+  "products": [
+    {
+      "slug": "yirgacheffe",
+      "name": "埃塞俄比亚 耶加雪菲（水洗）",
+      "intro": "经典的耶加雪菲，干净透亮，像在喝一杯柑橘花茶。",
+      "price": 88,
+      "spec": "200g/袋",
+      "origin": "埃塞俄比亚 盖德奥产区",
+      "flavor": ["茉莉花", "柠檬柑橘", "伯爵红茶"],
+      "categoryId": "light-roast",
+      "image": "/images/beans/bean-01-yirgacheffe.png",
+      "sortOrder": 1
+    },
+    {
+      "slug": "kenya-aa",
+      "name": "肯尼亚 AA（水洗）",
+      "intro": "强劲的乌梅与圣女果酸质，果汁感爆棚。",
+      "price": 95,
+      "spec": "200g/袋",
+      "origin": "肯尼亚 涅里产区",
+      "flavor": ["乌梅", "黑布林", "圣女果", "黄糖"],
+      "categoryId": "light-roast",
+      "image": "/images/beans/bean-02-kenya-aa.png",
+      "sortOrder": 2
+    },
+    {
+      "slug": "colombia-anaerobic",
+      "name": "哥伦比亚 厌氧特殊处理",
+      "intro": "令人惊艳的特殊发酵工艺，带着浓郁的热带水果酒香。",
+      "price": 128,
+      "spec": "100g/袋",
+      "origin": "哥伦比亚 考卡山谷",
+      "flavor": ["朗姆酒", "百香果", "菠萝蜜"],
+      "categoryId": "light-roast",
+      "image": "/images/beans/bean-03-colombia.png",
+      "sortOrder": 3
+    },
+    {
+      "slug": "costarica-tarrazu",
+      "name": "哥斯达黎加 塔拉珠（红蜜处理）",
+      "intro": "甜感极佳，像在吃一块带有果实酸甜的坚果牛轧糖。",
+      "price": 90,
+      "spec": "200g/袋",
+      "origin": "哥斯达黎加 塔拉珠产区",
+      "flavor": ["红色浆果", "榛果", "蜂蜜甜"],
+      "categoryId": "medium-roast",
+      "image": "/images/beans/bean-04-costarica.png",
+      "sortOrder": 4
+    },
+    {
+      "slug": "guatemala-antigua",
+      "name": "危地马拉 安提瓜（水洗）",
+      "intro": "优雅的烟熏感与巧克力余韵，手冲爱好者的日常口粮。",
+      "price": 78,
+      "spec": "200g/袋",
+      "origin": "危地马拉 安提瓜产区",
+      "flavor": ["烤杏仁", "黑巧克力", "轻微烟熏"],
+      "categoryId": "medium-roast",
+      "image": "/images/beans/bean-05-guatemala.png",
+      "sortOrder": 5
+    },
+    {
+      "slug": "brazil-cerrado",
+      "name": "巴西 喜拉多（日晒）",
+      "intro": "盲喝绝不出错的经典巴西，低酸度，极致醇厚。",
+      "price": 68,
+      "spec": "200g/袋",
+      "origin": "巴西 喜拉多产区",
+      "flavor": ["花生酱", "焦糖", "牛奶巧克力"],
+      "categoryId": "medium-roast",
+      "image": "/images/beans/bean-06-brazil.png",
+      "sortOrder": 6
+    },
+    {
+      "slug": "sumatra-mandheling",
+      "name": "印尼 苏门答腊 曼特宁（湿刨法）",
+      "intro": "粗犷而醇厚，带有迷人的草本香料气息。",
+      "price": 85,
+      "spec": "200g/袋",
+      "origin": "印度尼西亚 苏门答腊",
+      "flavor": ["奶油木香", "黑糖", "草本香料"],
+      "categoryId": "dark-blend",
+      "image": "/images/beans/bean-07-mandheling.png",
+      "sortOrder": 7
+    },
+    {
+      "slug": "espresso-blend",
+      "name": "「曼巴」经典意式拼配",
+      "intro": "专为拿铁和美式定制的意式豆，油脂丰富，奶咖绝配。",
+      "price": 108,
+      "spec": "454g/袋 (一磅)",
+      "origin": "曼特宁 & 巴西 拼配",
+      "flavor": ["烤核桃", "黑可可", "焦糖布丁"],
+      "categoryId": "dark-blend",
+      "image": "/images/beans/bean-08-espresso-blend.png",
+      "sortOrder": 8
+    }
+  ]
+}

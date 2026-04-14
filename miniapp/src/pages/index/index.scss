@@ -1,0 +1,137 @@
+.page {
+  padding-bottom: 48rpx;
+}
+
+.hero {
+  padding: 72rpx 40rpx 56rpx;
+  text-align: center;
+  background: linear-gradient(180deg, #3d2f24 0%, #2c2416 100%);
+}
+
+.hero-title {
+  display: block;
+  color: #fff;
+  font-size: 40rpx;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero-sub {
+  display: block;
+  margin-top: 20rpx;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 26rpx;
+}
+
+.hero-btn {
+  margin-top: 40rpx;
+  background: #f9f6f0 !important;
+  color: #2c2416 !important;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  padding: 0 48rpx;
+  line-height: 80rpx;
+  height: 80rpx;
+}
+
+.state {
+  padding: 48rpx;
+  text-align: center;
+  color: #6b5c4c;
+}
+
+.state.err {
+  color: #a94442;
+}
+
+.section {
+  padding: 40rpx 32rpx 0;
+}
+
+.section-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #2c2416;
+  margin-bottom: 28rpx;
+  text-align: center;
+}
+
+.cat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.cat-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(44, 36, 22, 0.06);
+  border: 1rpx solid rgba(107, 92, 76, 0.12);
+}
+
+.cat-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2c2416;
+}
+
+.cat-en {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #6b5c4c;
+}
+
+.prod-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+}
+
+.prod-card {
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(44, 36, 22, 0.06);
+  border: 1rpx solid rgba(107, 92, 76, 0.1);
+}
+
+.prod-img {
+  width: 100%;
+  height: 280rpx;
+  background: #ede8e0;
+}
+
+.prod-body {
+  padding: 20rpx;
+}
+
+.prod-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2c2416;
+  line-height: 1.35;
+}
+
+.prod-price {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #5c4033;
+}
+
+.footer-admin {
+  padding: 48rpx 32rpx 64rpx;
+  text-align: center;
+}
+
+.footer-admin-text {
+  font-size: 24rpx;
+  color: rgba(107, 92, 76, 0.55);
+  text-decoration: underline;
+}

@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id        String   @id
+  name      String
+  nameEn    String
+  sortOrder Int      @default(0)
+  products  Product[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  intro       String?
+  price       Float    // Stored as float, displayed with 2 decimal places
+  spec        String
+  origin      String
+  flavor      String   // JSON array: ["a","b"]
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  image       String
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @updatedAt
+  updatedAt   DateTime @updatedAt
+  cartItems   CartItem[]
+  reviews     Review[]
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @updatedAt
+  updatedAt    DateTime @updatedAt
+}
+
+model Subscription {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String?
+  phone     String?
+  note      String?
+  createdAt DateTime @default(now())
+}
+
+model Cart {
+  id        String      @id @default(cuid())
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  items     CartItem[]
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  cartId    String
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id])
+  quantity  Int      @default(1)
+
+  @@unique([cartId, productId])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  rating    Int      // 1-5
+  name      String
+  content   String?
+  createdAt DateTime @default(now())
+  approved  Boolean  @default(false)
+
+  @@index([productId])
+}

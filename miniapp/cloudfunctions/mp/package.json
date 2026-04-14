@@ -1,0 +1,9 @@
+{
+  "name": "mp",
+  "version": "1.0.0",
+  "description": "前台只读：分类与商品",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1"
+  }
+}

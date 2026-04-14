@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #f9f6f0;
+  --bark: #8c7355;
+  --roast: #5c4033;
+  --espresso: #3b2f2f;
+  --ink: #1c1917;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-ink font-body antialiased;
+}
+
+/* 选中与焦点保持品牌色 */
+::selection {
+  @apply bg-bark/30 text-ink;
+}
+
+/* 标题与引文用衬线 */
+h1, h2, h3 {
+  font-family: var(--font-fraunces), serif;
+}

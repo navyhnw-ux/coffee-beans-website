@@ -1,0 +1,11 @@
+{
+  "name": "admin",
+  "version": "1.0.0",
+  "description": "管理端：登录与 CRUD",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1",
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.9.6"
+  }
+}

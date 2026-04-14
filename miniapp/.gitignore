@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+.taro/
+
+# npm run export:cloud-seed 生成，含 admin 密码哈希
+cloud-seed/*.json

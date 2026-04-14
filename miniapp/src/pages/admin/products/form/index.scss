@@ -1,0 +1,116 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 80rpx;
+  background: #f9f6f0;
+  box-sizing: border-box;
+}
+
+.field {
+  margin-bottom: 28rpx;
+}
+
+.label {
+  display: block;
+  font-size: 26rpx;
+  color: #5c4033;
+  margin-bottom: 10rpx;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 20rpx 24rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(107, 92, 76, 0.25);
+  background: #fff;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.textarea {
+  min-height: 120rpx;
+}
+
+.row2 {
+  display: flex;
+  gap: 20rpx;
+}
+
+.row2 .field {
+  flex: 1;
+}
+
+.picker-val {
+  padding: 20rpx 24rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(107, 92, 76, 0.25);
+  background: #fff;
+  font-size: 28rpx;
+  color: #2c2416;
+}
+
+.upload-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+
+.upload-btn {
+  padding: 16rpx 28rpx;
+  background: #ede8e0;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #3d2914;
+}
+
+.preview {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  background: #ede8e0;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.switch-label {
+  font-size: 28rpx;
+  color: #2c2416;
+}
+
+.err {
+  font-size: 26rpx;
+  color: #a94442;
+  margin-bottom: 16rpx;
+}
+
+.actions {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 40rpx;
+}
+
+.btn-primary {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx;
+  background: #3d2914;
+  color: #f9f6f0;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+}
+
+.btn-ghost {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx;
+  border: 1rpx solid rgba(107, 92, 76, 0.35);
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  color: #5c4033;
+}
