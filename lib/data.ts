@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@prisma/client";
 import {
   PaginationParams,
   PaginatedResult,
@@ -33,7 +34,7 @@ function toProduct(row: {
   slug: string;
   name: string;
   intro: string | null;
-  price: number;
+  price: Prisma.Decimal;
   spec: string;
   origin: string;
   flavor: string;
@@ -44,7 +45,7 @@ function toProduct(row: {
 }): Product {
   return {
     ...row,
-    price: Math.round(row.price * 100) / 100, // Round to 2 decimal places
+    price: Number(row.price),
     flavor: JSON.parse(row.flavor || "[]") as string[],
   };
 }
@@ -146,12 +147,7 @@ export async function searchProducts(
   const skip = (Math.max(1, page) - 1) * Math.min(100, Math.max(1, limit));
 
   // Build where clause
-  const where: {
-    published: boolean;
-    categoryId?: string;
-    OR?: Array<{ name?: { contains: string }; intro?: { contains: string }; origin?: { contains: string } }>;
-    price?: { gte?: number; lte?: number };
-  } = {
+  const where: Prisma.ProductWhereInput = {
     published: true,
   };
 
@@ -171,28 +167,29 @@ export async function searchProducts(
   if (minPrice !== undefined || maxPrice !== undefined) {
     where.price = {};
     if (minPrice !== undefined) {
-      where.price.gte = minPrice;
+      where.price.gte = new Prisma.Decimal(minPrice);
     }
     if (maxPrice !== undefined) {
-      where.price.lte = maxPrice;
+      where.price.lte = new Prisma.Decimal(maxPrice);
     }
   }
 
   // Build orderBy clause
-  let orderBy: { price?: "asc" | "desc"; name?: "asc"; createdAt?: "desc" };
+  const orderBy: Prisma.ProductOrderByWithRelationInput = {
+    createdAt: "desc",
+  };
   switch (sortBy) {
     case "price_asc":
-      orderBy = { price: "asc" };
+      orderBy.price = "asc";
+      delete orderBy.createdAt;
       break;
     case "price_desc":
-      orderBy = { price: "desc" };
+      orderBy.price = "desc";
+      delete orderBy.createdAt;
       break;
     case "name":
-      orderBy = { name: "asc" };
-      break;
-    case "newest":
-    default:
-      orderBy = { createdAt: "desc" };
+      orderBy.name = "asc";
+      delete orderBy.createdAt;
       break;
   }
 

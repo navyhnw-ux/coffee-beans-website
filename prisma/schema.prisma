@@ -3,34 +3,35 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_DATABASE_URL")
 }
 
 model Category {
-  id        String   @id
+  id        String    @id
   name      String
   nameEn    String
-  sortOrder Int      @default(0)
+  sortOrder Int       @default(0)
   products  Product[]
 }
 
 model Product {
-  id          String   @id @default(cuid())
-  slug        String   @unique
+  id          String    @id @default(cuid())
+  slug        String    @unique
   name        String
   intro       String?
-  price       Float    // Stored as float, displayed with 2 decimal places
+  price       Decimal   @db.Decimal(10, 2)
   spec        String
   origin      String
-  flavor      String   // JSON array: ["a","b"]
+  flavor      String    // JSON array: ["a","b"]
   categoryId  String
-  category    Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  category    Category  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   image       String
-  sortOrder   Int      @default(0)
-  published   Boolean  @default(true)
-  createdAt   DateTime @updatedAt
-  updatedAt   DateTime @updatedAt
+  sortOrder   Int       @default(0)
+  published   Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
   cartItems   CartItem[]
   reviews     Review[]
 }
@@ -40,7 +41,7 @@ model Admin {
   email        String   @unique
   passwordHash String
   name         String?
-  createdAt    DateTime @updatedAt
+  createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
 
