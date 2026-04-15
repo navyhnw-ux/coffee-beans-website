@@ -89,7 +89,7 @@ export function AboutUs() {
               </div>
               <div className="flex flex-col items-center gap-2">
                 <Image
-                  src="/images/xiaohongshu-qr.png"
+                  src="/images/xiaohongshu-qr.jpg"
                   alt="小红书二维码"
                   width={144}
                   height={144}
