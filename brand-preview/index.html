@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三兄弟咖啡 · 官网设计预览</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <div class="preview" aria-label="官网视觉方向">
+    <span>官网设计预览</span>
+    <button type="button" data-theme="journal" aria-pressed="true">风味手记</button>
+    <button type="button" data-theme="roastery" aria-pressed="false">烘焙现场</button>
+    <button type="button" data-theme="shop" aria-pressed="false">豆单</button>
+  </div>
+  <header class="header">
+    <a class="brand" href="#start"><img src="assets/logo.png" width="44" height="44" alt="">三兄弟咖啡</a>
+    <nav aria-label="主导航"><a href="#coffee">咖啡豆</a><a href="#process">烘焙手记</a><a href="#os">Coffee OS</a></nav>
+  </header>
+  <main id="start">
+    <section class="hero" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <p class="eyebrow">THREE BROTHERS COFFEE</p>
+        <h1 id="main-title">从一颗豆，<br>到一杯咖啡。</h1>
+        <p id="hero-description">沿着产地、烘焙与杯测的记录，找到你想慢慢喝的一杯。</p>
+        <a class="underlined" href="#coffee">浏览咖啡豆 <span aria-hidden="true">↘</span></a>
+      </div>
+      <img class="hero-photo" src="assets/hero.webp" alt="三兄弟咖啡原官网品牌摄影" fetchpriority="high" width="1500" height="1000">
+    </section>
+    <section class="coffee section" id="coffee">
+      <div class="section-heading"><div><p class="eyebrow">THE COFFEE SELECTION</p><h2>今天，想喝哪一杯？</h2></div><p>品名来自原官网目录。当前价格、规格及库存待核实。</p></div>
+      <div class="selection">
+        <article><img src="assets/ethiopia.webp" alt="耶加雪菲咖啡包装" loading="lazy" width="680" height="680"><span>单品 · 水洗</span><h3>埃塞俄比亚 耶加雪菲</h3><button type="button" data-detail="ethiopia">查看豆款 <span aria-hidden="true">↗</span></button></article>
+        <article><img src="assets/brazil.webp" alt="巴西喜拉多咖啡包装" loading="lazy" width="680" height="680"><span>单品 · 日晒</span><h3>巴西 喜拉多</h3><button type="button" data-detail="brazil">查看豆款 <span aria-hidden="true">↗</span></button></article>
+        <article><img src="assets/blend.webp" alt="曼巴拼配咖啡包装" loading="lazy" width="680" height="680"><span>意式 · 拼配</span><h3>「曼巴」经典意式拼配</h3><button type="button" data-detail="blend">查看豆款 <span aria-hidden="true">↗</span></button></article>
+      </div>
+    </section>
+    <section class="process section" id="process">
+      <img src="assets/story.webp" alt="三兄弟咖啡工作室品牌照片" loading="lazy" width="900" height="700">
+      <div><p class="eyebrow">ROASTING NOTES</p><h2>烘焙手记</h2><p>从生豆入库到包装，我们把每一步留下的记录串成一条路径。</p>
+        <details open><summary>生豆与烘焙</summary><p>从产地与处理法开始，记录烘焙批次和曲线。</p></details>
+        <details><summary>冷却与杯测</summary><p>杯测记录帮助判断一批咖啡是否符合放行要求。</p></details>
+        <details><summary>包装与溯源</summary><p>通过公开批次码查看经审核发布的履历。</p></details>
+      </div>
+    </section>
+    <section class="os section" id="os">
+      <p class="eyebrow">THREE BROTHERS COFFEE OS</p><h2>一杯咖啡的记录。</h2>
+      <p>连接工作室的库存、烘焙、杯测与公开批次履历。</p>
+      <div class="demos" aria-label="Coffee OS 功能演示">
+        <button type="button" data-demo="inventory" aria-pressed="true">生豆库存</button>
+        <button type="button" data-demo="roast" aria-pressed="false">烘焙曲线</button>
+        <button type="button" data-demo="trace" aria-pressed="false">批次溯源</button>
+      </div>
+      <div class="demo-panel" aria-live="polite"><p>演示数据</p><h3 id="demo-title">生豆库存</h3><p id="demo-body">演示批次 A · 入库、领用、余量</p><img id="demo-curve" src="assets/demo-curve.svg" alt="采用演示数据绘制的烘焙曲线" width="420" height="145" hidden></div>
+      <a class="underlined" href="https://app.tbcoffeeos.com/login">登录 Coffee OS <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="section"><a href="#start">三兄弟咖啡</a><a href="#coffee">咖啡豆</a><a href="#process">工作室</a><a href="#os">Coffee OS</a></footer>
+  <dialog id="detail"><form method="dialog"><button aria-label="关闭豆款详情">关闭</button></form><img id="detail-image" alt="" width="380" height="380"><h2 id="detail-title"></h2><p id="detail-note"></p></dialog>
+</body>
+</html>
