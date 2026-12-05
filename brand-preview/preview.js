@@ -14,9 +14,9 @@ for (const button of document.querySelectorAll("[data-detail]")) {
     const product = button.dataset.detail;
     const image = document.querySelector("#detail-image");
     image.src = "assets/" + product + ".webp";
-    image.alt = products[product][0] + "包装";
-    document.querySelector("#detail-title").textContent = products[product][0];
-    document.querySelector("#detail-note").textContent = products[product][1] + " 当前规格、价格与库存待核实。";
+    image.alt = (button.dataset.name ?? products[product][0]) + "包装";
+    document.querySelector("#detail-title").textContent = button.dataset.name ?? products[product][0];
+    document.querySelector("#detail-note").textContent = (button.dataset.note ? button.dataset.origin + "。 " + button.dataset.note : products[product][1]) + " 当前规格、价格与库存待核实。";
     detail.showModal();
   });
 }
@@ -28,5 +28,16 @@ for (const button of demoButtons) {
     document.querySelector("#demo-body").textContent = description;
     document.querySelector("#demo-curve").hidden = button.dataset.demo !== "roast";
     for (const option of demoButtons) option.setAttribute("aria-pressed", String(option === button));
+  });
+}
+
+const filters = document.querySelectorAll("[data-bean-filter]");
+for (const filter of filters) {
+  filter.addEventListener("click", () => {
+    const selected = filter.dataset.beanFilter;
+    for (const bean of document.querySelectorAll("[data-bean-kind]")) {
+      bean.hidden = selected !== "all" && bean.dataset.beanKind !== selected;
+    }
+    for (const option of filters) option.setAttribute("aria-pressed", String(option === filter));
   });
 }
