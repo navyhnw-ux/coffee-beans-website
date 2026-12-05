@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>咖啡豆 · 三兄弟咖啡</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="index.html"><img src="assets/logo.png" width="44" height="44" alt="">三兄弟咖啡</a>
+    <nav aria-label="主导航"><a href="coffee.html" aria-current="page">咖啡豆</a><a href="roastery.html">烘焙手记</a><a href="os.html">Coffee OS</a></nav>
+  </header>
+
+  <main>    <section class="coffee section" id="coffee">
+      <div class="section-heading"><div><p class="eyebrow">THE COFFEE SELECTION</p><h1 class="page-title">今天，想喝哪一杯？</h1></div><p>品名来自原官网目录。当前价格、规格及库存待核实。</p></div>
+      <div class="selection">
+        <article><img src="assets/ethiopia.webp" alt="耶加雪菲咖啡包装" loading="lazy" width="680" height="680"><span>单品 · 水洗</span><h3>埃塞俄比亚 耶加雪菲</h3><button type="button" data-detail="ethiopia">查看豆款 <span aria-hidden="true">↗</span></button></article>
+        <article><img src="assets/brazil.webp" alt="巴西喜拉多咖啡包装" loading="lazy" width="680" height="680"><span>单品 · 日晒</span><h3>巴西 喜拉多</h3><button type="button" data-detail="brazil">查看豆款 <span aria-hidden="true">↗</span></button></article>
+        <article><img src="assets/blend.webp" alt="曼巴拼配咖啡包装" loading="lazy" width="680" height="680"><span>意式 · 拼配</span><h3>「曼巴」经典意式拼配</h3><button type="button" data-detail="blend">查看豆款 <span aria-hidden="true">↗</span></button></article>
+      </div>
+    </section>
+</main>
+  <footer class="section"><a href="index.html">三兄弟咖啡</a><a href="coffee.html">咖啡豆</a><a href="roastery.html">工作室</a><a href="os.html">Coffee OS</a></footer>
+
+  <dialog id="detail"><form method="dialog"><button aria-label="关闭豆款详情">关闭</button></form><img id="detail-image" alt="" width="380" height="380"><h2 id="detail-title"></h2><p id="detail-note"></p></dialog>
+
+</body>
+</html>

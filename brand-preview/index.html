@@ -8,15 +8,9 @@
   <script defer src="preview.js"></script>
 </head>
 <body>
-  <div class="preview" aria-label="官网视觉方向">
-    <span>官网设计预览</span>
-    <button type="button" data-theme="journal" aria-pressed="true">风味手记</button>
-    <button type="button" data-theme="roastery" aria-pressed="false">烘焙现场</button>
-    <button type="button" data-theme="shop" aria-pressed="false">豆单</button>
-  </div>
   <header class="header">
     <a class="brand" href="#start"><img src="assets/logo.png" width="44" height="44" alt="">三兄弟咖啡</a>
-    <nav aria-label="主导航"><a href="#coffee">咖啡豆</a><a href="#process">烘焙手记</a><a href="#os">Coffee OS</a></nav>
+    <nav aria-label="主导航"><a href="coffee.html">咖啡豆</a><a href="roastery.html">烘焙手记</a><a href="os.html">Coffee OS</a></nav>
   </header>
   <main id="start">
     <section class="hero" aria-labelledby="main-title">
@@ -24,7 +18,7 @@
         <p class="eyebrow">THREE BROTHERS COFFEE</p>
         <h1 id="main-title">从一颗豆，<br>到一杯咖啡。</h1>
         <p id="hero-description">沿着产地、烘焙与杯测的记录，找到你想慢慢喝的一杯。</p>
-        <a class="underlined" href="#coffee">浏览咖啡豆 <span aria-hidden="true">↘</span></a>
+        <a class="underlined" href="coffee.html">浏览咖啡豆 <span aria-hidden="true">↘</span></a>
       </div>
       <img class="hero-photo" src="assets/hero.webp" alt="三兄弟咖啡原官网品牌摄影" fetchpriority="high" width="1500" height="1000">
     </section>
@@ -42,6 +36,7 @@
         <details open><summary>生豆与烘焙</summary><p>从产地与处理法开始，记录烘焙批次和曲线。</p></details>
         <details><summary>冷却与杯测</summary><p>杯测记录帮助判断一批咖啡是否符合放行要求。</p></details>
         <details><summary>包装与溯源</summary><p>通过公开批次码查看经审核发布的履历。</p></details>
+        <a class="underlined" href="roastery.html">阅读工艺手记 <span aria-hidden="true">↗</span></a>
       </div>
     </section>
     <section class="os section" id="os">
@@ -53,10 +48,10 @@
         <button type="button" data-demo="trace" aria-pressed="false">批次溯源</button>
       </div>
       <div class="demo-panel" aria-live="polite"><p>演示数据</p><h3 id="demo-title">生豆库存</h3><p id="demo-body">演示批次 A · 入库、领用、余量</p><img id="demo-curve" src="assets/demo-curve.svg" alt="采用演示数据绘制的烘焙曲线" width="420" height="145" hidden></div>
-      <a class="underlined" href="https://app.tbcoffeeos.com/login">登录 Coffee OS <span aria-hidden="true">↗</span></a>
+      <a class="underlined" href="os.html">探索 Coffee OS <span aria-hidden="true">↗</span></a>
     </section>
   </main>
-  <footer class="section"><a href="#start">三兄弟咖啡</a><a href="#coffee">咖啡豆</a><a href="#process">工作室</a><a href="#os">Coffee OS</a></footer>
+  <footer class="section"><a href="#start">三兄弟咖啡</a><a href="coffee.html">咖啡豆</a><a href="#process">工作室</a><a href="os.html">Coffee OS</a></footer>
   <dialog id="detail"><form method="dialog"><button aria-label="关闭豆款详情">关闭</button></form><img id="detail-image" alt="" width="380" height="380"><h2 id="detail-title"></h2><p id="detail-note"></p></dialog>
 </body>
 </html>
