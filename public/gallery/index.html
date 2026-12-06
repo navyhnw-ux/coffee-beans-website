@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="三兄弟咖啡数字展馆。从产地、风味到烘焙曲线，探索一杯咖啡如何形成。">
+<meta name="robots" content="noindex">
+<title>三兄弟咖啡 · Digital Coffee Gallery</title>
+<link rel="stylesheet" href="/gallery/gallery.css">
+<script type="module" src="/gallery/gallery.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+<header class="mast"><a class="wordmark" href="#opening"><span class="mark" aria-hidden="true">◒◒◒</span><span>THREE BROTHERS<br>COFFEE ROASTERS</span></a>
+<nav aria-label="展馆导航"><a href="#exhibit">豆单</a><a href="#flavor">风味</a><a href="#origin">产地</a><a href="#roast">烘焙</a><a href="#os">Coffee OS</a><a href="#journal">生活志</a><a href="#partner">合作</a></nav></header>
+<main id="main">
+<section id="opening" class="hero">
+<picture><source media="(max-width: 680px)" srcset="/gallery/media/hero-small.webp"><img src="/gallery/media/hero.webp" alt="" fetchpriority="high" width="1500" height="1000"></picture>
+<div class="hero-inner">
+<p class="label">三兄弟咖啡 · 数字展馆</p>
+<h1><span>Digital Coffee</span><span><i>Gallery.</i></span></h1>
+<p class="hero-note">从一颗生豆，到一杯有来处的咖啡。</p>
+<a href="#exhibit" class="enter">进入展馆 <span aria-hidden="true">↓</span></a>
+</div>
+<div class="hero-index"><span>ORIGIN / FLAVOR / ROAST</span><span>01 — 08</span></div>
+</section>
+<section id="exhibit" class="section exhibit">
+<div class="chapter"><span>02 / THE EXHIBITION</span><a href="#partner">咨询当季供货 ↗</a></div>
+<div class="editorial-heading"><h2>应季咖啡展览</h2><p>用处理法、香气和口感认识每一支豆。展品来自品牌豆单，批次与当季供应请向工作室确认。</p></div>
+<div class="gallery-toolbar"><span id="gallery-position" aria-live="polite"></span><div><button id="previous-bean" type="button" aria-label="上一支咖啡">←</button><button id="next-bean" type="button" aria-label="下一支咖啡">→</button></div></div>
+<div class="bean-rail" id="bean-rail" aria-label="咖啡展品"></div>
+</section>
+<section id="flavor" class="section flavor">
+<div class="chapter"><span>03 / FLAVOR LABORATORY</span></div>
+<div class="lab-layout"><div><h2>风味探索<br>实验室</h2><p>选择你喜欢的主调，找到可以从豆单开始尝试的一支咖啡。</p>
+<div id="flavor-controls" class="choice-list" role="group" aria-label="选择风味"></div><div id="flavor-result" class="flavor-result" aria-live="polite"></div></div>
+<div id="flavor-wheel" class="wheel" aria-hidden="true"><div></div><div></div><div></div><b>FLAVOR<br><i>ATLAS</i></b><span></span></div></div>
+</section>
+<section id="origin" class="section origin">
+<div class="chapter"><span>04 / ORIGIN ATLAS</span></div>
+<div class="editorial-heading"><h2>咖啡产地之旅</h2><p>沿赤道附近的咖啡产区移动，从地理位置读到杯中风味。</p></div>
+<div class="origin-layout"><div class="map">
+<svg viewBox="0 0 720 350" aria-hidden="true">
+<path d="M43 105L61 78 101 62 133 45 176 55 203 37 237 58 219 79 186 87 166 111 167 138 145 157 165 174 189 181 179 195 147 186 126 163 105 142 85 141 77 119Z M190 184L227 183 257 204 279 220 265 252 241 277 230 312 212 329 201 302 200 264 189 239 176 210Z M305 94L324 78 343 77 353 58 379 44 404 58 398 74 426 80 456 66 475 49 511 61 561 47 614 66 663 69 689 88 674 105 646 104 626 123 603 115 581 136 557 139 541 163 522 156 494 171 475 145 454 148 438 137 414 137 401 155 378 145 358 129 335 132 318 116Z M331 148L363 144 386 166 410 176 420 196 398 220 386 246 366 262 351 254 345 227 320 204 313 182Z M570 247L595 226 622 225 642 245 667 250 671 274 645 281 625 269 603 274 579 260Z" />
+<path class="equator" d="M0 190H720"/>
+</svg><div id="map-markers" role="group" aria-label="地图上的咖啡产地"></div></div>
+<div class="origin-copy"><div class="choice-list" id="origin-controls" role="group" aria-label="选择产地"></div><div id="origin-content" aria-live="polite"></div></div></div>
+<div class="trace"><h3>查找真实批次</h3><p>扫描包装上的溯源码，或打开包装标注的批次链接。这里的地图展示豆单产地，产地与批次记录以包装为准。</p><details><summary>在哪里找到批次信息？</summary><p>查看袋身的批次号、烘焙日期和二维码。进入批次页后先核对豆名与包装，再查看公开的烘焙和杯测节点。包装没有链接时，可把批次号发给工作室核对。</p><a href="#partner">联系工作室 ↗</a></details></div>
+</section>
+<section id="roast" class="section roast">
+<div class="chapter"><span>05 / THE ROAST SEQUENCE</span></div>
+<div class="editorial-heading"><h2>烘焙的艺术与科学</h2><p>滚动查看变化，也可以直接选择任一阶段。影像用于说明烘焙过程。</p></div>
+<div class="roast-layout"><div class="roast-view"><img id="roast-image" src="/gallery/media/stage-0.webp" width="640" height="420" alt="烘焙阶段示意" loading="lazy"><div id="roast-caption"></div></div><ol id="roast-steps"></ol></div>
+</section>
+<section id="os" class="section os">
+<div class="chapter"><span>06 / COFFEE OS</span></div>
+<div class="editorial-heading"><h2>数字实验室</h2><p>试着阅读曲线、核对杯测或检查库存。这里使用演示数据。</p></div>
+<div class="os-layout"><img src="/gallery/media/studio.webp" width="840" height="560" alt="三兄弟咖啡工作室的烘焙机" loading="lazy"><div class="console"><div class="console-head"><strong>Three Brothers / Coffee OS</strong><span>演示工作台</span></div><div class="choice-list" id="os-controls" role="group" aria-label="Coffee OS 演示功能"></div><div id="os-panel" aria-live="polite"></div></div></div>
+</section>
+<section id="journal" class="section journal">
+<div class="chapter"><span>07 / THE COFFEE JOURNAL</span></div>
+<div class="journal-layout"><img src="/gallery/media/brew.webp" alt="一杯咖啡与白瓷杯测勺" width="720" height="500" loading="lazy"><div><h2>咖啡生活志</h2><p>从一次手冲，到工作室的一锅烘焙。</p><div id="journal-articles"></div></div></div>
+</section>
+<section id="partner" class="section partner">
+<div class="chapter"><span>08 / WORK WITH US</span></div>
+<div class="editorial-heading"><h2>和我们一起<br><i>做咖啡。</i></h2><p>一起讨论日常门店用豆、定制拼配、委托烘焙或未来的工作室体验。</p></div>
+<div class="partner-layout"><div id="partner-details"></div><div class="contact"><img src="/gallery/media/contact.jpg" alt="三兄弟咖啡主理人微信二维码" width="152" height="152" loading="lazy"><p>用微信扫码联系工作室</p></div></div>
+</section>
+</main>
+<footer class="foot"><span>© 三兄弟咖啡 · THREE BROTHERS COFFEE ROASTERS</span><a href="#opening">回到开场 ↑</a></footer>
+<dialog id="bean-detail" aria-labelledby="bean-title"><div class="dialog-inner"><button id="close-bean" type="button" aria-label="关闭咖啡详情">×</button><div id="bean-detail-content"></div></div></dialog>
+<noscript><p class="no-script">展品切换需要 JavaScript。可通过页末二维码咨询豆单和批次。</p></noscript>
+</body>
+</html>
