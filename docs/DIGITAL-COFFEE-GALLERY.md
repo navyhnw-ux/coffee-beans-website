@@ -5,7 +5,7 @@ The preview home page is served from `public/gallery/index.html`. The Next.js re
 ## Editorial sources
 
 - Exhibit definitions and photographs come from the website's versioned product catalog. Contact uses the existing studio WeChat code. Stock, current price, and current-season availability are not asserted in the gallery.
-- The studio photograph is from the legacy website. The hero and six roasting frames are generated editorial illustrations. They do not depict a specific batch.
+- The studio photograph is from the legacy website. the hero, journal photograph and six roasting frames are generated editorial illustrations. They do not depict a specific batch.
 - The Ethiopia photograph is [Coffee berry sorting process, near Hawassa](https://commons.wikimedia.org/wiki/File:Coffee_berry_sorting_process,_near_Hawassa.jpg), Niels Van Iperen, CC BY-SA 4.0. The Colombia photograph is [Cafe Quimbaya](https://commons.wikimedia.org/wiki/File:Cafe_Quimbaya_2005-08-27.jpg), Shaun McRae, CC BY 2.5. Both were resized, encoded as WebP and may display cropped. Neither identifies the farm of the displayed lot.
 - The OS lab explicitly uses demonstration data. The origin chapter uses instructions for authentic package QR codes. No approved public batches were supplied for this preview.
 
