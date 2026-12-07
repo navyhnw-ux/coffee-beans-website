@@ -17,6 +17,7 @@ for (const button of document.querySelectorAll("[data-detail]")) {
     image.alt = (button.dataset.name ?? products[product][0]) + "包装";
     document.querySelector("#detail-title").textContent = button.dataset.name ?? products[product][0];
     document.querySelector("#detail-note").textContent = (button.dataset.note ? button.dataset.origin + "。 " + button.dataset.note : products[product][1]) + " 当前规格、价格与库存待核实。";
+    if (gallery) setSlide(0);
     detail.showModal();
   });
 }
@@ -31,13 +32,97 @@ for (const button of demoButtons) {
   });
 }
 
+const catalogue = Array.from(document.querySelectorAll("[data-bean-kind]"));
 const filters = document.querySelectorAll("[data-bean-filter]");
-for (const filter of filters) {
-  filter.addEventListener("click", () => {
-    const selected = filter.dataset.beanFilter;
-    for (const bean of document.querySelectorAll("[data-bean-kind]")) {
-      bean.hidden = selected !== "all" && bean.dataset.beanKind !== selected;
+const search = document.querySelector("#bean-search");
+const query = document.querySelector("#bean-query");
+const results = document.querySelector("#bean-results");
+let activeFilter = "all";
+function filterBeans() {
+  const terms = query.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  let count = 0;
+  for (const bean of catalogue) {
+    const text = bean.textContent.toLocaleLowerCase();
+    bean.hidden = (activeFilter !== "all" && bean.dataset.beanKind !== activeFilter)
+      || !terms.every(term => text.includes(term));
+    if (!bean.hidden) count++;
+  }
+  results.textContent = count ? `找到 ${count} 支豆` : "没有符合条件的豆款。";
+}
+if (search) {
+  search.hidden = false;
+  results.hidden = false;
+  search.addEventListener("submit", event => event.preventDefault());
+  query.addEventListener("input", filterBeans);
+  for (const filter of filters) {
+    filter.addEventListener("click", () => {
+      activeFilter = filter.dataset.beanFilter;
+      for (const option of filters) option.setAttribute("aria-pressed", String(option === filter));
+      filterBeans();
+    });
+  }
+  filterBeans();
+}
+const comparison = document.querySelector("#bean-compare");
+const selected = new Set();
+function renderComparison(message) {
+  const slots = document.querySelector("#compare-items");
+  slots.replaceChildren();
+  for (const bean of selected) {
+    const item = document.createElement("article");
+    for (const selector of ["h3", ".bean-copy span", ".bean-copy p"]) {
+      item.append(bean.querySelector(selector).cloneNode(true));
     }
-    for (const option of filters) option.setAttribute("aria-pressed", String(option === filter));
+    slots.append(item);
+  }
+  document.querySelector("#compare-status").textContent = message ?? `已选择 ${selected.size} / 2 支豆。`;
+  for (const bean of catalogue) {
+    const button = bean.querySelector("[data-compare]");
+    const included = selected.has(bean);
+    button.setAttribute("aria-pressed", String(included));
+    button.textContent = included ? "移出比较" : "加入比较";
+  }
+}
+if (comparison) {
+  comparison.hidden = false;
+  for (const bean of catalogue) {
+    const button = bean.querySelector("[data-compare]");
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      if (selected.has(bean)) selected.delete(bean);
+      else if (selected.size < 2) selected.add(bean);
+      else { renderComparison("最多比较两支豆，请先移出一支。"); return; }
+      renderComparison();
+    });
+  }
+  document.querySelector("#clear-compare").addEventListener("click", () => {
+    selected.clear();
+    renderComparison();
   });
+}
+const gallery = document.querySelector("#bean-gallery");
+const slides = document.querySelectorAll("[data-slide]");
+const slideNames = ["包装", "熟豆", "杯测"];
+let activeSlide = 0;
+function setSlide(index) {
+  activeSlide = index;
+  const image = document.querySelector("#detail-image");
+  image.hidden = index !== 0;
+  document.querySelector("#gallery-status").textContent = index === 0 ? "包装照片" : slideNames[index] + "照片待提供。";
+  for (const slide of slides) slide.setAttribute("aria-pressed", String(Number(slide.dataset.slide) === index));
+}
+if (gallery) {
+  gallery.hidden = false;
+  for (const slide of slides) slide.addEventListener("click", () => setSlide(Number(slide.dataset.slide)));
+  let start;
+  detail.addEventListener("touchstart", event => { start = event.changedTouches[0]; }, { passive: true });
+  detail.addEventListener("touchend", event => {
+    if (!start) return;
+    const { clientX, clientY } = event.changedTouches[0];
+    const dx = clientX - start.clientX;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(clientY - start.clientY)) {
+      setSlide(Math.max(0, Math.min(2, activeSlide + (dx < 0 ? 1 : -1))));
+    }
+    start = undefined;
+  }, { passive: true });
 }

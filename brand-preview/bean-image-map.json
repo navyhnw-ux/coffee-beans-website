@@ -1,0 +1,51 @@
+{
+  "targetProducts": 16,
+  "slotsPerProduct": [
+    "packaging",
+    "beans",
+    "cupping"
+  ],
+  "unassignedProducts": 8,
+  "images": {
+    "yirgacheffe": {
+      "packaging": "yirgacheffe.webp",
+      "beans": null,
+      "cupping": null
+    },
+    "kenya-aa": {
+      "packaging": "kenya-aa.webp",
+      "beans": null,
+      "cupping": null
+    },
+    "colombia-anaerobic": {
+      "packaging": "colombia-anaerobic.webp",
+      "beans": null,
+      "cupping": null
+    },
+    "costarica-tarrazu": {
+      "packaging": "costarica-tarrazu.webp",
+      "beans": null,
+      "cupping": null
+    },
+    "guatemala-antigua": {
+      "packaging": "guatemala-antigua.webp",
+      "beans": null,
+      "cupping": null
+    },
+    "brazil-cerrado": {
+      "packaging": "brazil-cerrado.webp",
+      "beans": null,
+      "cupping": null
+    },
+    "sumatra-mandheling": {
+      "packaging": "sumatra-mandheling.webp",
+      "beans": null,
+      "cupping": null
+    },
+    "espresso-blend": {
+      "packaging": "espresso-blend.webp",
+      "beans": null,
+      "cupping": null
+    }
+  }
+}
