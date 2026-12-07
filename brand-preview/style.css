@@ -27,3 +27,8 @@ nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}
 #compare-items article{border:1px solid var(--line);padding:12px;overflow-wrap:anywhere}
 #clear-compare{background:transparent;border:1px solid var(--line);min-height:44px;padding:8px 12px}
 #bean-gallery .demos{margin-top:0}#gallery-status{color:var(--mute);margin:8px 0}
+.bean-search label{display:grid;gap:4px;font-size:14px}
+.bean-search select,.bean-search button{background:transparent;border:1px solid var(--line);font:inherit;color:var(--ink);padding:8px;min-height:44px}
+.bean-search button{align-self:end}
+#gallery-flavor{color:var(--mute);font-size:14px;margin-bottom:10px}
+@media(max-width:520px){.bean-search{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bean-search label:first-child{grid-column:1/-1}.bean-search input,.bean-search select{width:100%;min-width:0}.bean-search button{justify-self:start}}

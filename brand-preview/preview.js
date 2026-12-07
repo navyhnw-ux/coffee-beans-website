@@ -13,11 +13,18 @@ for (const button of document.querySelectorAll("[data-detail]")) {
   button.addEventListener("click", () => {
     const product = button.dataset.detail;
     const image = document.querySelector("#detail-image");
-    image.src = "assets/" + product + ".webp";
+    image.src = "assets/" + product + (button.dataset.name ? "-packaging.webp" : ".webp");
     image.alt = (button.dataset.name ?? products[product][0]) + "包装";
     document.querySelector("#detail-title").textContent = button.dataset.name ?? products[product][0];
     document.querySelector("#detail-note").textContent = (button.dataset.note ? button.dataset.origin + "。 " + button.dataset.note : products[product][1]) + " 当前规格、价格与库存待核实。";
-    if (gallery) setSlide(0);
+    if (gallery) {
+      galleryProduct = product;
+      galleryPackaging = image.getAttribute("src");
+      galleryAlt = image.alt;
+      const flavor = button.dataset.flavor;
+      document.querySelector("#gallery-flavor").textContent = flavor ? "风味："+flavor : "";
+      setSlide(0);
+    }
     detail.showModal();
   });
 }
@@ -37,13 +44,30 @@ const filters = document.querySelectorAll("[data-bean-filter]");
 const search = document.querySelector("#bean-search");
 const query = document.querySelector("#bean-query");
 const results = document.querySelector("#bean-results");
+const originFilter = document.querySelector("#bean-origin");
+const flavorFilter = document.querySelector("#bean-flavor");
+const beanFacets = new Map(catalogue.map(bean => [
+  bean,
+  {
+    origin: bean.querySelector("[data-origin]").dataset.origin,
+    flavors: bean.querySelector("[data-flavor]").dataset.flavor.split("、").map(note => note.trim()).filter(Boolean),
+  },
+]));
+function setOptions(select, values) {
+  for (const value of [...new Set(values)].sort((a, b) => a.localeCompare(b, "zh-CN"))) {
+    select.add(new Option(value, value));
+  }
+}
 let activeFilter = "all";
 function filterBeans() {
   const terms = query.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
   let count = 0;
   for (const bean of catalogue) {
     const text = bean.textContent.toLocaleLowerCase();
-    bean.hidden = (activeFilter !== "all" && bean.dataset.beanKind !== activeFilter)
+    const { origin, flavors } = beanFacets.get(bean);
+    bean.hidden = (originFilter.value !== "" && origin !== originFilter.value)
+      || (flavorFilter.value !== "" && !flavors.includes(flavorFilter.value))
+      || (activeFilter !== "all" && bean.dataset.beanKind !== activeFilter)
       || !terms.every(term => text.includes(term));
     if (!bean.hidden) count++;
   }
@@ -54,6 +78,20 @@ if (search) {
   results.hidden = false;
   search.addEventListener("submit", event => event.preventDefault());
   query.addEventListener("input", filterBeans);
+  const facets = [...beanFacets.values()];
+  setOptions(originFilter, facets.map(item => item.origin).filter(origin => !origin.includes("待确认")));
+  setOptions(flavorFilter, facets.flatMap(item => item.flavors));
+  originFilter.addEventListener("change", filterBeans);
+  flavorFilter.addEventListener("change", filterBeans);
+  search.addEventListener("reset", event => {
+    event.preventDefault();
+    query.value = "";
+    originFilter.value = "";
+    flavorFilter.value = "";
+    activeFilter = "all";
+    for (const filter of filters) filter.setAttribute("aria-pressed", String(filter.dataset.beanFilter === "all"));
+    filterBeans();
+  });
   for (const filter of filters) {
     filter.addEventListener("click", () => {
       activeFilter = filter.dataset.beanFilter;
@@ -104,11 +142,33 @@ const gallery = document.querySelector("#bean-gallery");
 const slides = document.querySelectorAll("[data-slide]");
 const slideNames = ["包装", "熟豆", "杯测"];
 let activeSlide = 0;
+let galleryProduct;
+let galleryPackaging;
+let galleryAlt;
+let imageMap = {};
+const slotKeys = ["packaging", "beans", "cupping"];
+if (gallery && location.protocol !== "file:") {
+  fetch("bean-image-map.json")
+    .then(response => response.ok ? response.json() : null)
+    .then(data => {
+      imageMap = data?.images ?? {};
+      if (galleryProduct && detail.open) setSlide(activeSlide);
+    })
+    .catch(() => {});
+}
 function setSlide(index) {
   activeSlide = index;
   const image = document.querySelector("#detail-image");
-  image.hidden = index !== 0;
-  document.querySelector("#gallery-status").textContent = index === 0 ? "包装照片" : slideNames[index] + "照片待提供。";
+  const mapped = imageMap[galleryProduct]?.[slotKeys[index]];
+  const src = typeof mapped === "string" && /^[a-z0-9-]+\.webp$/.test(mapped)
+    ? "assets/" + mapped
+    : index === 0 ? galleryPackaging : undefined;
+  image.hidden = !src;
+  if (src) {
+    image.src = src;
+    image.alt = index === 0 ? galleryAlt : slideNames[index] + "照片";
+  }
+  document.querySelector("#gallery-status").textContent = slideNames[index] + (src ? "照片" : "照片待提供。");
   for (const slide of slides) slide.setAttribute("aria-pressed", String(Number(slide.dataset.slide) === index));
 }
 if (gallery) {

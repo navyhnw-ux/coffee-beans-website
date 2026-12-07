@@ -5,47 +5,87 @@
     "beans",
     "cupping"
   ],
-  "unassignedProducts": 8,
+  "unassignedProducts": 0,
   "images": {
+    "sidamo": {
+      "packaging": "sidamo-packaging.webp",
+      "beans": "sidamo-beans.webp",
+      "cupping": "sidamo-cupping.webp"
+    },
     "yirgacheffe": {
-      "packaging": "yirgacheffe.webp",
-      "beans": null,
-      "cupping": null
+      "packaging": "yirgacheffe-packaging.webp",
+      "beans": "yirgacheffe-beans.webp",
+      "cupping": "yirgacheffe-cupping.webp"
     },
-    "kenya-aa": {
-      "packaging": "kenya-aa.webp",
-      "beans": null,
-      "cupping": null
+    "nyeri": {
+      "packaging": "nyeri-packaging.webp",
+      "beans": "nyeri-beans.webp",
+      "cupping": "nyeri-cupping.webp"
     },
-    "colombia-anaerobic": {
-      "packaging": "colombia-anaerobic.webp",
-      "beans": null,
-      "cupping": null
+    "nyamasheke": {
+      "packaging": "nyamasheke-packaging.webp",
+      "beans": "nyamasheke-beans.webp",
+      "cupping": "nyamasheke-cupping.webp"
     },
-    "costarica-tarrazu": {
-      "packaging": "costarica-tarrazu.webp",
-      "beans": null,
-      "cupping": null
+    "huila": {
+      "packaging": "huila-packaging.webp",
+      "beans": "huila-beans.webp",
+      "cupping": "huila-cupping.webp"
     },
-    "guatemala-antigua": {
-      "packaging": "guatemala-antigua.webp",
-      "beans": null,
-      "cupping": null
+    "antigua": {
+      "packaging": "antigua-packaging.webp",
+      "beans": "antigua-beans.webp",
+      "cupping": "antigua-cupping.webp"
     },
-    "brazil-cerrado": {
-      "packaging": "brazil-cerrado.webp",
-      "beans": null,
-      "cupping": null
+    "tarrazu": {
+      "packaging": "tarrazu-packaging.webp",
+      "beans": "tarrazu-beans.webp",
+      "cupping": "tarrazu-cupping.webp"
     },
-    "sumatra-mandheling": {
-      "packaging": "sumatra-mandheling.webp",
-      "beans": null,
-      "cupping": null
+    "cerrado": {
+      "packaging": "cerrado-packaging.webp",
+      "beans": "cerrado-beans.webp",
+      "cupping": "cerrado-cupping.webp"
     },
-    "espresso-blend": {
-      "packaging": "espresso-blend.webp",
-      "beans": null,
-      "cupping": null
+    "sumatra": {
+      "packaging": "sumatra-packaging.webp",
+      "beans": "sumatra-beans.webp",
+      "cupping": "sumatra-cupping.webp"
+    },
+    "baoshan": {
+      "packaging": "baoshan-packaging.webp",
+      "beans": "baoshan-beans.webp",
+      "cupping": "baoshan-cupping.webp"
+    },
+    "spark-blend": {
+      "packaging": "spark-blend-packaging.webp",
+      "beans": "spark-blend-beans.webp",
+      "cupping": "spark-blend-cupping.webp"
+    },
+    "northfield-blend": {
+      "packaging": "northfield-blend-packaging.webp",
+      "beans": "northfield-blend-beans.webp",
+      "cupping": "northfield-blend-cupping.webp"
+    },
+    "rock-blend-1": {
+      "packaging": "rock-blend-1-packaging.webp",
+      "beans": "rock-blend-1-beans.webp",
+      "cupping": "rock-blend-1-cupping.webp"
+    },
+    "rock-blend-2": {
+      "packaging": "rock-blend-2-packaging.webp",
+      "beans": "rock-blend-2-beans.webp",
+      "cupping": "rock-blend-2-cupping.webp"
+    },
+    "morning-blend": {
+      "packaging": "morning-blend-packaging.webp",
+      "beans": "morning-blend-beans.webp",
+      "cupping": "morning-blend-cupping.webp"
+    },
+    "deep-lane-blend": {
+      "packaging": "deep-lane-blend-packaging.webp",
+      "beans": "deep-lane-blend-beans.webp",
+      "cupping": "deep-lane-blend-cupping.webp"
     }
   }
 }
