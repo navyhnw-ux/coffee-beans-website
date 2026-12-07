@@ -8,8 +8,10 @@
 <title>三兄弟咖啡 · Digital Coffee Gallery</title>
 <link rel="stylesheet" href="/gallery/gallery.css">
 <script type="module" src="/gallery/gallery.js"></script>
+<script type="module" src="/gallery/catalog-ui.js"></script>
+<script type="module" src="/gallery/batch-story.js"></script>
 </head>
-<body>
+<body id="season-home">
 <a class="skip" href="#main">跳到内容</a>
 <header class="mast"><a class="wordmark" href="#opening"><span class="mark" aria-hidden="true">◒◒◒</span><span>THREE BROTHERS<br>COFFEE ROASTERS</span></a>
 <nav aria-label="展馆导航"><a href="#exhibit">豆单</a><a href="#flavor">风味</a><a href="#origin">产地</a><a href="#roast">烘焙</a><a href="#os">Coffee OS</a><a href="#journal">生活志</a><a href="#partner">合作</a></nav></header>
@@ -17,16 +19,22 @@
 <section id="opening" class="hero">
 <picture><source media="(max-width: 680px)" srcset="/gallery/media/hero-small.webp"><img src="/gallery/media/hero.webp" alt="" fetchpriority="high" width="1500" height="1000"></picture>
 <div class="hero-inner">
-<p class="label">三兄弟咖啡 · 数字展馆</p>
-<h1><span>Digital Coffee</span><span><i>Gallery.</i></span></h1>
-<p class="hero-note">从一颗生豆，到一杯有来处的咖啡。</p>
-<a href="#exhibit" class="enter">进入展馆 <span aria-hidden="true">↓</span></a>
+<p class="label">三兄弟咖啡烘焙工作室</p>
+<h1 class="season-hero-title"><span>应季咖啡，</span><span><i>小批量烘焙。</i></span></h1>
+<p class="hero-note">本季焦点 · <a id="feature-name" data-feature-link href="/gallery/bean.html?bean=ethiopia-sidama">应季 · 埃塞西达摩</a> <span id="feature-roast"></span></p>
+<div class="hero-actions"><a class="season-primary" href="/gallery/catalog.html">看本季豆单</a><a href="#batch-story" class="enter">跟着这一锅走 <span aria-hidden="true">↓</span></a></div>
+<div id="hero-film"></div>
 </div>
 <div class="hero-index"><span>ORIGIN / FLAVOR / ROAST</span><span>01 — 08</span></div>
 </section>
 <section id="exhibit" class="section exhibit">
 <div class="chapter"><span>02 / THE EXHIBITION</span><a href="#partner">咨询当季供货 ↗</a></div>
 <div class="editorial-heading"><h2>应季咖啡展览</h2><p>用处理法、香气和口感认识每一支豆。展品来自品牌豆单，批次与当季供应请向工作室确认。</p></div>
+<div class="season-entries" aria-label="选豆入口">
+<a href="/gallery/catalog.html?kind=单品"><strong>应季单品</strong><span>沿产地探索 →</span></a>
+<a href="/gallery/catalog.html?kind=拼配"><strong>日常拼配</strong><span>按饮用方式选 →</span></a>
+<a href="/gallery/catalog.html#blind-box"><strong>风味盲盒</strong><span>18g × 4 包随机 →</span></a></div>
+<div id="feature-card" class="feature-card"></div>
 <div class="gallery-toolbar"><span id="gallery-position" aria-live="polite"></span><div><button id="previous-bean" type="button" aria-label="上一支咖啡">←</button><button id="next-bean" type="button" aria-label="下一支咖啡">→</button></div></div>
 <div class="bean-rail" id="bean-rail" aria-label="咖啡展品"></div>
 </section>
@@ -50,7 +58,19 @@
 <section id="roast" class="section roast">
 <div class="chapter"><span>05 / THE ROAST SEQUENCE</span></div>
 <div class="editorial-heading"><h2>烘焙的艺术与科学</h2><p>滚动查看变化，也可以直接选择任一阶段。影像用于说明烘焙过程。</p></div>
-<div class="roast-layout"><div class="roast-view"><img id="roast-image" src="/gallery/media/stage-0.webp" width="640" height="420" alt="烘焙阶段示意" loading="lazy"><div id="roast-caption"></div></div><ol id="roast-steps"></ol></div>
+<div id="batch-story" class="batch-story">
+<h3>跟着这一锅走</h3>
+<p>以埃塞西达摩为主线。以下影像用于说明各步骤。该豆的实拍、公开批次与杯测记录待补。</p>
+<div class="batch-layout">
+<figure class="batch-frame"><img id="batch-image" src="/gallery/media/stage-0.webp" width="512" height="512" alt="" loading="lazy"><figcaption id="batch-current">01 / 选豆</figcaption></figure>
+<ol id="batch-steps">
+<li data-frame="stage-0.webp"><button type="button" aria-pressed="true">01 / 选豆</button><p>豆单所列产区为埃塞俄比亚西达摩。本批的处理站、品种与生豆照片待确认。</p></li>
+<li data-frame="stage-2.webp"><button type="button" aria-pressed="false">02 / 样烘</button><p>记录每锅的转黄、一爆与下豆，再把同批样品编号后比较。这支豆的公开样烘曲线待补。</p></li>
+<li data-frame="stage-5.webp"><button type="button" aria-pressed="false">03 / 杯测</button><p>同一条件品尝不同样烘，比较香气、酸甜和余韵。该批的杯测发现及烘焙调整，需以工作室原始记录核实后公开。</p></li>
+<li data-frame="stage-4.webp"><button type="button" aria-pressed="false">04 / 成品</button><p>豆单标注为中浅烘。成品批次、实拍及供应状态待工作室核对。</p><a data-feature-link href="/gallery/bean.html?bean=ethiopia-sidama">看同款豆详情 ↗</a></li>
+</ol></div>
+<div class="batch-recipe"><h3>这支西达摩怎么冲</h3><p>工作室实测配方待公开。可先读生活志的通用手冲指南。</p><a href="#journal">阅读手冲指南</a> · <a data-feature-link href="/gallery/bean.html?bean=ethiopia-sidama">查看西达摩详情 ↗</a></div>
+</div><details class="roast-reference"><summary>了解六个通用烘焙阶段</summary><div class="roast-layout"><div class="roast-view"><img id="roast-image" src="/gallery/media/stage-0.webp" width="640" height="420" alt="烘焙阶段示意" loading="lazy"><div id="roast-caption"></div></div><ol id="roast-steps"></ol></div></details>
 </section>
 <section id="os" class="section os">
 <div class="chapter"><span>06 / COFFEE OS</span></div>
@@ -64,11 +84,11 @@
 <section id="partner" class="section partner">
 <div class="chapter"><span>08 / WORK WITH US</span></div>
 <div class="editorial-heading"><h2>和我们一起<br><i>做咖啡。</i></h2><p>一起讨论日常门店用豆、定制拼配、委托烘焙或未来的工作室体验。</p></div>
+<div class="season-entries partner-actions"><a href="/gallery/catalog.html"><strong>选购咖啡豆</strong><span>查看豆单 →</span></a><a href="/gallery/cooperation.html"><strong>咖啡店合作</strong><span>试喝、需求与供货 →</span></a></div>
 <div class="partner-layout"><div id="partner-details"></div><div class="contact"><img src="/gallery/media/contact.jpg" alt="三兄弟咖啡主理人微信二维码" width="152" height="152" loading="lazy"><p>用微信扫码联系工作室</p></div></div>
 </section>
 </main>
 <footer class="foot"><span>© 三兄弟咖啡 · THREE BROTHERS COFFEE ROASTERS</span><a href="#opening">回到开场 ↑</a></footer>
-<dialog id="bean-detail" aria-labelledby="bean-title"><div class="dialog-inner"><button id="close-bean" type="button" aria-label="关闭咖啡详情">×</button><div id="bean-detail-content"></div></div></dialog>
 <noscript><p class="no-script">展品切换需要 JavaScript。可通过页末二维码咨询豆单和批次。</p></noscript>
 </body>
 </html>

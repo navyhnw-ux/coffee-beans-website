@@ -1,9 +1,9 @@
-import { beans } from "./beans.js";
+import { beans, beanUrl } from "./catalog-data.js";
 
 const get = (id) => document.getElementById(id);
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const media = (name) => new URL("./media/" + name, import.meta.url).pathname;
-const image = (bean) => media(bean.image.split("/").at(-1));
+const image = (bean) => bean.media ? media(bean.media) : null;
 const button = (text, action) => {
   const element = document.createElement("button");
   element.type = "button";
@@ -26,57 +26,19 @@ function pressed(elements, index) {
 }
 
 function beanButton(bean, label) {
-  const element = button(label, () => openBean(bean));
+  const element = document.createElement("a");
+  element.href = beanUrl(bean);
+  element.textContent = label;
   element.className = "text-button";
   return element;
 }
 
-const dialog = get("bean-detail");
-let opener = null;
-let movingToContact = false;
-function openBean(bean) {
-  opener = document.activeElement;
-  movingToContact = false;
-  const content = get("bean-detail-content");
-  content.innerHTML = `
-    <div class="detail-image"><img src="${image(bean)}" alt="${bean.name} 展品图片" width="650" height="490"></div>
-    <div class="detail-copy"><h3 id="bean-title">${bean.name}</h3><p>${bean.origin} · ${bean.spec}</p><p>${bean.intro ?? ""}</p>
-    <p>风味：${bean.flavor.join(" / ")}</p><div class="choice-list" role="group" aria-label="查看展品细节"></div>
-    <a href="#partner">咨询这支豆 ↗</a></div>`;
-  const frame = content.querySelector(".detail-image");
-  const perspectives = choices(content.querySelector(".choice-list"), reducedMotion.matches ? ["全图", "放大细节"] : ["全图", "放大细节", "倾斜看展品"], (index) => {
-    frame.style.setProperty("--scale", index === 1 ? "1.42" : "1");
-    frame.style.setProperty("--rotate", index === 2 && !reducedMotion.matches ? "-19deg" : "0deg");
-    pressed(perspectives, index);
-  });
-  pressed(perspectives, 0);
-  content.querySelector("a").addEventListener("click", () => {
-    movingToContact = true;
-    dialog.close();
-    queueMicrotask(() => get("partner").querySelector("summary").focus({ preventScroll: true }));
-  });
-  if (document.startViewTransition && !reducedMotion.matches) {
-    const thumbnail = opener?.querySelector("img");
-    if (thumbnail) thumbnail.style.viewTransitionName = "gallery-bean";
-    document.startViewTransition(() => {
-      if (thumbnail) {
-        thumbnail.style.viewTransitionName = "";
-        frame.style.viewTransitionName = "gallery-bean";
-      }
-      if (!dialog.open) dialog.showModal();
-    });
-  } else dialog.showModal();
-}
-get("close-bean").addEventListener("click", () => dialog.close());
-dialog.addEventListener("close", () => {
-  if (!movingToContact) opener?.focus({ preventScroll: true });
-});
-
 const rail = get("bean-rail");
 const cards = beans.map((bean) => {
-  const element = button("", () => openBean(bean));
+  const element = beanButton(bean, bean.name);
   element.className = "bean";
-  element.innerHTML = `<figure><img src="${image(bean)}" alt="" loading="lazy" width="650" height="490"></figure><strong>${bean.name}</strong><small>${bean.flavor.join("  /  ")}</small>`;
+  const label = bean.flavor?.join(" / ") || bean.direction?.flavor.join(" / ") || bean.roast || bean.origin;
+  element.innerHTML = `<figure>${image(bean) ? `<img src="${image(bean)}" alt="" loading="lazy" width="650" height="490">` : '<span>THREE BROTHERS<br>COFFEE ROASTERS</span>'}</figure><strong>${bean.name}</strong><small>${bean.status} · ${label}</small>`;
   rail.append(element);
   return element;
 });
@@ -100,26 +62,26 @@ new ResizeObserver(updateRail).observe(rail);
 updateRail();
 
 const flavors = [
-  ["花香", 0, "清爽轻盈，适合喜欢白花香气和茶感的人。", -42],
-  ["果香", 1, "饱满明亮，从乌梅和黑布林的方向开始。", 38],
-  ["坚果", 3, "柔和甜感，带一点烤坚果的醇厚。", 122],
-  ["巧克力", 4, "偏低沉的甜香，适合寻找可可尾韵的人。", 205],
+  ["花香", 1, "清爽轻盈，适合喜欢白花香气和茶感的人。", -42],
+  ["果香", 6, "如果喜欢果香与清甜，可以关注这一选品方向。", 38],
+  ["坚果", 7, "如果喜欢烤坚果，可以关注正在选品的深巷拼配。", 122],
+  ["巧克力", 7, "如果喜欢可可，可以关注正在选品的深巷拼配。", 205],
 ];
 function selectFlavor(index) {
   const [, beanIndex, description, angle] = flavors[index];
   const bean = beans[beanIndex];
   pressed(flavorButtons, index);
   get("flavor-wheel").style.setProperty("--angle", angle + "deg");
-  get("flavor-result").innerHTML = `<p>${description}</p><h3>${bean.name}</h3><p>${bean.flavor.join(" · ")}</p>`;
+  get("flavor-result").innerHTML = `<p>${description}</p><h3>${bean.name}</h3><p>${(bean.flavor || bean.direction?.flavor || []).join(" · ")} · ${bean.status}</p>`;
   get("flavor-result").append(beanButton(bean, "看这支豆 ↗"));
 }
 const flavorButtons = choices(get("flavor-controls"), flavors.map(([name]) => name), selectFlavor);
 selectFlavor(0);
 
 const origins = [
-  ["埃塞俄比亚", 0, 58, 51, "highland.webp", "盖德奥产区 · 地处东非高地，豆单中这支水洗耶加雪菲常让人联想到花香与柑橘。"],
-  ["哥伦比亚", 2, 26, 55, "andes.webp", "考卡山谷 · 安第斯山系的咖啡产区。展品采用特殊发酵处理，呈现热带水果与酒香。"],
-  ["巴西", 5, 34, 65, null, "喜拉多产区 · 位于巴西中部高原。展品以花生酱、焦糖和牛奶巧克力为风味线索。"],
+  ["埃塞俄比亚", 0, 58, 51, "highland.webp", "西达摩位于埃塞俄比亚南部。豆单标为中浅烘，具体批次风味待杯测记录确认。"],
+  ["哥伦比亚", 10, 26, 55, "andes.webp", "乌伊拉位于哥伦比亚南部安第斯山地，目前为选品候选。"],
+  ["巴西", 13, 34, 65, null, "喜拉多位于巴西中部高原，目前为选品候选。"],
 ];
 function selectOrigin(index) {
   const [name, beanIndex, , , photo, description] = origins[index];
@@ -131,7 +93,7 @@ function selectOrigin(index) {
     '金巴亚咖啡园 · <a href="https://commons.wikimedia.org/wiki/File:Cafe_Quimbaya_2005-08-27.jpg">Shaun McRae</a> · <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a> · 缩放裁切',
     '展品图来自三兄弟咖啡豆单',
   ];
-  get("origin-content").innerHTML = `<img src="${photo ? media(photo) : image(bean)}" alt="" loading="lazy" width="640" height="420"><small>${credits[index]}</small><h3>${name}</h3><p>${description}</p>`;
+  get("origin-content").innerHTML = `${photo ? `<img src="${media(photo)}" alt="" loading="lazy" width="640" height="420"><small>${credits[index]}</small>` : ""}<h3>${name}</h3><p>${description}</p>`;
   get("origin-content").append(beanButton(bean, "查看对应展品 ↗"));
 }
 const originButtons = choices(get("origin-controls"), origins.map(([name]) => name), selectOrigin);
