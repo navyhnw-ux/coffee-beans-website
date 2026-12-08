@@ -47,7 +47,7 @@ const extraFilters = [...document.querySelectorAll("[data-extra]")];
 const confirmedCuppingFacets = {
   // Historical catalogue entries. Blank fields stay unknown until confirmed.
   sidamo: { roast: "中浅烘" },
-  yirgacheffe: { roast: "浅烘焙" },
+  yirgacheffe: { roast: "浅烘焙", brew: "手冲" },
   "spark-blend": { roast: "标准深烘" },
   "rock-blend-1": { roast: "中深烘" },
   "rock-blend-2": { roast: "中深烘" },
@@ -91,9 +91,12 @@ if (search) {
   setOptions(flavorFilter, facets.flatMap(item => item.flavors));
   originFilter.addEventListener("change", filterBeans);
   flavorFilter.addEventListener("change", filterBeans);
+  const params = new URLSearchParams(location.search);
   for (const select of extraFilters) {
     const values = Object.values(confirmedCuppingFacets).map(facets => facets[select.dataset.extra]).filter(Boolean);
     setOptions(select, [...values, "待确认"]);
+    const requested = params.get(select.dataset.extra);
+    if (values.includes(requested)) select.value = requested;
     select.addEventListener("change", filterBeans);
   }
   search.addEventListener("reset", event => {
