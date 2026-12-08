@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>咖啡豆 · 三兄弟咖啡</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gallery.css">
   <script defer src="preview.js"></script>
 </head>
-<body>
+<body class="digital-catalogue">
   <header class="header">
     <a class="brand" href="index.html"><img src="assets/logo.png" width="44" height="44" alt="">三兄弟咖啡</a>
     <nav aria-label="主导航"><a href="coffee.html" aria-current="page">豆单</a><a href="roastery.html">烘焙手记</a><a href="studio.html">工作室</a><a href="wholesale.html">合作</a><a href="os.html">Coffee OS</a></nav>
   </header>
 
   <main>    <section class="coffee section" id="coffee">
-      <div class="section-heading"><div><p class="eyebrow">THE COFFEE SELECTION</p><h1 class="page-title">三兄弟咖啡豆单</h1></div><p>16 支豆款。图片按包装、熟豆与杯测展示，历史风味仅供参考。批次供应、规格及价格请向工作室确认。</p></div>
+      <div class="section-heading"><div><p class="eyebrow">THE COFFEE SELECTION</p><h1 class="page-title">三兄弟咖啡豆单</h1></div><p>16 支豆款。包装与熟豆的无字素材待核对，通用杯测图为工艺示意。历史风味仅供参考。批次供应、规格及价格请向工作室确认。</p></div>
       <div class="demos bean-filters" aria-label="按豆款筛选">
         <button type="button" data-bean-filter="all" aria-pressed="true">全部 16 支</button>
         <button type="button" data-bean-filter="single" aria-pressed="false">单品</button>
@@ -24,102 +25,102 @@
         <label>查找豆款 <input id="bean-query" type="search" placeholder="品名、产地、风味或处理法"></label>
         <label>产地 <select id="bean-origin"><option value="">全部产地</option></select></label>
         <label>风味 <select id="bean-flavor"><option value="">全部风味</option></select></label>
-        <button type="reset">清除筛选</button>
+        <label>烘焙度 <select id="bean-roast" data-extra="roast"><option value="">全部烘焙度</option></select></label><label>酸质 <select id="bean-acidity" data-extra="acidity"><option value="">全部酸质</option></select></label><label>醇厚度 <select id="bean-body" data-extra="body"><option value="">全部醇厚度</option></select></label><label>冲煮方式 <select id="bean-brew" data-extra="brew"><option value="">全部冲煮方式</option></select></label><button type="reset">清除筛选</button>
       </form>
       <p id="bean-results" role="status" hidden></p>
       <div class="selection catalogue">
-        <article data-bean-kind="single">
-          <img src="assets/sidamo-packaging.webp" alt="西达摩包装" loading="lazy" width="314" height="314">
+        <article id="sidamo" data-bean-kind="single">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>单品 · 埃塞俄比亚 西达摩</span><h3>西达摩</h3><p>风味待确认</p><p class="bean-name-en">SIDAMO · 中浅烘</p>
           <button type="button" data-detail="sidamo" data-name="西达摩" data-note="风味笔记待确认。 售价清单所列烘焙度：中浅烘。" data-origin="埃塞俄比亚 西达摩" data-flavor="">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="single">
-          <img src="assets/yirgacheffe-packaging.webp" alt="耶加雪菲包装" loading="lazy" width="314" height="314">
+        <article id="yirgacheffe" data-bean-kind="single">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>单品 · 埃塞俄比亚 耶加雪菲</span><h3>耶加雪菲</h3><p>茉莉花、柠檬柑橘、伯爵红茶</p><p class="bean-name-en">YIRGACHEFFE · 浅烘焙</p>
           <button type="button" data-detail="yirgacheffe" data-name="耶加雪菲" data-note="历史风味档案：茉莉花、柠檬柑橘、伯爵红茶。当前批次风味待确认。 售价清单所列烘焙度：浅烘焙。" data-origin="埃塞俄比亚 耶加雪菲" data-flavor="茉莉花、柠檬柑橘、伯爵红茶">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="single">
-          <img src="assets/nyeri-packaging.webp" alt="涅里包装" loading="lazy" width="314" height="314">
+        <article id="nyeri" data-bean-kind="single">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>单品 · 肯尼亚 涅里</span><h3>涅里</h3><p>乌梅、黑布林、圣女果、黄糖</p><p class="bean-name-en">NYERI</p>
           <button type="button" data-detail="nyeri" data-name="涅里" data-note="历史风味档案：乌梅、黑布林、圣女果、黄糖。当前批次风味待确认。 烘焙度待确认。" data-origin="肯尼亚 涅里" data-flavor="乌梅、黑布林、圣女果、黄糖">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="single">
-          <img src="assets/nyamasheke-packaging.webp" alt="尼亚马谢凯包装" loading="lazy" width="314" height="314">
+        <article id="nyamasheke" data-bean-kind="single">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>单品 · 卢旺达 尼亚马谢凯</span><h3>尼亚马谢凯</h3><p>风味待确认</p><p class="bean-name-en">NYAMASHEKE</p>
           <button type="button" data-detail="nyamasheke" data-name="尼亚马谢凯" data-note="风味笔记待确认。 烘焙度待确认。" data-origin="卢旺达 尼亚马谢凯" data-flavor="">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="single">
-          <img src="assets/huila-packaging.webp" alt="薇拉包装" loading="lazy" width="314" height="314">
+        <article id="huila" data-bean-kind="single">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>单品 · 哥伦比亚 薇拉</span><h3>薇拉</h3><p>风味待确认</p><p class="bean-name-en">HUILA</p>
           <button type="button" data-detail="huila" data-name="薇拉" data-note="风味笔记待确认。 烘焙度待确认。" data-origin="哥伦比亚 薇拉" data-flavor="">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="single">
-          <img src="assets/antigua-packaging.webp" alt="安提瓜包装" loading="lazy" width="314" height="314">
+        <article id="antigua" data-bean-kind="single">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>单品 · 危地马拉 安提瓜</span><h3>安提瓜</h3><p>烤杏仁、黑巧克力、轻微烟熏</p><p class="bean-name-en">ANTIGUA</p>
           <button type="button" data-detail="antigua" data-name="安提瓜" data-note="历史风味档案：烤杏仁、黑巧克力、轻微烟熏。当前批次风味待确认。 烘焙度待确认。" data-origin="危地马拉 安提瓜" data-flavor="烤杏仁、黑巧克力、轻微烟熏">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="single">
-          <img src="assets/tarrazu-packaging.webp" alt="塔拉珠包装" loading="lazy" width="314" height="314">
+        <article id="tarrazu" data-bean-kind="single">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>单品 · 哥斯达黎加 塔拉珠</span><h3>塔拉珠</h3><p>红色浆果、榛果、蜂蜜甜</p><p class="bean-name-en">TARRAZU</p>
           <button type="button" data-detail="tarrazu" data-name="塔拉珠" data-note="历史风味档案：红色浆果、榛果、蜂蜜甜。当前批次风味待确认。 烘焙度待确认。" data-origin="哥斯达黎加 塔拉珠" data-flavor="红色浆果、榛果、蜂蜜甜">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="single">
-          <img src="assets/cerrado-packaging.webp" alt="喜拉多包装" loading="lazy" width="314" height="314">
+        <article id="cerrado" data-bean-kind="single">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>单品 · 巴西 喜拉多</span><h3>喜拉多</h3><p>花生酱、焦糖、牛奶巧克力</p><p class="bean-name-en">CERRADO</p>
           <button type="button" data-detail="cerrado" data-name="喜拉多" data-note="历史风味档案：花生酱、焦糖、牛奶巧克力。当前批次风味待确认。 烘焙度待确认。" data-origin="巴西 喜拉多" data-flavor="花生酱、焦糖、牛奶巧克力">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="single">
-          <img src="assets/sumatra-packaging.webp" alt="苏门答腊包装" loading="lazy" width="314" height="314">
+        <article id="sumatra" data-bean-kind="single">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>单品 · 印度尼西亚 苏门答腊</span><h3>苏门答腊</h3><p>奶油木香、黑糖、草本香料</p><p class="bean-name-en">SUMATRA</p>
           <button type="button" data-detail="sumatra" data-name="苏门答腊" data-note="历史风味档案：奶油木香、黑糖、草本香料。当前批次风味待确认。 烘焙度待确认。" data-origin="印度尼西亚 苏门答腊" data-flavor="奶油木香、黑糖、草本香料">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="single">
-          <img src="assets/baoshan-packaging.webp" alt="保山包装" loading="lazy" width="314" height="314">
+        <article id="baoshan" data-bean-kind="single">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>单品 · 中国云南 保山</span><h3>保山</h3><p>风味待确认</p><p class="bean-name-en">BAOSHAN</p>
           <button type="button" data-detail="baoshan" data-name="保山" data-note="风味笔记待确认。 烘焙度待确认。" data-origin="中国云南 保山" data-flavor="">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="blend">
-          <img src="assets/spark-blend-packaging.webp" alt="星火拼配包装" loading="lazy" width="314" height="314">
+        <article id="spark-blend" data-bean-kind="blend">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>拼配产地待确认</span><h3>星火拼配</h3><p>风味待确认</p><p class="bean-name-en">SPARK BLEND · 标准深烘</p>
           <button type="button" data-detail="spark-blend" data-name="星火拼配" data-note="风味笔记待确认。 售价清单所列烘焙度：标准深烘。" data-origin="拼配产地待确认" data-flavor="">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="blend">
-          <img src="assets/northfield-blend-packaging.webp" alt="Northfield 拼配包装" loading="lazy" width="314" height="314">
+        <article id="northfield-blend" data-bean-kind="blend">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>拼配产地待确认</span><h3>Northfield 拼配</h3><p>风味待确认</p><p class="bean-name-en">NORTHFIELD BLEND</p>
           <button type="button" data-detail="northfield-blend" data-name="Northfield 拼配" data-note="风味笔记待确认。 烘焙度待确认。" data-origin="拼配产地待确认" data-flavor="">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="blend">
-          <img src="assets/rock-blend-1-packaging.webp" alt="岩石拼配 1包装" loading="lazy" width="314" height="314">
+        <article id="rock-blend-1" data-bean-kind="blend">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>拼配产地待确认</span><h3>岩石拼配 1</h3><p>风味待确认</p><p class="bean-name-en">ROCK BLEND 1 · 中深烘</p>
           <button type="button" data-detail="rock-blend-1" data-name="岩石拼配 1" data-note="风味笔记待确认。 售价清单所列烘焙度：中深烘。" data-origin="拼配产地待确认" data-flavor="">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="blend">
-          <img src="assets/rock-blend-2-packaging.webp" alt="岩石拼配 2包装" loading="lazy" width="314" height="314">
+        <article id="rock-blend-2" data-bean-kind="blend">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>拼配产地待确认</span><h3>岩石拼配 2</h3><p>风味待确认</p><p class="bean-name-en">ROCK BLEND 2 · 中深烘</p>
           <button type="button" data-detail="rock-blend-2" data-name="岩石拼配 2" data-note="风味笔记待确认。 售价清单所列烘焙度：中深烘。" data-origin="拼配产地待确认" data-flavor="">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="blend">
-          <img src="assets/morning-blend-packaging.webp" alt="Morning 拼配包装" loading="lazy" width="314" height="314">
+        <article id="morning-blend" data-bean-kind="blend">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>拼配产地待确认</span><h3>Morning 拼配</h3><p>风味待确认</p><p class="bean-name-en">MORNING BLEND</p>
           <button type="button" data-detail="morning-blend" data-name="Morning 拼配" data-note="风味笔记待确认。 烘焙度待确认。" data-origin="拼配产地待确认" data-flavor="">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
         </article>
-        <article data-bean-kind="blend">
-          <img src="assets/deep-lane-blend-packaging.webp" alt="Deep Lane 拼配包装" loading="lazy" width="314" height="314">
+        <article id="deep-lane-blend" data-bean-kind="blend">
+          <div class="bean-photo-pending"><span>无字商品图待确认</span></div>
           <div class="bean-copy"><span>拼配产地待确认</span><h3>Deep Lane 拼配</h3><p>风味待确认</p><p class="bean-name-en">DEEP LANE BLEND</p>
           <button type="button" data-detail="deep-lane-blend" data-name="Deep Lane 拼配" data-note="风味笔记待确认。 烘焙度待确认。" data-origin="拼配产地待确认" data-flavor="">查看豆款 <span aria-hidden="true">↗</span></button>
           <button type="button" data-compare aria-pressed="false" hidden>加入比较</button></div>
@@ -131,10 +132,11 @@
       </section>
       <p class="catalogue-contact"><a class="underlined" href="studio.html#contact">咨询当前豆单与订购 <span aria-hidden="true">↗</span></a> <a class="underlined" href="wholesale.html">批量采购与定制 ↗</a></p>
     </section>
+  <section class="section gallery-band" id="blind-box"><h2>咖啡盲盒</h2><p>独立于常规豆单。内容、规格与供应请咨询工作室。</p><a class="underlined" href="studio.html#contact">咨询盲盒 ↗</a></section>
 </main>
   <footer class="section"><a href="index.html">三兄弟咖啡</a><a href="coffee.html">咖啡豆</a><a href="studio.html">工作室</a><a href="os.html">Coffee OS</a><a href="studio.html#contact">留下联系方式</a></footer>
 
-  <dialog id="detail"><form method="dialog"><button aria-label="关闭豆款详情">关闭</button></form><img id="detail-image" alt="" width="380" height="380"><div id="bean-gallery" hidden>
+  <dialog id="detail"><form method="dialog"><button aria-label="关闭豆款详情">关闭</button></form><img id="detail-image" alt="" width="380" height="380" hidden><div id="bean-gallery" hidden>
   <div class="demos" aria-label="商品图细节"><button type="button" data-slide="0" aria-pressed="true">包装</button><button type="button" data-slide="1" aria-pressed="false">熟豆</button><button type="button" data-slide="2" aria-pressed="false">杯测</button></div>
   <p id="gallery-status" role="status"></p><p id="gallery-flavor"></p>
 </div><h2 id="detail-title"></h2><p id="detail-note"></p></dialog>

@@ -13,14 +13,11 @@ for (const button of document.querySelectorAll("[data-detail]")) {
   button.addEventListener("click", () => {
     const product = button.dataset.detail;
     const image = document.querySelector("#detail-image");
-    image.src = "assets/" + product + (button.dataset.name ? "-packaging.webp" : ".webp");
+    if (!gallery) image.src = "assets/" + product + ".webp";
     image.alt = (button.dataset.name ?? products[product][0]) + "包装";
     document.querySelector("#detail-title").textContent = button.dataset.name ?? products[product][0];
     document.querySelector("#detail-note").textContent = (button.dataset.note ? button.dataset.origin + "。 " + button.dataset.note : products[product][1]) + " 当前规格、价格与库存待核实。";
     if (gallery) {
-      galleryProduct = product;
-      galleryPackaging = image.getAttribute("src");
-      galleryAlt = image.alt;
       const flavor = button.dataset.flavor;
       document.querySelector("#gallery-flavor").textContent = flavor ? "风味："+flavor : "";
       setSlide(0);
@@ -46,6 +43,15 @@ const query = document.querySelector("#bean-query");
 const results = document.querySelector("#bean-results");
 const originFilter = document.querySelector("#bean-origin");
 const flavorFilter = document.querySelector("#bean-flavor");
+const extraFilters = [...document.querySelectorAll("[data-extra]")];
+const confirmedCuppingFacets = {
+  // Historical catalogue entries. Blank fields stay unknown until confirmed.
+  sidamo: { roast: "中浅烘" },
+  yirgacheffe: { roast: "浅烘焙" },
+  "spark-blend": { roast: "标准深烘" },
+  "rock-blend-1": { roast: "中深烘" },
+  "rock-blend-2": { roast: "中深烘" },
+};
 const beanFacets = new Map(catalogue.map(bean => [
   bean,
   {
@@ -67,6 +73,8 @@ function filterBeans() {
     const { origin, flavors } = beanFacets.get(bean);
     bean.hidden = (originFilter.value !== "" && origin !== originFilter.value)
       || (flavorFilter.value !== "" && !flavors.includes(flavorFilter.value))
+      || extraFilters.some(select => select.value &&
+        (confirmedCuppingFacets[bean.id]?.[select.dataset.extra] ?? "待确认") !== select.value)
       || (activeFilter !== "all" && bean.dataset.beanKind !== activeFilter)
       || !terms.every(term => text.includes(term));
     if (!bean.hidden) count++;
@@ -83,11 +91,17 @@ if (search) {
   setOptions(flavorFilter, facets.flatMap(item => item.flavors));
   originFilter.addEventListener("change", filterBeans);
   flavorFilter.addEventListener("change", filterBeans);
+  for (const select of extraFilters) {
+    const values = Object.values(confirmedCuppingFacets).map(facets => facets[select.dataset.extra]).filter(Boolean);
+    setOptions(select, [...values, "待确认"]);
+    select.addEventListener("change", filterBeans);
+  }
   search.addEventListener("reset", event => {
     event.preventDefault();
     query.value = "";
     originFilter.value = "";
     flavorFilter.value = "";
+    for (const select of extraFilters) select.value = "";
     activeFilter = "all";
     for (const filter of filters) filter.setAttribute("aria-pressed", String(filter.dataset.beanFilter === "all"));
     filterBeans();
@@ -142,33 +156,17 @@ const gallery = document.querySelector("#bean-gallery");
 const slides = document.querySelectorAll("[data-slide]");
 const slideNames = ["包装", "熟豆", "杯测"];
 let activeSlide = 0;
-let galleryProduct;
-let galleryPackaging;
-let galleryAlt;
-let imageMap = {};
-const slotKeys = ["packaging", "beans", "cupping"];
-if (gallery && location.protocol !== "file:") {
-  fetch("bean-image-map.json")
-    .then(response => response.ok ? response.json() : null)
-    .then(data => {
-      imageMap = data?.images ?? {};
-      if (galleryProduct && detail.open) setSlide(activeSlide);
-    })
-    .catch(() => {});
-}
 function setSlide(index) {
   activeSlide = index;
   const image = document.querySelector("#detail-image");
-  const mapped = imageMap[galleryProduct]?.[slotKeys[index]];
-  const src = typeof mapped === "string" && /^[a-z0-9-]+\.webp$/.test(mapped)
-    ? "assets/" + mapped
-    : index === 0 ? galleryPackaging : undefined;
-  image.hidden = !src;
-  if (src) {
-    image.src = src;
-    image.alt = index === 0 ? galleryAlt : slideNames[index] + "照片";
+  image.hidden = index !== 2;
+  if (index === 2) {
+    image.src = "assets/v4/craft/cupping.webp";
+    image.alt = "通用杯测工艺概念图";
   }
-  document.querySelector("#gallery-status").textContent = slideNames[index] + (src ? "照片" : "照片待提供。");
+  document.querySelector("#gallery-status").textContent = index === 2
+    ? "杯测工艺示意。该豆款的独立杯测图待补充。"
+    : slideNames[index] + "无字商品图待核对。";
   for (const slide of slides) slide.setAttribute("aria-pressed", String(Number(slide.dataset.slide) === index));
 }
 if (gallery) {

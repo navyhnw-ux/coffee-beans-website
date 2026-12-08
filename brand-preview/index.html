@@ -3,49 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>三兄弟咖啡 · 官网设计预览</title>
+  <meta name="description" content="三兄弟咖啡的应季豆单、烘焙工艺、冲煮指南及店铺供豆合作。">
+  <title>三兄弟咖啡 · 从一颗豆，到一杯咖啡</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gallery.css">
   <script defer src="preview.js"></script>
+  <script defer src="gallery.js"></script>
 </head>
-<body>
-  <header class="header">
-    <a class="brand" href="#start"><img src="assets/logo.png" width="44" height="44" alt="">三兄弟咖啡</a>
-    <nav aria-label="主导航"><a href="coffee.html">豆单</a><a href="roastery.html">烘焙手记</a><a href="studio.html">工作室</a><a href="wholesale.html">合作</a><a href="os.html">Coffee OS</a></nav>
-  </header>
-  <main id="start">
-    <section class="hero" aria-labelledby="main-title">
-      <div class="hero-copy">
-        <p class="eyebrow">THREE BROTHERS COFFEE</p>
-        <h1 id="main-title">从一颗豆，<br>到一杯咖啡。</h1>
-        <p id="hero-description">沿着产地、烘焙与杯测的记录，找到你想慢慢喝的一杯。</p>
-        <a class="underlined" href="coffee.html">浏览咖啡豆 <span aria-hidden="true">↘</span></a>
-      </div>
-      <img class="hero-photo" src="assets/hero.webp" alt="三兄弟咖啡原官网品牌摄影" fetchpriority="high" width="1500" height="1000">
-    </section>
-    <section class="coffee section" id="coffee">
-      <div class="section-heading"><div><p class="eyebrow">THE COFFEE SELECTION</p><h2>今天，想喝哪一杯？</h2></div><p>品名来自原官网目录。当前价格、规格及库存待核实。</p></div>
-      <div class="selection">
-        <article><img src="assets/ethiopia.webp" alt="耶加雪菲咖啡包装" loading="lazy" width="680" height="680"><span>单品 · 水洗</span><h3>埃塞俄比亚 耶加雪菲</h3><button type="button" data-detail="ethiopia">查看豆款 <span aria-hidden="true">↗</span></button></article>
-        <article><img src="assets/brazil.webp" alt="巴西喜拉多咖啡包装" loading="lazy" width="680" height="680"><span>单品 · 日晒</span><h3>巴西 喜拉多</h3><button type="button" data-detail="brazil">查看豆款 <span aria-hidden="true">↗</span></button></article>
-        <article><img src="assets/blend.webp" alt="曼巴拼配咖啡包装" loading="lazy" width="680" height="680"><span>意式 · 拼配</span><h3>「曼巴」经典意式拼配</h3><button type="button" data-detail="blend">查看豆款 <span aria-hidden="true">↗</span></button></article>
-      </div>
-    </section>
-    <section class="process section" id="process">
-      <img src="assets/story.webp" alt="三兄弟咖啡工作室品牌照片" loading="lazy" width="900" height="700">
-      <div><p class="eyebrow">ROASTING NOTES</p><h2>烘焙手记</h2><p>从生豆入库到包装，我们把每一步留下的记录串成一条路径。</p>
-        <details open><summary>生豆与烘焙</summary><p>从产地与处理法开始，记录烘焙批次和曲线。</p></details>
-        <details><summary>冷却与杯测</summary><p>杯测记录帮助判断一批咖啡是否符合放行要求。</p></details>
-        <details><summary>包装与溯源</summary><p>通过公开批次码查看经审核发布的履历。</p></details>
-        <a class="underlined" href="roastery.html">阅读工艺手记 <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-    <section class="studio-teaser section">
-      <p class="eyebrow">OUR STUDIO</p>
-      <h2>三个人，一间烘焙工作室。</h2>
-      <p>从小批次烘焙、杯测到包装，每批记录都会回到下一次烘焙。想聊冲煮、询问当期豆单，或为店铺找一支拼配，都欢迎来找我们。</p>
-      <div class="studio-actions"><a class="underlined" href="studio.html">阅读工作室故事 ↗</a><a class="underlined" href="studio.html#contact">留下联系方式 ↗</a><a class="underlined" href="wholesale.html">批发与定制 ↗</a></div>
-    </section>
-    <section class="os section" id="os">
+<body class="digital-gallery">
+<a class="skip-link" href="#start">跳至正文</a>
+<header class="header gallery-header">
+  <a class="brand" href="index.html"><img src="assets/logo.png" width="44" height="44" alt="">三兄弟咖啡</a>
+  <nav aria-label="主导航"><a href="coffee.html">豆单</a><a href="#craft">烘焙</a><a href="#brew">冲煮</a><a href="wholesale.html">合作</a></nav>
+</header>
+<main id="start">
+  <section class="gallery-hero" aria-labelledby="main-title">
+    <div class="hero-gallery-copy">
+      <h1 id="main-title">从一颗豆，<br>到一杯咖啡。</h1>
+      <a class="underlined" href="#coffee">浏览应季豆单 <span aria-hidden="true">↘</span></a>
+    </div>
+    <figure>
+      <picture><source media="(max-width: 640px)" srcset="assets/v4/concept/hero-green-mobile.webp"><img src="assets/v4/concept/hero-green.webp" alt="森林绿色调中陈列的无字咖啡包装" width="1536" height="1024" fetchpriority="high" decoding="async"></picture>
+      <figcaption>包装概念图</figcaption>
+    </figure>
+  </section>
+  <section class="gallery-section" id="journey">
+    <div class="gallery-heading"><h2>一颗咖啡豆的旅程</h2><p>同一颗豆，从生豆、烘焙走到萃取和品饮。画面使用工艺示意图。</p></div>
+    <div class="journey-grid">
+      <div class="journey-stage" aria-hidden="true"><div class="journey-art"><figure class=current aria-hidden="true"><img src="assets/v4/story/green-beans.webp" alt="" width="217" height="135"  decoding="async"><figcaption>生豆 · 工艺示意</figcaption></figure><figure  aria-hidden="true"><img src="assets/v4/craft/roasting.webp" alt="" width="191" height="140"  decoding="async"><figcaption>烘焙 · 工艺示意</figcaption></figure><figure  aria-hidden="true"><img src="assets/v4/craft/beans-macro.webp" alt="" width="1536" height="1024"  decoding="async"><figcaption>熟豆 · 工艺示意</figcaption></figure><figure  aria-hidden="true"><img src="assets/v4/story/grinding.webp" alt="" width="250" height="204"  decoding="async"><figcaption>研磨 · 工艺示意</figcaption></figure><figure  aria-hidden="true"><img src="assets/v4/story/extraction.webp" alt="" width="248" height="204"  decoding="async"><figcaption>萃取 · 工艺示意</figcaption></figure><figure  aria-hidden="true"><img src="assets/v4/story/cup.webp" alt="" width="252" height="204"  decoding="async"><figcaption>成品 · 工艺示意</figcaption></figure></div><div class="journey-line"></div></div>
+      <div class="journey-steps"><article data-step><span>01 / 06</span><h3>生豆</h3><p>观察粒径、含水与处理方式，再确定这批豆的烘焙计划。</p></article><article data-step><span>02 / 06</span><h3>烘焙</h3><p>用时间、温度和取样观察，记录每一锅的变化。</p></article><article data-step><span>03 / 06</span><h3>熟豆</h3><p>出炉后及时冷却，观察颜色和均匀度。</p></article><article data-step><span>04 / 06</span><h3>研磨</h3><p>调整研磨粗细，让不同冲煮方式获得合适的流速。</p></article><article data-step><span>05 / 06</span><h3>萃取</h3><p>让水温、粉水比与接触时间一起影响杯中的平衡。</p></article><article data-step><span>06 / 06</span><h3>成品</h3><p>品饮时留意香气、甜感和余韵，也记下放凉后的变化。</p></article></div>
+    </div>
+  </section>
+  <section class="gallery-section gallery-band" id="coffee">
+    <div class="gallery-heading"><h2>应季咖啡豆单</h2><p>10 支单品、6 支拼配。当前供应与价格可向工作室确认。</p></div>
+    <ul class="gallery-rail" aria-label="16 支豆款，横向滚动" tabindex="0"><li><a href="coffee.html#sidamo"><span>01</span><strong>西达摩</strong><small>单品</small></a></li><li><a href="coffee.html#yirgacheffe"><span>02</span><strong>耶加雪菲</strong><small>单品</small></a></li><li><a href="coffee.html#nyeri"><span>03</span><strong>涅里</strong><small>单品</small></a></li><li><a href="coffee.html#nyamasheke"><span>04</span><strong>尼亚马谢凯</strong><small>单品</small></a></li><li><a href="coffee.html#huila"><span>05</span><strong>薇拉</strong><small>单品</small></a></li><li><a href="coffee.html#antigua"><span>06</span><strong>安提瓜</strong><small>单品</small></a></li><li><a href="coffee.html#tarrazu"><span>07</span><strong>塔拉珠</strong><small>单品</small></a></li><li><a href="coffee.html#cerrado"><span>08</span><strong>喜拉多</strong><small>单品</small></a></li><li><a href="coffee.html#sumatra"><span>09</span><strong>苏门答腊</strong><small>单品</small></a></li><li><a href="coffee.html#baoshan"><span>10</span><strong>保山</strong><small>单品</small></a></li><li><a href="coffee.html#spark-blend"><span>11</span><strong>星火拼配</strong><small>拼配</small></a></li><li><a href="coffee.html#northfield-blend"><span>12</span><strong>Northfield 拼配</strong><small>拼配</small></a></li><li><a href="coffee.html#rock-blend-1"><span>13</span><strong>岩石拼配 1</strong><small>拼配</small></a></li><li><a href="coffee.html#rock-blend-2"><span>14</span><strong>岩石拼配 2</strong><small>拼配</small></a></li><li><a href="coffee.html#morning-blend"><span>15</span><strong>Morning 拼配</strong><small>拼配</small></a></li><li><a href="coffee.html#deep-lane-blend"><span>16</span><strong>Deep Lane 拼配</strong><small>拼配</small></a></li></ul>
+    <div class="gallery-actions"><a class="underlined" href="coffee.html">完整豆单与双豆比较 ↗</a><a class="underlined" href="coffee.html#blind-box">咖啡盲盒 ↗</a></div>
+  </section>
+  <section class="gallery-section" id="flavor">
+    <div class="gallery-heading"><h2>风味探索</h2><p>从香气入手，查看原有档案中记录过这类风味的豆款。</p></div>
+    <div class="flavor-picks" aria-label="选择风味"><button type="button" data-flavor-key="floral" data-notes="茉莉花" data-copy="茉莉、白花一类轻盈的香气。" aria-pressed="true"><img src="assets/v4/flavor/floral.webp" alt="" width="184" height="137" loading="lazy" decoding="async"><span>花香</span></button><button type="button" data-flavor-key="citrus" data-notes="柠檬柑橘" data-copy="明快的果酸，常让人想起柠檬或橙皮。" aria-pressed="false"><img src="assets/v4/flavor/citrus.webp" alt="" width="196" height="137" loading="lazy" decoding="async"><span>柑橘</span></button><button type="button" data-flavor-key="berry" data-notes="红色浆果" data-copy="红莓或黑莓般聚拢的果香。" aria-pressed="false"><img src="assets/v4/flavor/berry.webp" alt="" width="186" height="137" loading="lazy" decoding="async"><span>浆果</span></button><button type="button" data-flavor-key="tropical" data-notes="" data-copy="熟芒果、菠萝一类饱满的果香。" aria-pressed="false"><img src="assets/v4/flavor/tropical.webp" alt="" width="178" height="137" loading="lazy" decoding="async"><span>热带水果</span></button><button type="button" data-flavor-key="nuts" data-notes="烤杏仁、榛果、花生酱" data-copy="烤杏仁、榛果或花生酱般的香气。" aria-pressed="false"><img src="assets/v4/flavor/nuts.webp" alt="" width="192" height="137" loading="lazy" decoding="async"><span>坚果</span></button><button type="button" data-flavor-key="chocolate" data-notes="黑巧克力、牛奶巧克力" data-copy="从牛奶巧克力的柔和甜感到黑巧克力的微苦。" aria-pressed="false"><img src="assets/v4/flavor/chocolate.webp" alt="" width="189" height="137" loading="lazy" decoding="async"><span>巧克力</span></button><button type="button" data-flavor-key="caramel" data-notes="焦糖" data-copy="糖受热后的香气，甜感常随降温变得清晰。" aria-pressed="false"><img src="assets/v4/flavor/caramel.webp" alt="" width="186" height="137" loading="lazy" decoding="async"><span>焦糖</span></button><button type="button" data-flavor-key="tea" data-notes="伯爵红茶" data-copy="类似红茶或花茶的香气与收口。" aria-pressed="false"><img src="assets/v4/flavor/tea.webp" alt="" width="177" height="137" loading="lazy" decoding="async"><span>茶感</span></button></div>
+    <div id="flavor-result" class="flavor-result" aria-live="polite"><p id="flavor-copy">茉莉、白花一类轻盈的香气。</p><div id="flavor-matches"><a href="coffee.html#yirgacheffe">耶加雪菲</a></div></div>
+  </section>
+  <section class="gallery-section gallery-craft" id="craft">
+    <figure><img src="assets/v4/concept/roastery.webp" alt="烘焙设备与空间的概念画面" width="1672" height="941" loading="lazy" decoding="async"><figcaption>烘焙空间概念图</figcaption></figure>
+    <div><h2>小批量烘焙</h2><p>先认识应季生豆，再用小批量试烘调整参数。出炉记录、冷却与杯测接续进行，帮助判断何时可以包装。</p><a class="underlined" href="roastery.html">阅读烘焙手记 ↗</a><a class="underlined" href="studio.html">认识工作室 ↗</a></div>
+  </section>
+  <section class="gallery-section" id="origin">
+    <div class="gallery-heading"><h2>产地与处理</h2><p>每个环节都会在杯中留下痕迹。实际批次信息请查询批次履历。</p></div>
+    <figure class="origin-photo"><img src="assets/v4/origin/coffee-landscape.webp" alt="咖啡种植地的概念画面" width="754" height="369" loading="lazy" decoding="async"><figcaption>产地概念图</figcaption></figure>
+    <ol class="gallery-timeline"><li><h3>采摘</h3><p>选取成熟咖啡果。</p></li><li><h3>处理</h3><p>按日晒、水洗等方法取出并处理种子。</p></li><li><h3>干燥</h3><p>在适合的环境中逐步降低含水率。</p></li><li><h3>运输</h3><p>封装生豆并记录流转信息。</p></li><li><h3>烘焙</h3><p>按照豆种特性调整每批烘焙。</p></li><li><h3>杯测</h3><p>用一致的条件记录香气和滋味。</p></li></ol>
+    <a class="underlined" href="roastery.html">查询公开批次 ↗</a>
+  </section>
+  <section class="gallery-section gallery-band" id="brew">
+    <div class="gallery-heading"><h2>冲煮指南</h2><p>从通用起始参数试起，按流速和口感调整。个别豆款的冲煮建议以已确认档案为准。</p></div>
+    <div class="brew-list"><details><summary>手冲</summary><div><img src="assets/v4/brew/pour-over.webp" alt="" width="265" height="147" loading="lazy" decoding="async"><p><strong>15 g 粉 · 240 g 水 · 92–94°C</strong><br>先用约 30 g 水闷蒸 30 秒，再分段注水，总时间约 2 分 30 秒。</p></div></details><details><summary>意式</summary><div><img src="assets/v4/brew/espresso.webp" alt="" width="257" height="147" loading="lazy" decoding="async"><p><strong>18 g 粉 · 约 36 g 液 · 92–94°C</strong><br>从 25–30 秒起调。流速太快先磨细，过慢则磨粗。</p></div></details><details><summary>美式</summary><div><img src="assets/v4/brew/americano.webp" alt="" width="265" height="147" loading="lazy" decoding="async"><p><strong>36 g 浓缩 · 约 100–150 g 水</strong><br>先加水再倒入浓缩，按口味调整水量。</p></div></details><details><summary>拿铁</summary><div><img src="assets/v4/brew/latte.webp" alt="" width="246" height="147" loading="lazy" decoding="async"><p><strong>36 g 浓缩 · 约 150–200 g 牛奶</strong><br>将牛奶加热至约 55–65°C，打出细腻微泡后倒入。</p></div></details><details><summary>冷萃</summary><div><img src="assets/v4/brew/cold-brew.webp" alt="" width="243" height="147" loading="lazy" decoding="async"><p><strong>50 g 粗磨粉 · 500 g 冷水</strong><br>冷藏浸泡 12–16 小时后过滤，饮用时可加水或冰。</p></div></details><details><summary>法压</summary><div><img src="assets/v4/brew/french-press.webp" alt="" width="224" height="147" loading="lazy" decoding="async"><p><strong>18 g 中粗磨粉 · 300 g 水 · 93°C</strong><br>浸泡 4 分钟，缓慢压下滤网并倒出。</p></div></details></div>
+    <a class="underlined" href="coffee.html">查看有冲煮记录的豆款 ↗</a>
+  </section>
+  <section class="gallery-section gallery-craft" id="partners">
+    <figure><img src="assets/v4/concept/pack-cream.webp" alt="纸白色无字包装的概念画面" width="1122" height="1402" loading="lazy" decoding="async"><figcaption>合作包装概念图</figcaption></figure>
+    <div><h2>为店铺找一杯咖啡</h2><p>咖啡店供豆、样品申请、定制拼配及长期合作。欢迎带上店铺出品方式和预计用量，让我们从样品聊起。</p><a class="underlined" href="wholesale.html">了解批发与定制 ↗</a><a class="underlined" href="studio.html#contact">申请样品与咨询 ↗</a></div>
+  </section>
+  <section class="os section" id="os">
       <p class="eyebrow">THREE BROTHERS COFFEE OS</p><h2>一杯咖啡的记录。</h2>
       <p>连接工作室的库存、烘焙、杯测与公开批次履历。</p>
       <div class="demos" aria-label="Coffee OS 功能演示">
@@ -56,8 +74,10 @@
       <div class="demo-panel" aria-live="polite"><p>演示数据</p><h3 id="demo-title">生豆库存</h3><p id="demo-body">演示批次 A · 入库、领用、余量</p><img id="demo-curve" src="assets/demo-curve.svg" alt="采用演示数据绘制的烘焙曲线" width="420" height="145" hidden></div>
       <a class="underlined" href="os.html">探索 Coffee OS <span aria-hidden="true">↗</span></a>
     </section>
-  </main>
-  <footer class="section"><a href="#start">三兄弟咖啡</a><a href="coffee.html">咖啡豆</a><a href="studio.html">工作室</a><a href="os.html">Coffee OS</a><a href="studio.html#contact">留下联系方式</a></footer>
-  <dialog id="detail"><form method="dialog"><button aria-label="关闭豆款详情">关闭</button></form><img id="detail-image" alt="" width="380" height="380"><h2 id="detail-title"></h2><p id="detail-note"></p></dialog>
+</main>
+<footer class="gallery-footer section">
+  <div><a class="brand" href="#start"><img src="assets/logo.png" width="52" height="52" alt="">三兄弟咖啡</a><p>应季咖啡豆、小批量烘焙与店铺供豆。</p></div>
+  <nav aria-label="页脚导航"><a href="coffee.html">咖啡豆</a><a href="wholesale.html">合作</a><a href="studio.html#contact">联系方式 · 微信与小红书</a><a href="os.html">Coffee OS</a></nav>
+</footer>
 </body>
 </html>
