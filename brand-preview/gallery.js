@@ -15,12 +15,11 @@ function stickyOffset() {
   return parseFloat(getComputedStyle(stage).top);
 }
 
-const jumps = steps.map((step, index) => {
+const jumps = steps.map(step => {
   const button = document.createElement("button");
   const name = step.querySelector("h3").textContent;
   button.type = "button";
-  button.textContent = String(index + 1).padStart(2, "0");
-  button.setAttribute("aria-label", name);
+  button.textContent = name;
   button.addEventListener("click", () => {
     const top = journey.getBoundingClientRect().top + scrollY - stickyOffset();
     scrollTo({ top: top + step.offsetTop + 4, behavior: "smooth" });
