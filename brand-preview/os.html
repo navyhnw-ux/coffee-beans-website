@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee OS · 三兄弟咖啡</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="index.html"><img src="assets/logo.png" width="44" height="44" alt="">三兄弟咖啡</a>
+    <nav aria-label="主导航"><a href="coffee.html">豆单</a><a href="roastery.html">烘焙手记</a><a href="studio.html">工作室</a><a href="wholesale.html">合作</a><a href="os.html" aria-current="page">Coffee OS</a></nav>
+  </header>
+
+  <main>    <section class="os section" id="os">
+      <p class="eyebrow">THREE BROTHERS COFFEE OS</p><h1 class="page-title">一杯咖啡的记录。</h1>
+      <p>连接工作室的库存、烘焙、杯测与公开批次履历。</p>
+      <div class="demos" aria-label="Coffee OS 功能演示">
+        <button type="button" data-demo="inventory" aria-pressed="true">生豆库存</button>
+        <button type="button" data-demo="roast" aria-pressed="false">烘焙曲线</button>
+        <button type="button" data-demo="trace" aria-pressed="false">批次溯源</button>
+      </div>
+      <div class="demo-panel" aria-live="polite"><p>演示数据</p><h3 id="demo-title">生豆库存</h3><p id="demo-body">演示批次 A · 入库、领用、余量</p><img id="demo-curve" src="assets/demo-curve.svg" alt="采用演示数据绘制的烘焙曲线" width="420" height="145" hidden></div>
+      <p class="os-links"><a href="https://app.tbcoffeeos.com/tablet">iPad 门店入口 ↗</a></p>
+      <a class="underlined" href="https://app.tbcoffeeos.com/login">登录 Coffee OS <span aria-hidden="true">↗</span></a>
+    </section>
+</main>
+  <footer class="section"><a href="index.html">三兄弟咖啡</a><a href="coffee.html">咖啡豆</a><a href="studio.html">工作室</a><a href="os.html">Coffee OS</a><a href="studio.html#contact">留下联系方式</a></footer>
+
+
+</body>
+</html>
