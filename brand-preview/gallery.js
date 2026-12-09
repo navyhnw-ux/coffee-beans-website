@@ -1,53 +1,97 @@
 const hero = document.querySelector(".gallery-hero");
 const journey = document.querySelector(".journey-grid");
-const steps = [...document.querySelectorAll("[data-step]")];
-const frames = [...document.querySelectorAll(".journey-art figure")];
+const stage = journey.querySelector(".journey-stage");
+const steps = [...journey.querySelectorAll("[data-step]")];
+const frames = [...journey.querySelectorAll(".journey-art figure")];
+const count = stage.querySelector(".journey-count");
+const title = stage.querySelector(".journey-title");
+const description = stage.querySelector(".journey-description");
+const navigation = stage.querySelector(".journey-jumps");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let activeStep = 0;
+let activeStep = -1;
 let queued = false;
+
+function stickyOffset() {
+  return parseFloat(getComputedStyle(stage).top);
+}
+
+const jumps = steps.map((step, index) => {
+  const button = document.createElement("button");
+  const name = step.querySelector("h3").textContent;
+  button.type = "button";
+  button.textContent = String(index + 1).padStart(2, "0");
+  button.setAttribute("aria-label", name);
+  button.addEventListener("click", () => {
+    const top = journey.getBoundingClientRect().top + scrollY - stickyOffset();
+    scrollTo({ top: top + step.offsetTop + 4, behavior: "smooth" });
+  });
+  navigation.append(button);
+  return button;
+});
+
+function showStep(index) {
+  if (index === activeStep) return;
+  frames[activeStep]?.classList.remove("current");
+  jumps[activeStep]?.removeAttribute("aria-current");
+  const step = steps[index];
+  count.textContent = step.querySelector("span").textContent;
+  title.textContent = step.querySelector("h3").textContent;
+  description.textContent = step.querySelector("p").textContent;
+  frames[index].classList.add("current");
+  jumps[index].setAttribute("aria-current", "step");
+  stage.dataset.stepIndex = String(index + 1);
+  for (const line of [title, description]) {
+    for (const animation of line.getAnimations()) animation.cancel();
+    line.animate([{ opacity: .25, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }], {
+      duration: 300,
+      easing: "ease-out",
+    });
+  }
+  activeStep = index;
+}
 
 function renderScroll() {
   queued = false;
-  if (reduceMotion.matches) {
-    hero.removeAttribute("style");
-    journey.removeAttribute("style");
-    frames[activeStep].classList.remove("current");
-    activeStep = 0;
-    frames[0].classList.add("current");
-    return;
-  }
+  if (reduceMotion.matches) return;
   const heroBounds = hero.getBoundingClientRect();
   if (heroBounds.bottom > 0) {
     const progress = Math.min(1, Math.max(0, -heroBounds.top / heroBounds.height));
-    hero.style.setProperty("--hero-scale", 1 + progress * .08);
-    hero.style.setProperty("--hero-opacity", 1 - progress * .75);
-    hero.style.setProperty("--hero-shift", progress * -26 + "px");
+    hero.style.setProperty("--hero-scale", 1.06 + progress * .23);
+    hero.style.setProperty("--hero-opacity", 1 - progress * .64);
+    hero.style.setProperty("--hero-shift", progress * -38 + "px");
   }
   const bounds = journey.getBoundingClientRect();
   if (bounds.top > innerHeight || bounds.bottom < 0) return;
-  const marker = innerHeight * .63;
-  const next = steps.reduce((index, step, i) => step.getBoundingClientRect().top < marker ? i : index, 0);
-  const step = steps[next].getBoundingClientRect();
-  const progress = Math.min(1, Math.max(0, (marker - step.top) / step.height));
-  if (next !== activeStep) {
-    frames[activeStep].classList.remove("current");
-    frames[next].classList.add("current");
-    activeStep = next;
-  }
-  journey.style.setProperty("--journey-progress", (next + progress) / steps.length);
-  journey.style.setProperty("--step-scale", 1 + progress * .04);
+  const travel = Math.max(0, stickyOffset() - bounds.top);
+  const stepHeight = steps[0].offsetHeight;
+  if (!stepHeight) return;
+  const position = Math.min(steps.length - .001, travel / stepHeight);
+  showStep(Math.floor(position));
+  journey.style.setProperty("--journey-progress", position / (steps.length - .001));
+  journey.style.setProperty("--step-scale", 1 + (position % 1) * .1);
+  journey.style.setProperty("--frame-shift", (position % 1) * -8 + "px");
 }
 
 function requestRender() {
-  if (!queued) {
-    queued = true;
-    requestAnimationFrame(renderScroll);
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(renderScroll);
+}
+
+function syncMotion() {
+  journey.classList.toggle("journey-ready", !reduceMotion.matches);
+  if (reduceMotion.matches) {
+    hero.removeAttribute("style");
+    journey.removeAttribute("style");
+  } else {
+    showStep(0);
+    requestRender();
   }
 }
 addEventListener("scroll", requestRender, { passive: true });
 addEventListener("resize", requestRender);
-reduceMotion.addEventListener("change", requestRender);
-requestRender();
+reduceMotion.addEventListener("change", syncMotion);
+syncMotion();
 
 const flavorButtons = [...document.querySelectorAll("[data-flavor-key]")];
 const flavorCopy = document.querySelector("#flavor-copy");
