@@ -59,13 +59,17 @@ for (const button of flavorButtons) {
     flavorCopy.textContent = button.dataset.copy;
     flavorMatches.textContent = "正在读取风味档案…";
     try {
-      flavorData ??= await fetch("gallery-flavors.json").then(response => {
+      flavorData ??= fetch("gallery-flavors.json").then(response => {
         if (!response.ok) throw new Error("档案加载失败");
         return response.json();
+      }).catch(error => {
+        flavorData = undefined;
+        throw error;
       });
+      const beans = await flavorData;
       if (button.getAttribute("aria-pressed") !== "true") return;
       const notes = button.dataset.notes.split("、").filter(Boolean);
-      const matches = flavorData.filter(bean => bean.notes.some(note => notes.includes(note)));
+      const matches = beans.filter(bean => bean.notes.some(note => notes.includes(note)));
       flavorMatches.replaceChildren(...matches.map(bean => {
         const link = document.createElement("a");
         link.href = "coffee.html#" + bean.id;

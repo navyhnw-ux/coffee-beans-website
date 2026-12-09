@@ -9,6 +9,7 @@
   <script defer src="preview.js"></script>
 </head>
 <body class="digital-catalogue">
+  <a class="skip-link" href="#coffee">跳至豆单</a>
   <header class="header">
     <a class="brand" href="index.html"><img src="assets/logo.png" width="44" height="44" alt="">三兄弟咖啡</a>
     <nav aria-label="主导航"><a href="coffee.html" aria-current="page">豆单</a><a href="roastery.html">烘焙手记</a><a href="studio.html">工作室</a><a href="wholesale.html">合作</a><a href="os.html">Coffee OS</a></nav>
@@ -136,7 +137,7 @@
 </main>
   <footer class="section"><a href="index.html">三兄弟咖啡</a><a href="coffee.html">咖啡豆</a><a href="studio.html">工作室</a><a href="os.html">Coffee OS</a><a href="studio.html#contact">留下联系方式</a></footer>
 
-  <dialog id="detail"><form method="dialog"><button aria-label="关闭豆款详情">关闭</button></form><img id="detail-image" alt="" width="380" height="380" hidden><div id="bean-gallery" hidden>
+  <dialog id="detail" aria-labelledby="detail-title" aria-describedby="detail-note"><form method="dialog"><button autofocus aria-label="关闭豆款详情">关闭</button></form><img id="detail-image" alt="" width="380" height="380" hidden><div id="bean-gallery" hidden>
   <div class="demos" aria-label="商品图细节"><button type="button" data-slide="0" aria-pressed="true">包装</button><button type="button" data-slide="1" aria-pressed="false">熟豆</button><button type="button" data-slide="2" aria-pressed="false">杯测</button></div>
   <p id="gallery-status" role="status"></p><p id="gallery-flavor"></p>
 </div><h2 id="detail-title"></h2><p id="detail-note"></p></dialog>

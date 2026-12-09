@@ -125,7 +125,7 @@ function renderComparison(message) {
   slots.replaceChildren();
   for (const bean of selected) {
     const item = document.createElement("article");
-    for (const selector of ["h3", ".bean-copy span", ".bean-copy p"]) {
+    for (const selector of ["h3", ".bean-copy span", ".bean-copy p", ".bean-name-en"]) {
       item.append(bean.querySelector(selector).cloneNode(true));
     }
     slots.append(item);
@@ -186,4 +186,5 @@ if (gallery) {
     }
     start = undefined;
   }, { passive: true });
+  detail.addEventListener("touchcancel", () => { start = undefined; }, { passive: true });
 }
