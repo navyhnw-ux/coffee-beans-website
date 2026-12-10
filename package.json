@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
+    "dev": "npm run prepare:gallery && next dev",
+    "build": "npm run prepare:gallery && prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
     "test": "jest",
@@ -15,7 +15,9 @@
     "db:seed": "tsx prisma/seed.ts",
     "postinstall": "prisma generate",
     "export:cloud-seed": "tsx scripts/export-cloud-seed.ts",
-    "build:cloud-image-import": "tsx scripts/build-cloud-image-import.ts"
+    "build:cloud-image-import": "tsx scripts/build-cloud-image-import.ts",
+    "prepare:gallery": "node brand-preview/build-preview.mjs public/v3 --v3-only",
+    "cms:create-editor": "tsx scripts/cms-create-editor.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

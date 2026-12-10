@@ -1,0 +1,265 @@
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+import { beanIds, navLabels, type SiteContent } from "@/lib/cms/content";
+import beanImages from "../../brand-preview/bean-image-map.json";
+
+const cmsHeaders = { "Content-Type": "application/json", "X-Website-Cms": "1" };
+const inputStyle = "w-full rounded-md border border-stone-400 bg-white px-3 py-2 text-stone-900";
+const buttonStyle = "rounded-md bg-espresso px-4 py-2 font-medium text-white disabled:opacity-50";
+const outlineStyle = "rounded-md border border-stone-400 px-4 py-2 font-medium disabled:opacity-50";
+const eventNames = { save: "保存草稿", publish: "发布", rollback: "回滚" };
+
+type Account = { email: string; role: "editor" | "publisher" };
+type Audit = { id: string; action: keyof typeof eventNames; revisionId: string; actorEmail: string; createdAt: string };
+type Dashboard = {
+  editor: Account;
+  state: { version: number; draftId: string | null; publishedId: string | null };
+  draft: { id: string; content: SiteContent } | null;
+  audit: Audit[];
+};
+
+async function request<T>(url: string, options?: RequestInit) {
+  const response = await fetch(url, { cache: "no-store", ...options });
+  const payload = await response.json().catch(() => ({}));
+  if (response.status === 401 && !options) return null;
+  if (!response.ok) {
+    const fields = payload.fields?.length ? "（" + payload.fields.join("、") + "）" : "";
+    throw new Error((payload.error ?? "请求失败，请重试") + fields);
+  }
+  return payload as T;
+}
+
+function Field({ label, name, value, placeholder, type = "text" }: {
+  label: string;
+  name: string;
+  value?: string;
+  placeholder?: string;
+  type?: "text" | "email";
+}) {
+  return <label className="grid gap-1 text-sm font-medium">
+    {label}
+    <input className={inputStyle} defaultValue={value} name={name} placeholder={placeholder} type={type} maxLength={600} />
+  </label>;
+}
+
+function readDraft(form: HTMLFormElement): SiteContent {
+  const fields = new FormData(form);
+  function value(name: string) {
+    return String(fields.get(name) ?? "").trim();
+  }
+  const home = {
+    title: value("home-title") || undefined,
+    description: value("home-description") || undefined,
+    heroImage: value("home-image") || undefined,
+  };
+  const os = {
+    title: value("os-title") || undefined,
+    description: value("os-description") || undefined,
+    demoDescription: value("os-demo") || undefined,
+  };
+  const contact = {
+    description: value("contact-description") || undefined,
+    email: value("contact-email"),
+    wechatUrl: value("contact-wechat"),
+    xiaohongshuUrl: value("contact-xiaohongshu"),
+  };
+  const nav = Object.fromEntries(
+    Object.keys(navLabels).map(href => [href, value("nav-" + href)]).filter(([, label]) => label),
+  );
+  const beans = Object.fromEntries(beanIds.flatMap(id => {
+    const name = value(id + "-name");
+    const notes = value(id + "-notes").split("、").map(note => note.trim()).filter(Boolean);
+    const packaging = value(id + "-packaging");
+    const beans = value(id + "-beans");
+    const cupping = value(id + "-cupping");
+    if (!name && !notes.length && !packaging && !beans && !cupping) return [];
+    return [[id, {
+      name: name || undefined,
+      notes: notes.length ? notes : undefined,
+      packaging: packaging || undefined,
+      beans: beans || undefined,
+      cupping: cupping || undefined,
+    }]];
+  }));
+  return { home, os, contact, nav, beans };
+}
+
+function DraftFields({ content }: { content: SiteContent }) {
+  return <>
+    <fieldset className="grid gap-4 rounded-lg border border-sand p-4 sm:grid-cols-2">
+      <legend className="px-2 font-semibold">首页</legend>
+      <Field label="主标题" name="home-title" value={content.home?.title} />
+      <Field label="首屏简介" name="home-description" value={content.home?.description} />
+      <Field label="首图" name="home-image" value={content.home?.heroImage} placeholder="assets/v4/concept/hero-green.webp 或 HTTPS 图片地址" />
+    </fieldset>
+    <fieldset className="grid gap-4 rounded-lg border border-sand p-4 sm:grid-cols-2">
+      <legend className="px-2 font-semibold">Coffee OS</legend>
+      <Field label="主标题" name="os-title" value={content.os?.title} />
+      <Field label="首屏简介" name="os-description" value={content.os?.description} />
+      <Field label="三端演示说明" name="os-demo" value={content.os?.demoDescription} />
+    </fieldset>
+    <fieldset className="grid gap-4 rounded-lg border border-sand p-4 sm:grid-cols-2">
+      <legend className="px-2 font-semibold">联系方式</legend>
+      <Field label="联系说明" name="contact-description" value={content.contact?.description} />
+      <Field label="邮箱" name="contact-email" type="email" value={content.contact?.email} />
+      <Field label="微信地址" name="contact-wechat" value={content.contact?.wechatUrl} placeholder="HTTPS 链接" />
+      <Field label="小红书地址" name="contact-xiaohongshu" value={content.contact?.xiaohongshuUrl} placeholder="HTTPS 链接" />
+    </fieldset>
+    <fieldset className="grid gap-4 rounded-lg border border-sand p-4 sm:grid-cols-2">
+      <legend className="px-2 font-semibold">导航名称</legend>
+      {Object.entries(navLabels).map(([href, name]) =>
+        <Field key={href} label={name} name={"nav-" + href} value={content.nav?.[href]} placeholder={name} />)}
+    </fieldset>
+    <fieldset className="grid gap-3 rounded-lg border border-sand p-4">
+      <legend className="px-2 font-semibold">豆单和图片</legend>
+      {beanIds.map(id => {
+        const bean = content.beans?.[id];
+        const images = beanImages.images[id as keyof typeof beanImages.images];
+        return <details key={id} className="rounded-md border border-sand bg-white p-3">
+          <summary className="cursor-pointer font-medium">{bean?.name ?? id}</summary>
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            <Field label="豆款名称" name={id + "-name"} value={bean?.name} />
+            <Field label="风味（用顿号分隔）" name={id + "-notes"} value={bean?.notes?.join("、")} />
+            <Field label="包装图" name={id + "-packaging"} value={bean?.packaging} placeholder={"assets/" + images.packaging} />
+            <Field label="熟豆图" name={id + "-beans"} value={bean?.beans} placeholder={"assets/" + images.beans} />
+            <Field label="杯测图" name={id + "-cupping"} value={bean?.cupping} placeholder={"assets/" + images.cupping} />
+          </div>
+        </details>;
+      })}
+    </fieldset>
+  </>;
+}
+
+function statusMessage(error: unknown) {
+  return error instanceof Error ? error.message : "请求失败，请重试";
+}
+
+export function SiteEditor() {
+  const [dashboard, setDashboard] = useState<Dashboard | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const [message, setMessage] = useState("");
+  const [failed, setFailed] = useState(false);
+  const load = async () => setDashboard(await request<Dashboard>("/api/cms"));
+
+  useEffect(() => {
+    load().catch(error => { setFailed(true); setMessage(statusMessage(error)); })
+      .finally(() => setLoading(false));
+  }, []);
+
+  async function run(action: () => Promise<unknown>, success?: string) {
+    setMessage("");
+    setFailed(false);
+    setBusy(true);
+    try {
+      await action();
+      setMessage(success ?? "");
+    } catch (error) {
+      setFailed(true);
+      setMessage(statusMessage(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function login(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    void run(async () => {
+      await request("/api/cms/auth", {
+        method: "POST",
+        headers: cmsHeaders,
+        body: JSON.stringify(Object.fromEntries(form)),
+      });
+      await load();
+    });
+  }
+
+  function change(body: object, success: string) {
+    if (!dashboard) return;
+    void run(async () => {
+      await request("/api/cms", {
+        method: "POST",
+        headers: cmsHeaders,
+        body: JSON.stringify({ version: dashboard.state.version, ...body }),
+      });
+      await load();
+      setDirty(false);
+    }, success);
+  }
+
+  const { state, draft, editor, audit } = dashboard ?? {};
+  const publisher = editor?.role === "publisher";
+  const previews = { "index.html": "首页", "coffee.html": "豆单", "studio.html#contact": "联系", "os.html": "Coffee OS" };
+
+  return <section className="mx-auto max-w-5xl space-y-6 px-4 py-10 text-stone-900">
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 className="font-display text-3xl font-semibold">官网内容管理</h1>
+        {editor && <p className="mt-2 text-sm">{editor.email} · {publisher ? "发布人员" : "内容编辑"}</p>}
+      </div>
+      {editor && <button className={outlineStyle} disabled={busy} onClick={() => void run(async () => {
+        await request("/api/cms/auth", { method: "DELETE", headers: cmsHeaders });
+        setDashboard(null);
+        setDirty(false);
+      })}>退出登录</button>}
+    </div>
+    {message && <p role={failed ? "alert" : "status"} className={failed ? "text-red-800" : "text-green-800"}>{message}</p>}
+    {loading && <p>正在读取状态…</p>}
+    {!loading && !dashboard && <form onSubmit={login} className="grid max-w-sm gap-4">
+      <label className="grid gap-1">邮箱<input name="email" type="email" autoComplete="username" required className={inputStyle} /></label>
+      <label className="grid gap-1">密码<input name="password" type="password" autoComplete="current-password" required className={inputStyle} /></label>
+      <button className={buttonStyle} disabled={busy}>登录官网 CMS</button>
+    </form>}
+    {state && audit && <>
+      <div className="grid gap-3 rounded-lg bg-sand/30 p-4">
+        <p>草稿版本 {state.draftId?.slice(-8) ?? "尚未保存"} · 已发布版本 {state.publishedId?.slice(-8) ?? "V3 内置内容"}</p>
+        {state.draftId && <div className="flex flex-wrap gap-4">
+          {Object.entries(previews).map(([path, label]) => {
+            const [file, hash] = path.split("#");
+            return <a key={path} className="underline" href={`/v3/${file}?cms-preview=1${hash ? "#" + hash : ""}`}
+              target="_blank" rel="noopener noreferrer">预览{label}</a>;
+          })}
+        </div>}
+        <div className="flex flex-wrap gap-3">
+          <button className={outlineStyle} disabled={busy} onClick={() => {
+            if (dirty && !window.confirm("重新读取会清除尚未保存的更改。")) return;
+            void run(async () => { await load(); setDirty(false); }, "已读取最新内容");
+          }}>重新读取</button>
+          {publisher && state.draftId && state.draftId !== state.publishedId &&
+            <button className={buttonStyle} disabled={busy || dirty} onClick={() => {
+              if (window.confirm("发布此草稿到官网？")) change({ action: "publish", revisionId: state.draftId }, "已发布");
+            }}>发布草稿</button>}
+        </div>
+      </div>
+      <form key={state.draftId ?? "empty"} onChange={() => setDirty(true)} className="space-y-5"
+        onSubmit={event => {
+          event.preventDefault();
+          change({ action: "save", content: readDraft(event.currentTarget) }, "草稿已保存");
+        }}>
+        <p className="text-sm">文本与图片留空时沿用 V3 默认内容。联系链接留空时隐藏。先保存，再预览。</p>
+        <DraftFields content={draft?.content ?? {}} />
+        <button className={buttonStyle} disabled={busy}>保存草稿</button>
+      </form>
+      <section aria-labelledby="cms-audit" className="space-y-3 border-t border-sand pt-6">
+        <h2 id="cms-audit" className="font-display text-xl font-semibold">审计记录</h2>
+        {audit.length === 0 && <p>暂无操作记录。</p>}
+        <ul className="divide-y divide-sand">
+          {audit.map(event => <li key={event.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
+            <span>{eventNames[event.action]} · {event.revisionId.slice(-8)} · {event.actorEmail} · <time dateTime={event.createdAt}>
+              {new Date(event.createdAt).toLocaleString("zh-CN")}
+            </time></span>
+            {publisher && event.action === "publish" && event.revisionId !== state.publishedId &&
+              <button className={outlineStyle} disabled={busy || dirty} onClick={() => {
+                if (window.confirm("将官网回滚到此已发布版本？")) {
+                  change({ action: "rollback", revisionId: event.revisionId }, "已回滚");
+                }
+              }}>回滚至此</button>}
+          </li>)}
+        </ul>
+      </section>
+    </>}
+  </section>;
+}

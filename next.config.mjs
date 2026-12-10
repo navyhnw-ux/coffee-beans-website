@@ -1,9 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  async rewrites() {
-    return {
-      beforeFiles: [{ source: "/", destination: "/gallery/index.html" }],
-    };
+  async redirects() {
+    return [{ source: "/", destination: "/v3/index.html", permanent: false }];
   },
   images: {
     formats: ['image/avif', 'image/webp'],

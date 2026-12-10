@@ -11,5 +11,9 @@ for (const entry of await readdir(source, { withFileTypes: true })) {
     await cp(resolve(source, entry.name), resolve(destination, entry.name), { recursive: true });
   }
 }
-await cp(fileURLToPath(new URL("../public/gallery/", import.meta.url)),
-  resolve(destination, "gallery"), { recursive: true });
+if (!process.argv.includes("--v3-only")) {
+  await cp(fileURLToPath(new URL("../public/gallery/", import.meta.url)),
+    resolve(destination, "gallery"), { recursive: true });
+  await cp(fileURLToPath(new URL("../public/cms-content.js", import.meta.url)),
+    resolve(destination, "cms-content.js"));
+}

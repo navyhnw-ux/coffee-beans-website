@@ -1,0 +1,103 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
+a { color: inherit; }
+h1, h2, h3, h4, p, dl, dd { margin: 0; }
+h1 { font-size: clamp(2.8rem, 6.4vw, 6.1rem); line-height: 1.06; }
+h2 { font-size: clamp(1.9rem, 4vw, 3.7rem); line-height: 1.18; }
+h3 { font-size: clamp(1.25rem, 2vw, 1.7rem); }
+.wrap { width: min(1380px, 90vw); margin-inline: auto; }
+.hero { background: #e7eade; padding-block: clamp(2.75rem, 6vw, 6rem); }
+.hero-grid, .business-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
+.hero-media { position: relative; }
+.hero-media img { width: 100%; height: auto; display: block; border-radius: 10px; aspect-ratio: 4 / 3; object-fit: cover; }
+.eyebrow { margin-bottom: .65rem; color: #4e624e; font-size: .74rem; font-weight: 750; letter-spacing: .12rem; text-transform: uppercase; }
+.intro { margin-block: 1.25rem; color: #415042; font-size: clamp(1rem, 2vw, 1.25rem); max-width: 39rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.button {
+  display: inline-flex;
+  min-height: 44px;
+  justify-content: center;
+  align-items: center;
+  padding: .65rem 1rem;
+  border: 1px solid #9eae9a;
+  border-radius: 6px;
+  color: var(--accent);
+  background: transparent;
+  font: 650 .95rem/1.25 system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.button:hover { background: #e1e8db; border-color: #6b836b; }
+.button.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+.button.primary:hover { background: #3a5841; }
+button:focus-visible, a:focus-visible { outline: 3px solid #a5773d; outline-offset: 3px; }
+button:disabled { opacity: .5; cursor: default; }
+.demo, .plans, .comparison { padding-block: clamp(3rem, 6vw, 6rem); }
+.section-intro { margin-bottom: 1.7rem; max-width: 48rem; }
+.section-intro p, .business p { margin-top: .8rem; color: var(--mute); }
+.demo-shell { border: 1px solid #d4dbcf; background: #e9ede5; border-radius: 12px; padding: clamp(.9rem, 2.5vw, 1.9rem); }
+.console-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.steps { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 1.15rem 0 .8rem; list-style: none; }
+.steps button {
+  min-height: 38px;
+  padding: .4rem .7rem;
+  font: 600 .85rem/1.2 system-ui, sans-serif;
+  border: 1px solid #c2cfbe;
+  border-radius: 6px;
+  background: #f4f7f2;
+  color: var(--accent);
+  cursor: pointer;
+}
+.steps button:hover { border-color: #597259; }
+.steps button[aria-current="step"] { color: #fff; border-color: var(--accent); background: var(--accent); }
+.demo-status { min-height: 3.25rem; color: #354937; }
+.devices { display: grid; grid-template-columns: 1.25fr 1.1fr .85fr; gap: .8rem; align-items: stretch; }
+.device { overflow: hidden; min-width: 0; border: 1px solid #cbd4c7; border-radius: 9px; background: #fff; }
+.device-bar { padding: .6rem .8rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: .5rem; background: #263b31; color: #fff; }
+.device-bar span { color: #e1e9df; font-size: .72rem; }
+.tablet .device-bar { background: #30433c; }
+.phone .device-bar { background: #426050; }
+.device-body { padding: .85rem; font-size: .88rem; }
+.breadcrumb { color: #536451; font-size: .72rem; }
+.device-title { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin-block: .55rem .75rem; }
+.pill { border-radius: 20px; background: #e2efe2; color: #304e33; font-size: .7rem; padding: .1rem .5rem; }
+.metrics, .counter-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+.metrics > div, .counter-panels > div { padding: .4rem; border: 1px solid #e0e8df; border-radius: 5px; background: #f7faf6; }
+.metrics dt, .counter-panels dt { font-size: .69rem; color: #4d604d; }
+.metrics dd, .counter-panels dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.rows { margin-top: .55rem; }
+.rows > div { padding-block: .35rem; display: flex; justify-content: space-between; gap: .35rem; border-bottom: 1px solid #e8ece6; }
+.rows dd { text-align: right; font-weight: 600; }
+.listing { display: flex; align-items: center; gap: .6rem; margin-top: .4rem; }
+.listing img { border-radius: 5px; object-fit: cover; }
+.listing span { font-size: .72rem; color: #526251; }
+.device-note, .fine-print { margin-top: .5rem; color: #4c604d; font-size: .79rem; }
+.fine-print { margin-top: .9rem; }
+.business { background: #dce6d8; padding-block: clamp(2.5rem, 6vw, 5rem); }
+.business-grid .actions { justify-content: flex-end; }
+.plans { padding-bottom: 0; }
+.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.plan { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; border: 1px solid #cbd4c7; border-radius: 10px; padding: clamp(1rem, 2.5vw, 2rem); background: #fff; }
+.plan.recommended { background: #ebf2e7; border-color: #759371; }
+.plan p { color: var(--mute); }
+.plan .price { color: var(--accent); font-size: clamp(1.2rem, 3.3vw, 2.1rem); font-weight: 730; line-height: 1.2; }
+.plan ul { flex: 1; margin: 0; padding-left: 1.3rem; }
+.plan .price span { display: block; font-size: .74rem; font-weight: 600; margin-top: .4rem; }
+.compare-table { width: 100%; border-collapse: collapse; background: #fff; font-size: .92rem; }
+.compare-table th, .compare-table td { padding: .65rem; border-bottom: 1px solid #dbe3d9; text-align: left; }
+.compare-table thead { background: #e5ece1; }
+.trial-intro { background: #e9ede4; padding-block: 2.5rem; }
+.trial-intro p { margin-block: .85rem; max-width: 50rem; }
+@media (max-width: 970px) {
+  .devices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phone { grid-column: 1 / -1; }
+}
+@media (max-width: 660px) {
+  .hero-grid, .business-grid, .devices, .plan-grid { grid-template-columns: 1fr; }
+  .business-grid .actions { justify-content: flex-start; }
+  .compare-table th, .compare-table td { padding: .5rem .3rem; font-size: .77rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}
