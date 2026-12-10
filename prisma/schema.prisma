@@ -84,3 +84,51 @@ model Review {
 
   @@index([productId])
 }
+
+model CmsEditor {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String
+  role         String
+  disabledAt   DateTime?
+  sessions     CmsSession[]
+}
+
+model CmsSession {
+  tokenHash String    @id
+  editorId  String
+  editor    CmsEditor @relation(fields: [editorId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+model CmsRevision {
+  id        String   @id @default(cuid())
+  content   Json
+  createdAt DateTime @default(now())
+}
+
+model CmsState {
+  id          String  @id
+  version     Int     @default(0)
+  draftId     String?
+  publishedId String?
+}
+
+model CmsAudit {
+  id         String   @id @default(cuid())
+  action     String
+  revisionId String
+  actorEmail String
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([revisionId, action])
+}
+
+model CmsLoginWindow {
+  key      String   @id
+  attempts Int
+  resetAt  DateTime
+}
