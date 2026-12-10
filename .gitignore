@@ -21,3 +21,6 @@ prisma/*.db-journal
 *.pem
 npm-debug.log*
 .vercel
+
+# Exported hosting credentials
+.env.vercel
