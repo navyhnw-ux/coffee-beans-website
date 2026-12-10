@@ -20,6 +20,7 @@ for (const button of document.querySelectorAll("[data-detail]")) {
     if (gallery) {
       const flavor = button.dataset.flavor;
       document.querySelector("#gallery-flavor").textContent = flavor ? "风味："+flavor : "";
+      currentProduct = product;
       setSlide(0);
     }
     detail.showModal();
@@ -52,13 +53,14 @@ const confirmedCuppingFacets = {
   "rock-blend-1": { roast: "中深烘" },
   "rock-blend-2": { roast: "中深烘" },
 };
-const beanFacets = new Map(catalogue.map(bean => [
-  bean,
-  {
-    origin: bean.querySelector("[data-origin]").dataset.origin,
-    flavors: bean.querySelector("[data-flavor]").dataset.flavor.split("、").map(note => note.trim()).filter(Boolean),
-  },
-]));
+function readBeanFacets(bean) {
+  const details = bean.querySelector("[data-detail]");
+  return {
+    origin: details.dataset.origin,
+    flavors: details.dataset.flavor.split("、").map(note => note.trim()).filter(Boolean),
+  };
+}
+const beanFacets = new Map(catalogue.map(bean => [bean, readBeanFacets(bean)]));
 function setOptions(select, values) {
   for (const value of [...new Set(values)].sort((a, b) => a.localeCompare(b, "zh-CN"))) {
     select.add(new Option(value, value));
@@ -81,14 +83,28 @@ function filterBeans() {
   }
   results.textContent = count ? `找到 ${count} 支豆` : "没有符合条件的豆款。";
 }
+function refreshBeanOptions() {
+  const origin = originFilter.value;
+  const flavor = flavorFilter.value;
+  originFilter.length = 1;
+  flavorFilter.length = 1;
+  const facets = [...beanFacets.values()];
+  setOptions(originFilter, facets.map(item => item.origin).filter(value => !value.includes("待确认")));
+  setOptions(flavorFilter, facets.flatMap(item => item.flavors));
+  if ([...originFilter.options].some(option => option.value === origin)) originFilter.value = origin;
+  if ([...flavorFilter.options].some(option => option.value === flavor)) flavorFilter.value = flavor;
+}
 if (search) {
   search.hidden = false;
   results.hidden = false;
   search.addEventListener("submit", event => event.preventDefault());
   query.addEventListener("input", filterBeans);
-  const facets = [...beanFacets.values()];
-  setOptions(originFilter, facets.map(item => item.origin).filter(origin => !origin.includes("待确认")));
-  setOptions(flavorFilter, facets.flatMap(item => item.flavors));
+  refreshBeanOptions();
+  window.addEventListener("tbcoffee:cms-beans", () => {
+    for (const bean of catalogue) beanFacets.set(bean, readBeanFacets(bean));
+    refreshBeanOptions();
+    filterBeans();
+  });
   originFilter.addEventListener("change", filterBeans);
   flavorFilter.addEventListener("change", filterBeans);
   const params = new URLSearchParams(location.search);
@@ -158,19 +174,39 @@ if (comparison) {
 const gallery = document.querySelector("#bean-gallery");
 const slides = document.querySelectorAll("[data-slide]");
 const slideNames = ["包装", "熟豆", "杯测"];
+const slideSlots = ["packaging", "beans", "cupping"];
+const galleryImages = gallery ? fetch("bean-image-map.json")
+  .then(response => {
+    if (!response.ok) throw new Error("豆款图册暂时无法加载");
+    return response.json();
+  })
+  .then(data => data.images)
+  .catch(() => null) : null;
 let activeSlide = 0;
-function setSlide(index) {
+let currentProduct;
+let renderRequest = 0;
+async function setSlide(index) {
+  const request = ++renderRequest;
   activeSlide = index;
   const image = document.querySelector("#detail-image");
-  image.hidden = index !== 2;
-  if (index === 2) {
-    image.src = "assets/v4/craft/cupping.webp";
-    image.alt = "通用杯测工艺概念图";
-  }
-  document.querySelector("#gallery-status").textContent = index === 2
-    ? "杯测工艺示意。该豆款的独立杯测图待补充。"
-    : slideNames[index] + "无字商品图待核对。";
+  const status = document.querySelector("#gallery-status");
+  image.hidden = true;
+  status.textContent = "正在读取图片…";
   for (const slide of slides) slide.setAttribute("aria-pressed", String(Number(slide.dataset.slide) === index));
+
+  const images = await galleryImages;
+  if (request !== renderRequest) return;
+  const slot = slideSlots[index];
+  const customImage = window.tbcoffeeCmsBeans?.[currentProduct]?.[slot];
+  const bundledImage = images?.[currentProduct]?.[slot];
+  if (customImage || bundledImage) {
+    image.src = customImage || "assets/" + bundledImage;
+    image.alt = document.querySelector("#detail-title").textContent + " · " + slideNames[index];
+    image.hidden = false;
+    status.textContent = slideNames[index] + (customImage ? "" : "示意图");
+  } else {
+    status.textContent = "该图片暂时无法读取。";
+  }
 }
 if (gallery) {
   gallery.hidden = false;
