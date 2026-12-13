@@ -15,7 +15,7 @@ export function createSessionToken() {
 
 export async function getCmsEditor() {
   const db = cmsDb();
-  const token = cookies().get(cookieName)?.value;
+  const token = (await cookies()).get(cookieName)?.value;
   if (!db || !token) return null;
 
   const session = await db.cmsSession.findUnique({
