@@ -106,6 +106,15 @@
         text(hero?.querySelector("[data-cms-os-description]") ?? hero?.querySelector("h1 + p"), content.os?.description);
         text(document.querySelector("[data-cms-demo-description]"), content.os?.demoDescription);
       }
+      if (page === "membership.html" && content.os?.trialEnabled === true) {
+        const application = document.querySelector("[data-cms-os-application]");
+        if (application) {
+          application.href = "https://app.tbcoffeeos.com/login?mode=register&next=%2Fsettings%2Faccount";
+          text(application, "注册并提交入驻申请");
+          text(document.querySelector("[data-cms-os-trial-description]"),
+            "创建账号、验证邮箱，再在个人中心提交入驻申请。审核通过后可开启工作室试用。");
+        }
+      }
       applyContact(content.contact);
       applyBeans(content.beans);
     })

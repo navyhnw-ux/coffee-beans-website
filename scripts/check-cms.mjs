@@ -55,7 +55,7 @@ version++;
 
 const changed = {
   home: { title: "CMS 验收草稿", heroImage: "assets/v4/concept/hero-green.webp" },
-  os: { title: "测试 Coffee OS", demoDescription: "同批次的演示说明" },
+  os: { title: "测试 Coffee OS", demoDescription: "同批次的演示说明", trialEnabled: true },
   beans: { sidamo: { name: "QA 西达摩", notes: ["柠檬柑橘"], beans: "assets/sidamo-beans.webp" } },
   nav: { "coffee.html": "测试豆单" },
   contact: { email: "test@example.invalid", wechatUrl: "" },

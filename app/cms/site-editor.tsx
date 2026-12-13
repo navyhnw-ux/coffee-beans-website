@@ -57,6 +57,7 @@ function readDraft(form: HTMLFormElement): SiteContent {
     title: value("os-title") || undefined,
     description: value("os-description") || undefined,
     demoDescription: value("os-demo") || undefined,
+    trialEnabled: fields.has("os-trial-enabled"),
   };
   const contact = {
     description: value("contact-description") || undefined,
@@ -98,6 +99,10 @@ function DraftFields({ content }: { content: SiteContent }) {
       <Field label="主标题" name="os-title" value={content.os?.title} />
       <Field label="首屏简介" name="os-description" value={content.os?.description} />
       <Field label="三端演示说明" name="os-demo" value={content.os?.demoDescription} />
+      <label className="flex items-center gap-2">
+        <input type="checkbox" name="os-trial-enabled" defaultChecked={content.os?.trialEnabled} />
+        显示 Coffee OS 入驻申请入口
+      </label>
     </fieldset>
     <fieldset className="grid gap-4 rounded-lg border border-sand p-4 sm:grid-cols-2">
       <legend className="px-2 font-semibold">联系方式</legend>
@@ -192,7 +197,7 @@ export function SiteEditor() {
 
   const { state, draft, editor, audit } = dashboard ?? {};
   const publisher = editor?.role === "publisher";
-  const previews = { "index.html": "首页", "coffee.html": "豆单", "studio.html#contact": "联系", "os.html": "Coffee OS" };
+  const previews = { "index.html": "首页", "coffee.html": "豆单", "studio.html#contact": "联系", "os.html": "Coffee OS", "membership.html": "软件会员" };
 
   return <section className="mx-auto max-w-5xl space-y-6 px-4 py-10 text-stone-900">
     <div className="flex flex-wrap items-center justify-between gap-4">

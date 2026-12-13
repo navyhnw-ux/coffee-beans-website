@@ -40,6 +40,7 @@ export const contentSchema = z.strictObject({
     title: shortText.optional(),
     description: paragraph.optional(),
     demoDescription: paragraph.optional(),
+    trialEnabled: z.boolean().optional(),
   }).optional(),
   contact: z.strictObject({
     description: paragraph.optional(),
