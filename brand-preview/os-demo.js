@@ -1,17 +1,17 @@
 (() => {
   const batch = "DEMO-A001";
   const steps = [
-    { summary: "已收到 20 kg 生豆，等待生产。" },
-    { green: 19, summary: "生产领用 1 kg，生豆现存 19 kg。" },
-    { loose: 850, release: "待杯测", summary: "本批产出 850 g 熟豆，等待杯测放行。" },
+    { summary: "已收到 10 kg 生豆，等待生产。" },
+    { green: 5, summary: "生产领用 5 kg，生豆现存 5 kg。" },
+    { loose: 4200, release: "待杯测", summary: "本批产出 4,200 g 熟豆，等待杯测放行。" },
     { release: "已放行", summary: "杯测通过，可以包装。" },
-    { loose: 50, stock: 4, counter: "可以称重", summary: "包装 4 包，每包 200 g，剩余散豆 50 g。三端可售库存同步为 4 包。" },
-    { stock: 3, scale: 200, counterUnits: 1, delivered: 1, counter: "已交付", summary: "门店称重并交付 1 包，三端可售库存同步为 3 包。" },
-    { reserved: 1, mpOrder: "已确认 · 待发货", summary: "小程序订单线下确认，预留 1 包。可售库存变为 2 包，在库仍为 3 包。" },
-    { stock: 2, reserved: 0, delivered: 2, mpOrder: "已发货", summary: "小程序订单发货，预留清零，最终在库 2 包，累计出库 2 包。" },
+    { loose: 3292, stock: 4, counter: "可以称重", summary: "包装 4 包，每包 227 g，剩余散豆 3,292 g。三端可售库存同步为 4 包。" },
+    { stock: 3, scale: 227, counterUnits: 1, delivered: 1, counter: "已交付", summary: "门店称重并交付 1 包，三端可售库存同步为 3 包。" },
+    { reserved: 2, mpOrder: "已确认 · 待发货", summary: "小程序订单线下确认，预留 2 包。可售库存变为 1 包，在库仍为 3 包。" },
+    { stock: 1, reserved: 0, delivered: 3, mpOrder: "已发货", summary: "小程序订单发货，预留清零，最终在库 1 包，累计出库 3 包。" },
   ];
   const initial = {
-    green: 20, loose: 0, stock: 0, reserved: 0, delivered: 0, release: "待烘焙",
+    green: 10, loose: 0, stock: 0, reserved: 0, delivered: 0, release: "待烘焙",
     scale: 0, counterUnits: 0, counter: "待商品入库", mpOrder: "暂无订单",
   };
   const states = [];
