@@ -24,3 +24,9 @@ for (let i = 0; i < 6; i++)
     "../public/gallery/media/stage-" + i + ".webp",
     "public/stage-" + i + ".webp",
   );
+
+await cp(
+  src + "v4/concept/hero-green-mobile.webp",
+  "public/hero-green-mobile.webp",
+);
+await cp(src + "xiaohongshu-qr.jpg", "public/xiaohongshu-qr.jpg");
