@@ -114,3 +114,10 @@ test("only approved public text and contact hosts are exposed", () => {
     { site },
   );
 });
+
+test("runtime rejects unsupported package sizes and invalid batch identifiers", () => {
+  for (const grams of [0, 50, 300, -100, NaN, Infinity, "200"])
+    assert.throws(() => snapshot("packed", grams, 600), RangeError);
+  for (const serial of [0, -1, 1.5, NaN, Infinity, "1"])
+    assert.throws(() => snapshot("packed", 200, 600, serial), RangeError);
+});
