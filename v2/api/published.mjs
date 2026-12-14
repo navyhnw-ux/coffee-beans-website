@@ -18,6 +18,45 @@ export function publicFields(data, ids) {
       row.notes = item.notes;
     if (Object.keys(row).length) result[id] = row;
   }
+  const site = {};
+  for (const key of ["home", "os", "contact"]) {
+    const source = data.content?.[key],
+      out = {};
+    if (!source) continue;
+    if (key !== "contact" && short(source.title)) out.title = source.title;
+    if (
+      typeof source.description === "string" &&
+      source.description.trim() &&
+      source.description.length <= 500
+    )
+      out.description = source.description;
+    if (key === "contact") {
+      if (
+        typeof source.email === "string" &&
+        /^[\w.+-]+@[\w.-]+\.[a-z]+$/i.test(source.email)
+      )
+        out.email = source.email;
+      for (const [field, host] of [
+        ["wechatUrl", "weixin.qq.com"],
+        ["xiaohongshuUrl", "xiaohongshu.com"],
+      ]) {
+        if (!source[field]) continue;
+        try {
+          const u = new URL(source[field]);
+          if (
+            u.protocol === "https:" &&
+            !u.username &&
+            !u.password &&
+            !u.port &&
+            (u.hostname === host || u.hostname.endsWith("." + host))
+          )
+            out[field] = u.href;
+        } catch {}
+      }
+    }
+    if (Object.keys(out).length) site[key] = out;
+  }
+  if (Object.keys(site).length) result.site = site;
   return result;
 }
 export default async function handler(req, res) {

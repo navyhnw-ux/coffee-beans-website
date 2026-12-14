@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import type { Bean } from "./catalog";
 import { Sensory } from "./sensory";
@@ -48,9 +49,13 @@ export function Product({ bean: b, beans }: { bean: Bean; beans: Bean[] }) {
           </p>
           <p>图片为示意，批次、海拔和供应以工作室确认为准。</p>
           <div className="productActions">
-            <a className="primary" href="/wholesale/#partner">
+            <Link
+              prefetch={false}
+              className="primary"
+              href="/wholesale/#partner"
+            >
               咨询订购 ↗
-            </a>
+            </Link>
             <a href={"/compare/?a=" + b.id}>选另一款对比</a>
             <button
               onClick={async () => {
@@ -124,9 +129,9 @@ export function Compare({ beans }: { beans: Bean[] }) {
         ))}
       </div>
       <Sensory pair={pair} />
-      <a className="primary" href="/coffee/">
+      <Link prefetch={false} className="primary" href="/coffee/">
         回到豆单 →
-      </a>
+      </Link>
     </section>
   );
 }

@@ -2,6 +2,18 @@ import { useEffect, useState } from "react";
 import type { Bean } from "./catalog";
 // Merge every publication against the original, so clearing an override restores V1.
 export function usePublished(base: Bean[], enabled: boolean) {
+  const [site, update] = useState<
+    Record<
+      string,
+      {
+        title?: string;
+        description?: string;
+        email?: string;
+        wechatUrl?: string;
+        xiaohongshuUrl?: string;
+      }
+    >
+  >({});
   const [rows, set] = useState(base);
   useEffect(() => {
     if (!enabled) return;
@@ -18,10 +30,12 @@ export function usePublished(base: Bean[], enabled: boolean) {
           redirect: "error",
         });
         if (!r.ok) return;
+        const payload = await r.json();
+        update(payload.site ?? {});
         const changes: Record<
           string,
           Pick<Partial<Bean>, "name" | "notes">
-        > = await r.json();
+        > = payload;
         const next = base.map((b) => ({
           ...b,
           name: changes[b.id]?.name ?? b.name,
@@ -46,5 +60,5 @@ export function usePublished(base: Bean[], enabled: boolean) {
       document.removeEventListener("visibilitychange", refresh);
     };
   }, [base, enabled]);
-  return rows;
+  return { rows, site };
 }

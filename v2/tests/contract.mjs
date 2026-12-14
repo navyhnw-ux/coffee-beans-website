@@ -91,3 +91,26 @@ test("package sizes preserve remaining bulk, reserved and dispatched mass", () =
   for (const weight of [0, 199, 605, 800, NaN])
     assert.throws(() => snapshot("packed", 200, weight));
 });
+test("only approved public text and contact hosts are exposed", () => {
+  const site = {
+    home: { title: "标题" },
+    contact: { email: "a@example.org", wechatUrl: "https://weixin.qq.com/" },
+  };
+  assert.deepEqual(
+    publicFields(
+      {
+        content: {
+          ...site,
+          contact: {
+            ...site.contact,
+            xiaohongshuUrl: "https://xiaohongshu.com.fake.com/",
+          },
+          os: { trialEnabled: true },
+          draft: "private",
+        },
+      },
+      ids,
+    ),
+    { site },
+  );
+});

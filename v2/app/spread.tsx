@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 const links = [
   ["coffee", "咖啡豆单"],
@@ -22,7 +23,7 @@ export function Header({ page }: { page: string }) {
   );
   return (
     <header className="mast">
-      <a className="brand" href="/">
+      <Link prefetch={false} className="brand" href="/">
         <img
           width="1024"
           height="546"
@@ -32,18 +33,31 @@ export function Header({ page }: { page: string }) {
         <span>
           三兄弟咖啡<small>THREE BROTHERS COFFEE</small>
         </span>
-      </a>
+      </Link>
       <nav>{links.slice(0, 4).map(link)}</nav>
       <aside>
-        <a href="/wholesale/">商业合作 ↗</a>
+        <Link prefetch={false} className="shortlink" href="/coffee/">
+          豆单
+        </Link>
+        <Link prefetch={false} href="/wholesale/">
+          <span className="longlink">商业</span>合作 ↗
+        </Link>
         <button aria-label="打开导航" onClick={() => menu.current?.showModal()}>
           <i />
           <i />
         </button>
       </aside>
-      <dialog className="navlist" ref={menu}>
+      <dialog
+        onClick={(e) => {
+          if ((e.target as Element).closest("a")) menu.current?.close();
+        }}
+        className="navlist"
+        ref={menu}
+      >
         <button onClick={() => menu.current?.close()}>关闭　×</button>
-        <a href="/">品牌首页</a>
+        <Link prefetch={false} href="/">
+          品牌首页
+        </Link>
         {links.map(link)}
       </dialog>
     </header>
@@ -103,9 +117,9 @@ export function Cover({
             "选一支豆，沿着产地、烘焙与杯测的线索，读懂杯中的风味。"}
         </p>
         <div>
-          <a className="primary" href="/coffee/">
+          <Link prefetch={false} className="primary" href="/coffee/">
             探索豆单　↗
-          </a>
+          </Link>
           <a href="#origin">从产地开始　↓</a>
         </div>
       </div>

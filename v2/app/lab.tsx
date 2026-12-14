@@ -2,11 +2,11 @@
 import { useState, useEffect } from "react";
 import { sample, time, phases } from "./curve";
 const plot = (rate: boolean) =>
-  Array.from({ length: 133 }, (_, i) => {
-    const v = sample(i * 5);
+  Array.from({ length: 45 }, (_, i) => {
+    const v = sample(i * 15);
     return (
       (i ? "L" : "M") +
-      i * 5 +
+      i * 15 +
       " " +
       (227 - (rate ? v.rate * 5 : v.temp)).toFixed(1)
     );
