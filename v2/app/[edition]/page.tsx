@@ -1,5 +1,6 @@
 import Journey from "../journey";
 import { publishedCatalog } from "../catalog";
+export const dynamicParams = false;
 export const generateStaticParams = () =>
   [
     "a",
