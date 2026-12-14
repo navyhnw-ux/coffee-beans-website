@@ -49,6 +49,7 @@ export default function OS({
     [grams, size] = useState<100 | 150 | 200>(200),
     [weight, weigh] = useState("600");
   const [phone, screen] = useState(0);
+  const [serial, setSerial] = useState(1);
   const i = steps.indexOf(phase),
     target = i < 0 ? 2 : screens[i],
     done = i < 0 || i === 5;
@@ -57,7 +58,7 @@ export default function OS({
     +weight >= grams &&
     +weight <= 600 &&
     +weight % grams === 0;
-  const s = snapshot(phase, grams, valid ? +weight : 600, index);
+  const s = snapshot(phase, grams, valid ? +weight : 600, serial);
   const b = beans[index],
     options = [1, 2, 5];
   function focus(k: number) {
@@ -65,6 +66,7 @@ export default function OS({
     play(false);
   }
   function reset() {
+    setSerial((n) => n + 1);
     send("reset");
     view(0);
     choose(1);
@@ -84,7 +86,7 @@ export default function OS({
     if (done) play(false);
   }, [phase, target, done]);
   useEffect(() => {
-    if (!auto || done) return;
+    if (!auto || done || !valid) return;
     const pause = () => {
       if (document.hidden) play(false);
     };
@@ -96,10 +98,11 @@ export default function OS({
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", pause);
     };
-  }, [auto, i, done]);
+  }, [auto, i, done, valid]);
   const select = (k: number) => {
     if (i > 1 || i < 0) return;
     if (index !== k) {
+      setSerial((n) => n + 1);
       send("reset");
       view(0);
       panel(4);
@@ -147,7 +150,11 @@ export default function OS({
             onClick={() => {
               if (done) reset();
               else view(target);
-              if (!valid) weigh("600");
+              if (!valid && !done) {
+                play(false);
+                view(1);
+                return;
+              }
               play(!auto);
             }}
           >
@@ -165,7 +172,7 @@ export default function OS({
           <small>{s.batch}　/　模拟批次</small>
           <ol>
             {labels.map((n, k) => (
-              <li key={n} className={i === k ? "now" : i > k ? "past" : ""}>
+              <li key={n} className={i === k ? "now" : i > k || (phase === "cancelled" && k < 3) ? "past" : ""}>
                 0{k + 1}　{n}
               </li>
             ))}
