@@ -68,3 +68,26 @@ test("published fields are whitelisted and rollback removes overrides", () => {
   assert.deepEqual(publicFields({ content: null }, ids), {});
   assert.throws(() => publicFields({}, ids));
 });
+import { sample, time } from "../app/curve.ts";
+test("RoR agrees with temperature derivative and first crack precedes development", () => {
+  assert.equal(time(660), "11:00");
+  assert.equal(sample(510).stage, 3);
+  assert.equal(sample(660).stage, 5);
+  for (let t = 1; t < 660; t++)
+    assert(
+      Math.abs(
+        (sample(t + 1).temp - sample(t - 1).temp) * 30 - sample(t).rate,
+      ) < 0.001,
+    );
+});
+test("package sizes preserve remaining bulk, reserved and dispatched mass", () => {
+  for (const grams of [100, 150, 200])
+    for (let w = grams; w <= 600; w += grams)
+      for (const phase of Object.keys(transitions)) {
+        const s = snapshot(phase, grams, w);
+        assert.equal(s.bulk + (s.onHand + s.dispatched) * grams, 600);
+        assert.equal(s.available + s.reserved, s.onHand);
+      }
+  for (const weight of [0, 199, 605, 800, NaN])
+    assert.throws(() => snapshot("packed", 200, weight));
+});

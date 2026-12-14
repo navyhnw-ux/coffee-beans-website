@@ -9,6 +9,7 @@ export type Bean = {
   kind: string;
   roast: string;
   brew: string;
+  process?: string;
   images: string[];
 };
 export function catalog(): Bean[] {

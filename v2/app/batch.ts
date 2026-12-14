@@ -21,22 +21,36 @@ export function transition(phase: Phase, action: Action): Phase {
   const row: Partial<Record<Action, Phase>> = transitions[phase];
   return row[action] ?? phase;
 }
-// Quantities in bags. One 600 g batch becomes three 200 g bags.
+// Quantities in bags. A batch holds up to 600 g.
 // Cancellation releases the reservation; only dispatch decrements physical stock.
-export function snapshot(phase: Phase) {
+export function snapshot(
+  phase: Phase,
+  grams: 100 | 150 | 200 = 200,
+  weight = 600,
+  serial = 1,
+) {
+  if (
+    !Number.isInteger(weight) ||
+    weight < grams ||
+    weight > 600 ||
+    weight % grams !== 0
+  )
+    throw RangeError("Invalid weight");
   const released = phase !== "pending";
-  const packaged = released && phase !== "released" ? 3 : 0;
+  const packaged = released && phase !== "released" ? weight / grams : 0;
   const reserved = phase === "reserved" || phase === "accepted" ? 1 : 0;
   const dispatched = phase === "shipped" ? 1 : 0;
   const onHand = packaged - dispatched;
   const order =
-    reserved || dispatched || phase === "cancelled" ? "ORD-001" : null;
-  const batch = "TB-01";
+    reserved || dispatched || phase === "cancelled"
+      ? "ORD-" + String(serial).padStart(3, "0")
+      : null;
+  const batch = "TB-" + String(serial).padStart(2, "0");
   const parcel = packaged ? batch + "-P01" : null;
   return {
     batch,
     released,
-    bulk: 600 - packaged * 200,
+    bulk: 600 - packaged * grams,
     packaged,
     reserved,
     dispatched,

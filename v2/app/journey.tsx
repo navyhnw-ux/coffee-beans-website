@@ -9,31 +9,14 @@ import type { Bean } from "./catalog";
 const Photos = dynamic(() => import("./photos"));
 const Lab = dynamic(() => import("./lab"));
 const num = (n: number) => String(n).padStart(2, "0");
-function Info({ bean: b }: { bean: Bean }) {
-  return (
-    <div className="facts">
-      <h3>{b.name}</h3>
-      <p>{b.origin}</p>
-      <p>历史风味　{b.notes.join("、") || "待确认"}</p>
-      <p>烘焙　{b.roast || "待确认"}</p>
-      <p>冲煮　{b.brew || "待确认"}</p>
-      <p>
-        适合谁　
-        {b.brew
-          ? b.brew + "爱好者"
-          : b.notes.length
-            ? "偏爱" + b.notes.slice(0, 2).join("、") + "风味的人（历史档案）"
-            : "暂无依据"}
-      </p>
-      <p>规格与售价　请咨询工作室</p>
-    </div>
-  );
-}
+import { Info, Product, Compare } from "./product";
 function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
   const [kind, K] = useState(""),
     [flavor, F] = useState(""),
     [roast, R] = useState(""),
     [brew, B] = useState(""),
+    [place, O] = useState(""),
+    [method, M] = useState(""),
     [pair, P] = useState<Bean[]>([]),
     [selected, S] = useState<Bean | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -50,6 +33,8 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
   }, [beans]);
   const show = beans.filter(
     (b) =>
+      (!place || place === b.origin) &&
+      (!method || method === (b.process || "待确认")) &&
       (!kind || kind === b.kind) &&
       (!flavor || b.notes.includes(flavor)) &&
       (!roast || b.roast === roast) &&
@@ -101,9 +86,23 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
           brew,
           B,
         )}
+        {filter(
+          "全部产区",
+          beans.map((b) => b.origin),
+          place,
+          O,
+        )}
+        {filter(
+          "处理法",
+          beans.map((b) => b.process || "待确认"),
+          method,
+          M,
+        )}
         <button
           id="reset-beans"
           onClick={() => {
+            O("");
+            M("");
             K("");
             F("");
             R("");
@@ -126,10 +125,13 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
         </div>
       )}
       {!show.length && <p>没有符合条件的档案，请调整筛选。</p>}
-      <div className="products" key={[kind, flavor, roast, brew].join("|")}>
+      <div
+        className="products"
+        key={[kind, flavor, roast, brew, place, method].join("|")}
+      >
         {show.map((b) => (
           <article key={b.id} id={b.id}>
-            <button className="open" onClick={(e) => open(e.currentTarget, b)}>
+            <a className="open" href={"/product/" + b.id + "/"}>
               <img
                 width={310}
                 height={310}
@@ -144,17 +146,24 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
                 <strong>{b.name} ↗</strong>
                 <p>{b.notes.join(" · ") || b.origin}</p>
               </span>
-            </button>
-            <button
-              className="compare"
-              aria-pressed={pair.includes(b)}
-              disabled={pair.length === 2 && !pair.includes(b)}
-              onClick={() =>
-                P(pair.includes(b) ? pair.filter((x) => x !== b) : [...pair, b])
-              }
-            >
-              {pair.includes(b) ? "− 移除" : "+ 对比"}
-            </button>
+            </a>
+            <div className="itemButtons">
+              <button onClick={(e) => open(e.currentTarget, b)}>看三图</button>
+              <button
+                className="compare"
+                aria-pressed={pair.includes(b)}
+                disabled={pair.length === 2 && !pair.includes(b)}
+                onClick={() =>
+                  P(
+                    pair.includes(b)
+                      ? pair.filter((x) => x !== b)
+                      : [...pair, b],
+                  )
+                }
+              >
+                {pair.includes(b) ? "− 移除" : "+ 对比"}
+              </button>
+            </div>
           </article>
         ))}
       </div>
@@ -185,6 +194,16 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
           )}
         </div>
         {!selected && pair.length === 2 && <Sensory pair={pair} />}
+        <a
+          style={{ marginRight: 16 }}
+          href={
+            selected
+              ? "/product/" + selected.id + "/"
+              : "/compare/?a=" + pair[0]?.id + "&b=" + pair[1]?.id
+          }
+        >
+          {selected ? "独立详情" : "完整对比"} ↗
+        </a>
         <a
           className="cta"
           href="#partner"
@@ -265,7 +284,7 @@ export default function Journey({
         </div>
       </section>
       <Collection beans={beans} edition={e} />
-      <OS />
+      <OS beans={beans} />
       <footer id="partner" className="part">
         <div>
           <small>07　/　PARTNERSHIP</small>
