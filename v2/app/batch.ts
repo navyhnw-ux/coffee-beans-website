@@ -30,6 +30,9 @@ export function snapshot(
   serial = 1,
 ) {
   if (
+    ![100, 150, 200].includes(grams) ||
+    !Number.isSafeInteger(serial) ||
+    serial < 1 ||
     !Number.isInteger(weight) ||
     weight < grams ||
     weight > 600 ||
