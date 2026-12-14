@@ -1,0 +1,28 @@
+name: Gallery V2 static preview
+on:
+  push:
+    branches: [feat/website-v2]
+    paths: ['v2/**','brand-preview/**','public/gallery/**','.github/workflows/v2.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: v2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: v2/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run build
+      - run: |
+          for name in a b c; do
+            test -s "out/$name/index.html"
+            grep -q 'id="partner"' "out/$name/index.html"
+          done
