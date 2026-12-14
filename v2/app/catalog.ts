@@ -48,7 +48,7 @@ export async function publishedCatalog() {
   const beans = catalog();
   if (
     beans.length !== 16 ||
-    beans.filter((b) => b.kind === "single").length !== 10 ||
+    beans.filter((b) => b.kind === "单品").length !== 10 ||
     new Set(beans.flatMap((b) => b.images)).size !== 48
   )
     throw Error("Catalogue mismatch");
