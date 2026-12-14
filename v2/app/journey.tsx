@@ -300,7 +300,10 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
       <dialog
         aria-label={selected ? selected.name : "双豆对比"}
         ref={dialog}
-        onClose={() => trigger.current?.focus({ preventScroll: true })}
+        onClose={() => {
+          if (document.activeElement === document.body)
+            trigger.current?.focus({ preventScroll: true });
+        }}
       >
         <button className="close" onClick={() => dialog.current?.close()}>
           关闭 ×
@@ -366,9 +369,17 @@ function Origin({ beans }: { beans: Bean[] }) {
     </section>
   );
 }
-function Opening({ edition }: { edition: string }) {
+function Opening({ edition, cover }: { edition: string; cover?: string }) {
   const a = edition === "a" || edition === "studio";
   const [shot, set] = useState(0);
+  const [reveal, ready] = useState(false);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = () => ready(true);
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, []);
   return (
     <div className="track">
       <section className="opening">
@@ -380,7 +391,7 @@ function Opening({ edition }: { edition: string }) {
             height={819}
             src={
               a
-                ? "/hero.webp"
+                ? cover || "/hero.webp"
                 : ["/hero-green.webp", "/beans-macro.webp", "/cupping.webp"][
                     shot
                   ]
@@ -392,8 +403,9 @@ function Opening({ edition }: { edition: string }) {
             fetchPriority="low"
             width={1672}
             height={941}
-            src="/roastery.webp"
-            alt="烘焙空间概念图"
+            src={reveal ? "/roastery.webp" : undefined}
+            aria-hidden={!reveal}
+            alt={reveal ? "烘焙空间概念图" : ""}
           />
         </div>
         <div className="headline">
@@ -438,8 +450,10 @@ function Opening({ edition }: { edition: string }) {
 export default function Journey({
   edition: e,
   beans: initial,
+  cover,
 }: {
   edition: string;
+  cover?: string;
   beans: Bean[];
 }) {
   const beans = usePublished(initial, e === "studio");
@@ -518,6 +532,7 @@ export default function Journey({
             <img
               width={1024}
               height={546}
+              fetchPriority="low"
               src="/logo.png"
               alt="Three Brothers Coffee Roasters"
             />
@@ -534,7 +549,7 @@ export default function Journey({
           </aside>
         </header>
         <div id="top" />
-        {e === "b" ? <Lab opening /> : <Opening edition={e} />}
+        {e === "b" ? <Lab opening /> : <Opening edition={e} cover={cover} />}
         {e === "c" && collection}
         <Origin beans={beans} />
         {e !== "b" && <Lab />}
