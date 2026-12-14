@@ -810,3 +810,220 @@ html:has(dialog[open]) {
     font-size: 11vw;
   }
 }
+/* Unified review: the photographic spread, technical plate and catalogue share a baseline. */
+.studio {
+  --g: 5vw;
+}
+.studio header {
+  padding-inline: var(--g);
+}
+.studio .opening {
+  padding-left: var(--g);
+}
+.studio .film {
+  inset: 4% var(--g) 8% auto;
+  width: 49%;
+  height: auto;
+}
+.studio .first {
+  object-position: 52% 50%;
+}
+.studio .headline h1 {
+  font-size: min(7.95vw, 16vh);
+  margin: 5vh 0 3.5vh;
+  line-height: 1.01;
+}
+.studio .headline h1 i {
+  color: #775439;
+}
+.studio .headline a {
+  margin-top: 7vh;
+}
+.studio .caption {
+  bottom: 3%;
+  writing-mode: horizontal-tb;
+  right: var(--g);
+  color: #65594b;
+  font-size: 11px;
+}
+.studio .origins {
+  background: #eae6dd;
+}
+.studio .originPair {
+  justify-content: center;
+}
+.studio .lab {
+  background: #141411;
+}
+.studio .dial strong {
+  font-family: var(--serif);
+  font-size: 32px;
+}
+.studio .labTitle h2 {
+  font-family: var(--serif);
+}
+.chart svg circle {
+  display: block;
+}
+.chart input {
+  height: 44px;
+}
+.studio .products {
+  gap: 4vw 3vw;
+}
+.studio .products img {
+  max-width: 100%;
+  transition: filter 0.45s;
+}
+.studio .products .open:hover {
+  opacity: 1;
+}
+.studio .open:hover img {
+  filter: brightness(1.08);
+}
+.studio .open strong {
+  font-family: var(--serif);
+}
+.studio .compare {
+  padding-block: 10px;
+}
+.studio .os {
+  background: #e8e5de;
+  color: var(--green);
+}
+.studio .devices > div {
+  border-top: 1px solid #1b3b2b66;
+  padding: 2.4vw 2vw;
+}
+.studio .devices .active {
+  background: var(--green);
+  color: white;
+}
+.devices button,
+.trace button {
+  margin-top: 24px;
+  padding: 10px 15px;
+}
+.os .trace {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 32px;
+  border-top: 1px solid;
+  padding-top: 25px;
+}
+.os .trace button {
+  margin: 0;
+}
+.sensory {
+  margin-top: 22px;
+}
+.sensory table {
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  table-layout: fixed;
+}
+.sensory :is(th, td) {
+  border-top: 1px solid var(--hair);
+  padding: 7px 0;
+}
+.sensory p {
+  font-size: 12px;
+  margin-block: 12px;
+}
+dialog .close {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 2;
+  padding: 8px 0;
+}
+dialog .tab {
+  padding: 8px 0;
+}
+:focus-visible {
+  outline: 3px solid #bc7139;
+  outline-offset: 3px;
+}
+@media (max-width: 950px) {
+  .studio .headline p {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+  .studio .dial {
+    top: 9%;
+  }
+  .studio .labTitle small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 650px) {
+  .studio .film {
+    inset: 3% var(--g) auto;
+    width: 90%;
+    height: 48%;
+  }
+  .studio .headline {
+    left: var(--g);
+    top: 55%;
+  }
+  .studio .headline h1 {
+    font-size: min(15.5vw, 7.9svh);
+    margin: 14px 0;
+  }
+  .studio .headline a {
+    margin-top: 2.4svh;
+  }
+  .studio .headline small {
+    font-size: 10px;
+  }
+  .studio .dial {
+    top: 16%;
+  }
+  .studio .dial strong {
+    font-size: 20px;
+  }
+  .studio .labTitle p {
+    max-width: 56vw;
+    font-size: 12px;
+  }
+  .studio .products {
+    gap: 30px 14px;
+  }
+  .studio .devices > div {
+    padding: 15px;
+    grid-template-columns: 1fr auto;
+  }
+  .studio .devices button {
+    margin-top: 10px;
+    width: fit-content;
+  }
+  .studio .devices p {
+    font-size: 12px;
+  }
+  .studio .trace {
+    align-items: start;
+    flex-direction: column;
+    font-size: 13px;
+  }
+  .studio .devices strong {
+    font-size: 16px;
+  }
+  .studio .pair {
+    flex-wrap: wrap;
+  }
+  .studio .pair span {
+    width: 100%;
+  }
+  .studio .pair button {
+    padding: 5px 0;
+  }
+  .studio .open span {
+    overflow-wrap: anywhere;
+  }
+  .studio .labTitle small {
+    letter-spacing: 0;
+  }
+}

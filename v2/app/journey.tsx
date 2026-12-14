@@ -1,6 +1,8 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import { create } from "zustand";
+import OS from "./demo";
+import { Sensory } from "./sensory";
+import { usePublished } from "./live";
 import useEmblaCarousel from "embla-carousel-react";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
 import type { Bean } from "./catalog";
@@ -8,7 +10,9 @@ const num = (n: number) => String(n).padStart(2, "0");
 const titles = ["生豆", "脱水", "转黄", "一爆", "发展", "出豆"];
 const temps = [22, 102, 148, 192, 203, 210];
 function Lab({ opening = false }: { opening?: boolean }) {
-  const [t, set] = useState(60);
+  const [seconds, set] = useState(396);
+  const t = (seconds * 100) / 660;
+  const stamp = num(Math.floor(seconds / 60)) + ":" + num(seconds % 60);
   const i = Math.min(4, Math.floor(t / 20)),
     stage = Math.round(t / 20),
     temp = Math.round(
@@ -20,18 +24,23 @@ function Lab({ opening = false }: { opening?: boolean }) {
   return (
     <section id="roast" className={"lab " + (opening ? "labHero" : "")}>
       <div className="sample">
-        {titles.map((n, k) => (
-          <img
-            key={n}
-            src={"/stage-" + k + ".webp"}
-            style={{ opacity: Math.max(0, 1 - Math.abs(t / 20 - k)) }}
-            alt={stage === k ? n : ""}
-            loading={opening ? "eager" : "lazy"}
-          />
-        ))}
+        {titles.map(
+          (n, k) =>
+            Math.abs(t / 20 - k) < 1 && (
+              <img
+                key={n}
+                width={512}
+                height={512}
+                src={"/stage-" + k + ".webp"}
+                style={{ opacity: Math.max(0, 1 - Math.abs(t / 20 - k)) }}
+                alt={stage === k ? n : ""}
+                loading={opening ? "eager" : "lazy"}
+              />
+            ),
+        )}
       </div>
       <div className="labTitle">
-        <small>03　/　ROASTING　 ·　工艺模拟</small>
+        <small>03　/　ROASTING　 ·　模拟曲线 · 非 HB P1 实测</small>
         {opening ? (
           <h1>
             The Roast
@@ -65,72 +74,19 @@ function Lab({ opening = false }: { opening?: boolean }) {
         <input
           type="range"
           aria-label="模拟烘焙时间"
-          value={t}
+          min={0}
+          max={660}
+          step={1}
+          aria-valuetext={stamp + "，" + titles[stage] + "，" + temp + "摄氏度"}
+          value={seconds}
           onChange={(e) => set(+e.target.value)}
         />
         <div className="spread">
           <small>00:00</small>
-          <b>
-            {num(Math.floor(t / 10))}:{num((t * 6) % 60)}
-          </b>
-          <small>10:00</small>
+          <b>{stamp}</b>
+          <small>11:00</small>
         </div>
       </div>
-    </section>
-  );
-}
-const useBatch = create<{ step: number; next: () => void }>((set) => ({
-  step: 0,
-  next: () => set((s) => ({ step: (s.step + 1) % 6 })),
-}));
-function OS() {
-  const { step, next } = useBatch();
-  const actions = [
-    "Web 放行批次",
-    "iPad 包装入库",
-    "小程序下单",
-    "iPad 接单",
-    "iPad 发货",
-    "重置流程",
-  ];
-  return (
-    <section className="part os" id="os">
-      <small>06　/　COFFEE OS　 ·　独立模拟</small>
-      <h2>从一炉豆，到一张订单。</h2>
-      <p>模拟批次 TB–01　 /　 {step} of 5</p>
-      <div className="devices">
-        {["Web · 生产", "iPad · 门店", "小程序 · 顾客"].map((title, i) => (
-          <div
-            className={[0, 1, 2, 1, 1, 0][step] === i ? "active" : ""}
-            key={title}
-          >
-            <small>{title}</small>
-            <strong>
-              {
-                [
-                  step ? "已放行" : "待放行",
-                  step === 4
-                    ? "备货中"
-                    : step === 5
-                      ? "已发货"
-                      : step >= 2
-                        ? "已包装"
-                        : "待包装",
-                  ["未上架", "未上架", "可选购", "已下单", "已接单", "已发货"][
-                    step
-                  ],
-                ][i]
-              }
-            </strong>
-            <p>
-              可售 {step === 2 ? 1 : 0} 袋　·　订单 {step >= 3 ? 1 : 0}
-            </p>
-          </div>
-        ))}
-      </div>
-      <button className="cta" onClick={next}>
-        {actions[step]}　→
-      </button>
     </section>
   );
 }
@@ -142,12 +98,24 @@ function Info({ bean: b }: { bean: Bean }) {
       <p>历史风味　{b.notes.join("、") || "待确认"}</p>
       <p>烘焙　{b.roast || "待确认"}</p>
       <p>冲煮　{b.brew || "待确认"}</p>
+      <p>
+        适合谁　
+        {b.brew
+          ? b.brew + "爱好者"
+          : b.notes.length
+            ? "偏爱" + b.notes.slice(0, 2).join("、") + "风味的人（历史档案）"
+            : "暂无依据"}
+      </p>
       <p>规格与售价　请咨询工作室</p>
     </div>
   );
 }
 function Photos({ bean }: { bean: Bean }) {
-  const [ref, api] = useEmblaCarousel({ loop: true });
+  const reduce = useReducedMotion();
+  const [ref, api] = useEmblaCarousel({
+    loop: true,
+    duration: reduce ? 0 : 25,
+  });
   const [index, set] = useState(0);
   useEffect(() => {
     if (!api) return;
@@ -159,10 +127,26 @@ function Photos({ bean }: { bean: Bean }) {
   }, [api]);
   return (
     <div>
-      <div ref={ref} className="overflow-hidden">
+      <div
+        ref={ref}
+        className="overflow-hidden"
+        role="region"
+        tabIndex={0}
+        aria-label="商品图片，左右方向键切换"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            e.preventDefault();
+            if (e.key === "ArrowLeft") api?.scrollPrev();
+            else api?.scrollNext();
+          }
+        }}
+      >
         <div className="flex touch-pan-y">
           {bean.images.map((src, i) => (
             <img
+              width={310}
+              height={310}
+              aria-hidden={index !== i}
               className="w-full shrink-0"
               key={src}
               src={src}
@@ -192,6 +176,17 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
     [pair, P] = useState<Bean[]>([]),
     [selected, S] = useState<Bean | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  function open(button: HTMLButtonElement, bean: Bean | null) {
+    trigger.current = button;
+    S(bean);
+    dialog.current?.showModal();
+    dialog.current?.querySelector("button")?.focus();
+  }
+  useEffect(() => {
+    P((prev) => prev.map((v) => beans.find((x) => x.id === v.id) ?? v));
+    S((prev) => beans.find((v) => v.id === prev?.id) ?? null);
+  }, [beans]);
   const show = beans.filter(
     (b) =>
       (!kind || kind === b.kind) &&
@@ -262,10 +257,7 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
           <span>{pair.map((b) => b.name).join(" / ")}</span>
           <button
             disabled={pair.length !== 2}
-            onClick={() => {
-              S(null);
-              dialog.current?.showModal();
-            }}
+            onClick={(e) => open(e.currentTarget, null)}
           >
             {pair.length === 2 ? "并排对比 ↗" : "再选一款"}
           </button>
@@ -276,14 +268,10 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
       <div className="products" key={[kind, flavor, roast, brew].join("|")}>
         {show.map((b) => (
           <article key={b.id} id={b.id}>
-            <button
-              className="open"
-              onClick={() => {
-                S(b);
-                dialog.current?.showModal();
-              }}
-            >
+            <button className="open" onClick={(e) => open(e.currentTarget, b)}>
               <img
+                width={310}
+                height={310}
                 loading="lazy"
                 src={b.images[edition === "b" ? 1 : edition === "a" ? 2 : 0]}
                 alt=""
@@ -309,7 +297,11 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
           </article>
         ))}
       </div>
-      <dialog aria-label={selected ? selected.name : "双豆对比"} ref={dialog}>
+      <dialog
+        aria-label={selected ? selected.name : "双豆对比"}
+        ref={dialog}
+        onClose={() => trigger.current?.focus({ preventScroll: true })}
+      >
         <button className="close" onClick={() => dialog.current?.close()}>
           关闭 ×
         </button>
@@ -328,6 +320,7 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
             ))
           )}
         </div>
+        {!selected && pair.length === 2 && <Sensory pair={pair} />}
         <a
           className="cta"
           href="#partner"
@@ -340,7 +333,8 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
   );
 }
 function Origin({ beans }: { beans: Bean[] }) {
-  const [b, set] = useState(beans[1]);
+  const [id, set] = useState(beans[1].id);
+  const b = beans.find((x) => x.id === id) ?? beans[1];
   return (
     <section className="part origins" id="origin">
       <small>02　/　ORIGIN</small>
@@ -349,7 +343,7 @@ function Origin({ beans }: { beans: Bean[] }) {
         {beans
           .filter((v) => v.kind === "单品")
           .map((v) => (
-            <button key={v.id} aria-pressed={v === b} onClick={() => set(v)}>
+            <button key={v.id} aria-pressed={v === b} onClick={() => set(v.id)}>
               {v.name}
             </button>
           ))}
@@ -373,7 +367,7 @@ function Origin({ beans }: { beans: Bean[] }) {
   );
 }
 function Opening({ edition }: { edition: string }) {
-  const a = edition === "a";
+  const a = edition === "a" || edition === "studio";
   const [shot, set] = useState(0);
   return (
     <div className="track">
@@ -382,6 +376,8 @@ function Opening({ edition }: { edition: string }) {
           <img
             fetchPriority="high"
             className="first"
+            width={1500}
+            height={819}
             src={
               a
                 ? "/hero.webp"
@@ -391,7 +387,14 @@ function Opening({ edition }: { edition: string }) {
             }
             alt={a ? "杯测工作台" : "咖啡系列概念摄影"}
           />
-          <img className="second" src="/roastery.webp" alt="烘焙空间概念图" />
+          <img
+            className="second"
+            fetchPriority="low"
+            width={1672}
+            height={941}
+            src="/roastery.webp"
+            alt="烘焙空间概念图"
+          />
         </div>
         <div className="headline">
           <small>
@@ -418,7 +421,7 @@ function Opening({ edition }: { edition: string }) {
           </a>
         </div>
         {a ? (
-          <small className="caption">FIG. 01　 /　 THE STUDIO</small>
+          <small className="caption">01　/　07　　 CUPPING TABLE</small>
         ) : (
           <div className="shots">
             {["包装", "熟豆", "杯测"].map((v, i) => (
@@ -434,11 +437,12 @@ function Opening({ edition }: { edition: string }) {
 }
 export default function Journey({
   edition: e,
-  beans,
+  beans: initial,
 }: {
   edition: string;
   beans: Bean[];
 }) {
+  const beans = usePublished(initial, e === "studio");
   const reduced = useReducedMotion();
   useEffect(() => {
     if (
@@ -482,7 +486,7 @@ export default function Journey({
             .to(".second", { opacity: 1 }, 0)
             .to(
               ".headline",
-              { y: e === "a" ? -50 : 0, opacity: e === "a" ? 0 : 1 },
+              { y: e !== "c" ? -36 : 0, opacity: e === "a" ? 0.28 : 1 },
               0,
             );
         gsap.utils.toArray<HTMLElement>(".part h2").forEach((el) =>
@@ -508,10 +512,15 @@ export default function Journey({
   const collection = <Collection beans={beans} edition={e} />;
   return (
     <LazyMotion features={domAnimation}>
-      <main className={e}>
+      <main className={e === "studio" ? "studio c" : e}>
         <header>
           <a className="brand" href="#top">
-            <img src="/logo.png" alt="Three Brothers Coffee Roasters" />
+            <img
+              width={1024}
+              height={546}
+              src="/logo.png"
+              alt="Three Brothers Coffee Roasters"
+            />
             三兄弟咖啡
           </a>
           <nav>
@@ -530,7 +539,13 @@ export default function Journey({
         <Origin beans={beans} />
         {e !== "b" && <Lab />}
         <section className="part quality">
-          <img src="/cupping.webp" loading="lazy" alt="杯测示意" />
+          <img
+            width={1536}
+            height={1024}
+            src="/cupping.webp"
+            loading="lazy"
+            alt="杯测示意"
+          />
           <div>
             <small>04　/　QUALITY</small>
             <h2>回到杯里。</h2>

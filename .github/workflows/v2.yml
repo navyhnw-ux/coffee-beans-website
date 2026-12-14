@@ -20,6 +20,7 @@ jobs:
           cache-dependency-path: v2/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm audit --omit=dev --audit-level=high
+      - run: node --experimental-strip-types --test tests/*.mjs
       - run: npm run build
       - run: |
           for name in a b c; do
