@@ -1,6 +1,8 @@
 "use client";
 import { useState, useEffect } from "react";
 import { sample, time, phases } from "./curve";
+// Separate scales: BT 0–250°C; RoR 0–40°C/min.
+const y = (value: number, rate: boolean) => 227 - value * 200 / (rate ? 40 : 250);
 const plot = (rate: boolean) =>
   Array.from({ length: 45 }, (_, i) => {
     const v = sample(i * 15);
@@ -8,7 +10,7 @@ const plot = (rate: boolean) =>
       (i ? "L" : "M") +
       i * 15 +
       " " +
-      (227 - (rate ? v.rate * 5 : v.temp)).toFixed(1)
+      y(rate ? v.rate : v.temp, rate).toFixed(1)
     );
   }).join("");
 const curves = [plot(false), plot(true)];
@@ -17,13 +19,15 @@ export function Graph({ seconds = 660 }: { seconds?: number }) {
   return (
     <svg
       role="img"
-      aria-label="模拟豆温与每分钟升温速率"
+      aria-label="模拟豆温，左轴0至250摄氏度；升温速率，右轴0至40摄氏度每分钟"
       viewBox="0 0 660 235"
       preserveAspectRatio="none"
     >
       {[27, 77, 127, 177, 227].map((y) => (
         <path key={y} d={"M0 " + y + "H660"} stroke="#918678" opacity=".35" />
       ))}
+      <text x="8" y="18" fill="#f89e59" fontSize="12">BT 0–250°C</text>
+      <text x="652" y="18" textAnchor="end" fill="#7db6aa" fontSize="12">RoR 0–40°C/min</text>
       <path d="M510 0V227" stroke="#b99d7b" strokeDasharray="4 7" />
       {curves.map((d, i) => (
         <g key={d} color={i ? "#7db6aa" : "#f89e59"}>
@@ -35,7 +39,7 @@ export function Graph({ seconds = 660 }: { seconds?: number }) {
           />
           <circle
             cx={seconds}
-            cy={227 - (i ? v.rate * 5 : v.temp)}
+            cy={y(i ? v.rate : v.temp, Boolean(i))}
             r="4"
             fill="currentColor"
           />
