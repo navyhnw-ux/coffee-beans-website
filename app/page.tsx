@@ -3,6 +3,9 @@ import { getCategories, getProducts } from "@/lib/data";
 import { ProductCard } from "@/components/ProductCard";
 import { AboutUs } from "@/components/AboutUs";
 
+// Legacy shop data is read only when this route is requested.
+export const dynamic = "force-dynamic";
+
 export default async function HomePage() {
   const [categories, products] = await Promise.all([
     getCategories(),

@@ -11,6 +11,7 @@ node_modules
 # next
 .next
 out
+public/v3/
 
 # prisma
 prisma/*.db
@@ -21,3 +22,6 @@ prisma/*.db-journal
 *.pem
 npm-debug.log*
 .vercel
+
+# Exported hosting credentials
+.env.vercel
