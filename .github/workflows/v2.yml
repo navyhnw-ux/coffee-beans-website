@@ -27,3 +27,18 @@ jobs:
             test -s "out/$name/index.html"
             grep -q 'id="partner"' "out/$name/index.html"
           done
+      - name: Verify all exported public routes
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync, statSync } from 'node:fs';
+          const ids = JSON.parse(readFileSync('app/ids.json', 'utf8'));
+          if (!Array.isArray(ids) || ids.length !== 16) throw new Error('Expected 16 product IDs');
+          const routes = ['', 'coffee', 'compare', 'roast-lab', 'trace', 'os', 'wholesale', 'journal', ...ids.map(id => 'product/' + id)];
+          for (const route of routes) {
+            const path = 'out/' + (route ? route + '/' : '') + 'index.html';
+            if (!statSync(path).size) throw new Error('Empty route: ' + route);
+            const html = readFileSync(path, 'utf8');
+            if (!/<title>[^<]+<\/title>/.test(html) || /<title>undefined/.test(html)) throw new Error('Invalid title: ' + route);
+          }
+          console.log('Verified ' + routes.length + ' exported public routes');
+          JS
