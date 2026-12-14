@@ -121,3 +121,39 @@ test("runtime rejects unsupported package sizes and invalid batch identifiers", 
   for (const serial of [0, -1, 1.5, NaN, Infinity, "1"])
     assert.throws(() => snapshot("packed", 200, 600, serial), RangeError);
 });
+import legacy from "../api/cms/published.mjs";
+test("legacy endpoint uses the fixed V1 host without forwarding cookies or serving drafts", async (t) => {
+  const mock = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({
+      content: { home: { title: "ok" }, draft: "hidden" },
+      revisionId: "hidden",
+    }),
+  );
+  const res = {
+    setHeader(k, v) {
+      assert.equal(v, "private, no-store");
+    },
+    status(n) {
+      this.code = n;
+      return this;
+    },
+    json(x) {
+      return x;
+    },
+    end() {},
+  };
+  await legacy({ method: "POST" }, res);
+  assert.equal(res.code, 405);
+  assert.equal(mock.mock.callCount(), 0);
+  assert.deepEqual(
+    await legacy({ method: "GET", headers: { cookie: "test" } }, res),
+    { content: { home: { title: "ok" } } },
+  );
+  const [url, opts] = mock.mock.calls[0].arguments;
+  assert.equal(
+    url,
+    "https://tbcoffee-website-v1-rc.vercel.app/api/cms/published",
+  );
+  assert.equal(opts.headers, undefined);
+  assert.equal(opts.redirect, "error");
+});

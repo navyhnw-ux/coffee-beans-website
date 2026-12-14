@@ -30,3 +30,17 @@ await cp(
   "public/hero-green-mobile.webp",
 );
 await cp(src + "xiaohongshu-qr.jpg", "public/xiaohongshu-qr.jpg");
+// Derivatives of the approved masters only. Preserve the source geometry and colour.
+import sharp from "sharp";
+for (const [file, width, quality] of [
+  ["hero-green", 1080, 80],
+  ["cupping", 768, 76],
+]) {
+  await sharp("public/" + file + ".webp")
+    .resize({ width, withoutEnlargement: true })
+    .webp({ quality })
+    .toFile("public/" + file + "-" + width + ".webp");
+}
+await sharp("public/logo.png")
+  .webp({ lossless: true })
+  .toFile("public/mark.webp");

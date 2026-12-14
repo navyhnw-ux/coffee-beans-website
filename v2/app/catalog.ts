@@ -54,7 +54,7 @@ export async function publishedCatalog() {
   )
     throw Error("Catalogue mismatch");
   if (process.env.WEBSITE_PUBLIC_SNAPSHOT !== "1") return beans;
-  const response = await fetch("https://tbcoffeeos.com/api/cms/published", {
+  const response = await fetch("https://tbcoffee-website-v1-rc.vercel.app/api/cms/published", {
     redirect: "error",
     cache: "force-cache",
     signal: AbortSignal.timeout(8000),

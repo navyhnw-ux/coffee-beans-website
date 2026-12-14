@@ -1,4 +1,4 @@
-const source = "https://tbcoffeeos.com/api/cms/published";
+const source = "https://tbcoffee-website-v1-rc.vercel.app/api/cms/published";
 const short = (x) =>
   typeof x === "string" && x.trim().length > 0 && x.length <= 100;
 export function publicFields(data, ids) {

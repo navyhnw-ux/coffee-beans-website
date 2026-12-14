@@ -27,7 +27,7 @@ export function Header({ page }: { page: string }) {
         <img
           width="1024"
           height="546"
-          src="/logo.png"
+          src="/mark.webp"
           alt="Three Brothers Coffee Roasters"
         />
         <span>
@@ -125,6 +125,12 @@ export function Cover({
       </div>
       <figure>
         <picture key={file}>
+          {n === 0 && (
+            <source
+              media="(min-width:761px) and (max-width:1600px)"
+              srcSet="/hero-green-1080.webp"
+            />
+          )}
           {n === 0 && (
             <source
               media="(max-width: 760px)"

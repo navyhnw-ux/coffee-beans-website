@@ -137,6 +137,7 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
                 width={310}
                 height={310}
                 loading="lazy"
+                fetchPriority="low"
                 src={b.images[edition === "b" ? 1 : edition === "a" ? 2 : 0]}
                 alt=""
               />
@@ -233,7 +234,13 @@ function Origin({ beans }: { beans: Bean[] }) {
           ))}
       </div>
       <div className="originPair">
-        <img loading="lazy" key={b.id} src={b.images[1]} alt={b.name} />
+        <img
+          loading="lazy"
+          fetchPriority="low"
+          key={b.id}
+          src={b.images[1]}
+          alt={b.name}
+        />
         <div>
           <small>{b.id.toUpperCase()}</small>
           <h3>{b.origin}</h3>
@@ -430,7 +437,10 @@ export default function Journey({
               width={1536}
               height={1024}
               src="/cupping.webp"
+              srcSet="/cupping-768.webp 768w, /cupping.webp 1536w"
+              sizes="(max-width:760px) 90vw, 44vw"
               loading="lazy"
+              fetchPriority="low"
               alt="杯测示意"
             />
             <div>
@@ -493,6 +503,7 @@ export default function Journey({
             <a key={img} href={url || "/" + img + "-qr.jpg"}>
               <img
                 loading="lazy"
+                fetchPriority="low"
                 src={"/" + img + "-qr.jpg"}
                 alt={name + "二维码"}
               />
