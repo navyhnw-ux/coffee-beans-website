@@ -1,0 +1,11 @@
+{
+  "appid": "touristappid",
+  "projectname": "coffee-toolbox",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "urlCheck": true
+  }
+}
