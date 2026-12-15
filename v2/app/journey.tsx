@@ -12,6 +12,8 @@ const Lab = dynamic(() => import("./lab"));
 const num = (n: number) => String(n).padStart(2, "0");
 import { Info, Product, Compare } from "./product";
 function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [kind, K] = useState(""),
     [flavor, F] = useState(""),
     [roast, R] = useState(""),
@@ -49,6 +51,7 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
   ) {
     return (
       <select
+        disabled={!ready}
         aria-label={title}
         value={value}
         onChange={(e) => set(e.target.value)}
@@ -101,6 +104,7 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
         )}
         <button
           id="reset-beans"
+          disabled={!ready}
           onClick={() => {
             O("");
             M("");
@@ -150,11 +154,16 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
               </span>
             </a>
             <div className="itemButtons">
-              <button onClick={(e) => open(e.currentTarget, b)}>看三图</button>
+              <button
+                disabled={!ready}
+                onClick={(e) => open(e.currentTarget, b)}
+              >
+                看三图
+              </button>
               <button
                 className="compare"
                 aria-pressed={pair.includes(b)}
-                disabled={pair.length === 2 && !pair.includes(b)}
+                disabled={!ready || (pair.length === 2 && !pair.includes(b))}
                 onClick={() =>
                   P(
                     pair.includes(b)
