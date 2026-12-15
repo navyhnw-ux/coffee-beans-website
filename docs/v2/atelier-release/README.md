@@ -31,11 +31,11 @@ V1 后台原有已登录发布人员页面可见 12 月 14 日的发布、回滚
 
 ## 域名与回退
 
-主域名通过 Vercel alias 切换。V1 项目仍登记主域名，直接向 V2 添加返回 409。完成持久迁移前不要发布新版 V1，避免自动重绑。按 [Vercel 项目间迁移说明](https://vercel.com/docs/domains/working-with-domains/transfer-your-domain) 在 V2 Settings → Domains 对主域名确认 Move Domain，复核 www 仍为 308，排除 app 和 cms，不先移除旧域名。
+主域名先通过 Vercel alias 切换。API 直接添加返回 409，随后通过 Vercel 控制台 Move Domain 完成持久迁移。V2 Production 已登记 tbcoffeeos.com，www.tbcoffeeos.com 保持 308 指向根域，两项均为 Valid Configuration。V1 仅保留独立域名与 cms。再次复测正式 24 页、48 图和 6 项接口与边界均通过，app 部署未变。参见 [Vercel 项目间迁移说明](https://vercel.com/docs/domains/working-with-domains/transfer-your-domain)。
 
 cms.tbcoffeeos.com 的 Vercel 绑定在 V1，公共 DNS 返回 NXDOMAIN。需由 Spaceship 增加 cms CNAME 至 62cb64dd95e9b75d.vercel-dns-017.com. 后复测 TLS 与后台会话。当前使用独立项目域名维持后台访问。
 
-重大故障时将 tbcoffeeos.com 的 alias 重新指向 dpl_4grtbyHFFfpFC6ijttqTmfjJrqKJ。若已迁移项目归属，再把域名登记移回 V1。保留 www 跳转和独立后台，复测首页、豆单、CMS 及公开数据，核对 app ID 不变。不得用数据库恢复替代应用回滚。恢复 V2 时重新核验 24 页、48 图及公开接口。
+重大故障时将 tbcoffeeos.com 的 alias 重新指向 dpl_4grtbyHFFfpFC6ijttqTmfjJrqKJ。再用 Move Domain 将主域与 www 登记移回 V1。保留 www 跳转和独立后台，复测首页、豆单、CMS 及公开数据，核对 app ID 不变。不得用数据库恢复替代应用回滚。恢复 V2 时重新核验 24 页、48 图及公开接口。
 
 ## 性能复测
 
