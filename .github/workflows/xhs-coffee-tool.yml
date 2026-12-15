@@ -22,10 +22,26 @@ jobs:
       - run: node --test *.test.mjs
       - run: node --check app.mjs
       - name: Install isolated browser test dependency
-        run: npm install --no-save --ignore-scripts --no-package-lock --prefix . playwright@1.59.1
+        run: npm install --no-save --ignore-scripts --no-package-lock --prefix . playwright@1.59.1 esbuild@0.25.12
       - run: npx --no-install playwright install --with-deps chromium webkit
       - run: node browser-check.mjs
       - run: BROWSER_ENGINE=webkit node browser-check.mjs
+      - name: Build independent HTML and offline host candidate
+        run: node build-release.mjs
+      - run: RELEASE_VARIANT=standalone node browser-check.mjs
+      - run: RELEASE_VARIANT=xhs node browser-check.mjs
+      - run: BROWSER_ENGINE=webkit RELEASE_VARIANT=xhs node browser-check.mjs
+      - name: Package offline candidate
+        run: |
+          cd release-xhs && zip -r ../coffee-tool-xhs-candidate.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coffee-tool-xhs-candidate
+          path: tools/xhs-coffee/coffee-tool-xhs-candidate.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coffee-tool-standalone
+          path: tools/xhs-coffee/release-web/coffee-tool-standalone.html
       - name: Prepare standalone web package
         run: |
           mkdir -p dist
