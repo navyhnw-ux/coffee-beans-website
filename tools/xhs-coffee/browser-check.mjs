@@ -1,4 +1,4 @@
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -7,7 +7,8 @@ const server=createServer(async(req,res)=>{const f=allowed.get(req.url);if(!f){r
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
 let browser;
 try{
-browser=await chromium.launch({headless:true});
+const engine=process.env.BROWSER_ENGINE==='webkit'?webkit:chromium;
+browser=await engine.launch({headless:true});
 for(const width of [320,390,430,1440]){
 const ctx=await browser.newContext({viewport:{width,height:844},acceptDownloads:true});const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url);
 await page.locator('#roastMetrics strong').first().waitFor();
@@ -22,6 +23,7 @@ await page.locator('summary').filter({hasText:'两锅曲线对比'}).click();awa
 await page.reload();await page.locator('#roastMetrics strong').first().waitFor();assert.match(await page.locator('#batchCount').innerText(),/1/);
 await page.locator('[data-tab=taste]').click();assert.match(await page.locator('#notesList').innerText(),/测试豆/);
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow '+width);
-assert.deepEqual(errors,[]);await ctx.close();console.log('Browser viewport passed: '+width);
+await page.locator('#poster').click();await page.locator('#posterCanvas').waitFor({state:'visible'});assert.equal(await page.locator('#posterCanvas').evaluate(c=>c.width),1080);assert.equal(await page.locator('#posterCanvas').evaluate(c=>c.height),1440);
+assert.deepEqual(errors,[]);await ctx.close();console.log(engine.name()+' viewport passed: '+width);
 }
 }finally{await browser?.close();await new Promise(r=>server.close(r))}
