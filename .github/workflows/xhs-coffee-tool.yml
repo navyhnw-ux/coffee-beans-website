@@ -1,0 +1,32 @@
+name: Coffee toolbox candidate
+on:
+  push:
+    branches: [feat/xhs-coffee-tool]
+    paths: ['tools/xhs-coffee/**', '.github/workflows/xhs-coffee-tool.yml']
+  pull_request:
+    branches: [feat/website-v2]
+    paths: ['tools/xhs-coffee/**', '.github/workflows/xhs-coffee-tool.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/xhs-coffee
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test core.test.mjs
+      - run: node --check app.mjs
+      - name: Prepare standalone web package
+        run: |
+          mkdir -p dist
+          cp index.html style.css app.mjs core.mjs dist/
+          cd dist && zip -r ../coffee-tool-web.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coffee-tool-web
+          path: tools/xhs-coffee/coffee-tool-web.zip
