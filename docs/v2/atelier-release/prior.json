@@ -1,0 +1,69 @@
+{
+  "390": {
+    "ttfb": {
+      "values": [
+        1420,
+        1557,
+        1662,
+        1243
+      ],
+      "p75": 1557
+    },
+    "lcp": {
+      "values": [
+        2260,
+        2372,
+        2492,
+        1980
+      ],
+      "p75": 2372
+    },
+    "cls": {
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "p75": 0
+    }
+  },
+  "1440": {
+    "ttfb": {
+      "values": [
+        2181,
+        1217,
+        1536,
+        1221
+      ],
+      "p75": 1536
+    },
+    "lcp": {
+      "values": [
+        3008,
+        2416,
+        2400,
+        1880
+      ],
+      "p75": 2416
+    },
+    "cls": {
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "p75": 0
+    }
+  },
+  "url": "https://tbcoffee-v2-studio-review.vercel.app/",
+  "version": "12.8.2",
+  "lab": {
+    "largest-contentful-paint": 2214.9605,
+    "total-blocking-time": 116,
+    "cumulative-layout-shift": 0,
+    "server-response-time": 497.553,
+    "total-byte-weight": 840032
+  }
+}
