@@ -23,7 +23,7 @@ await page.locator('summary').filter({hasText:'两锅曲线对比'}).click();awa
 await page.reload();await page.locator('#roastMetrics strong').first().waitFor();assert.match(await page.locator('#batchCount').innerText(),/1/);
 await page.locator('[data-tab=taste]').click();assert.match(await page.locator('#notesList').innerText(),/测试豆/);
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow '+width);
-await page.locator('#poster').click();await page.locator('#posterCanvas').waitFor({state:'visible'});assert.equal(await page.locator('#posterCanvas').evaluate(c=>c.width),1080);assert.equal(await page.locator('#posterCanvas').evaluate(c=>c.height),1440);
+await page.locator('#poster').click();await page.locator('#posterPreview').waitFor({state:'visible'});await page.locator('#posterPreview').evaluate(img=>img.decode());assert.equal(await page.locator('#posterPreview').evaluate(img=>img.naturalWidth),1080);assert.equal(await page.locator('#posterPreview').evaluate(img=>img.naturalHeight),1440);assert.equal(await page.locator('#posterCanvas').evaluate(c=>c.width),1080);assert.equal(await page.locator('#posterCanvas').evaluate(c=>c.height),1440);
 assert.deepEqual(errors,[]);await ctx.close();console.log(engine.name()+' viewport passed: '+width);
 }
 }finally{await browser?.close();await new Promise(r=>server.close(r))}
