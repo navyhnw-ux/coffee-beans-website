@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" role="img" aria-label="三兄弟咖啡工具箱封面">
+<rect width="1080" height="1440" fill="#f6f5ef"/><rect width="1080" height="22" fill="#1b3b2b"/>
+<g fill="#1b3b2b" font-family="'Noto Sans CJK SC','WenQuanYi Zen Hei','PingFang SC',sans-serif">
+<text x="76" y="116" font-size="26" font-weight="600" letter-spacing="3">THREE BROTHERS / COFFEE ROASTERS</text>
+<text x="76" y="280" font-size="88" font-weight="700">咖啡工具箱</text>
+<text x="80" y="345" font-size="34" fill="#68706a">记录每一锅，理解每一杯。</text>
+<rect x="76" y="410" width="928" height="504" rx="32" fill="#1b3b2b"/>
+<g stroke="#f6f5ef" opacity=".22" stroke-width="2" fill="none"><path d="M155 502v332h770M155 586h770M155 669h770M155 752h770"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M155 590Q205 778 265 754C395 706 478 611 630 567S825 515 925 497" stroke="#f6f5ef" stroke-width="8"/><path d="M155 545Q225 734 292 713C420 663 530 600 663 559S830 536 925 524" stroke="#c69565" stroke-width="6"/></g>
+<text x="178" y="469" font-size="22" fill="#f6f5ef">ROAST REVIEW / CURVE COMPARISON</text><text x="178" y="876" font-size="21" fill="#f6f5ef">示意曲线 · 非实测数据</text>
+<g font-size="34" font-weight="600"><text x="80" y="1020">01  烘焙复盘</text><text x="562" y="1020">02  专业冲煮</text><text x="80" y="1100">03  风味笔记</text><text x="562" y="1100">04  历史档案</text><text x="80" y="1180">05  曲线对比</text><text x="562" y="1180">06  分享海报</text></g>
+<path d="M76 1260h928" stroke="#b8c1b4" stroke-width="2"/><text x="80" y="1325" font-size="25" letter-spacing="2">COFFEE TOOLBOX / V05</text><text x="80" y="1370" font-size="23" fill="#68706a">tbcoffeeos.com</text></g></svg>

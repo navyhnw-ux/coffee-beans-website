@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Coffee Toolbox">
+<rect width="512" height="512" rx="104" fill="#1b3b2b"/>
+<g stroke="#f6f5ef" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke-width="12" opacity=".32" d="M104 115v282h300M104 303h300M104 209h300"/><path stroke-width="20" d="M120 232c39 85 68 97 109 51s82-123 164-141"/><path stroke-width="17" d="M270 374c-28-30-20-78 17-101s85-19 103 15-1 77-37 97-61 14-83-11z"/><path stroke-width="11" d="M289 371c-2-34 52-45 78-78"/></g>
+<circle cx="393" cy="142" r="15" fill="#c69565"/>
+</svg>
