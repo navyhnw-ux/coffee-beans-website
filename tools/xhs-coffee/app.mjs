@@ -1,4 +1,4 @@
-import {brew,roast,parseCurve,rates,curveSummary} from './core.mjs';
+import {brew,roast,parseCurve,rates,curveSummary,compareCurves} from './core.mjs';
 const $=id=>document.getElementById(id), text=(id,s)=>{$(id).textContent=s}, n=(v)=>v===''?null:Number(v), fmt=(n,d=1)=>n==null?'—':Number(n.toFixed(d)).toString(), clock=s=>s==null?'—':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 let active='roast', points=[], sample=false, source='', generation=0, latest={}, notes=[], selected=new Set();
 const key='tb-coffee-tool-notes-v1';
@@ -26,3 +26,25 @@ for(const label of ['柑橘','莓果','核果','热带水果','花香','茶感',
 function renderNotes(){$('notesList').replaceChildren();for(const [i,v] of notes.entries()){const d=document.createElement('article');d.className='note';const h=document.createElement('strong'),p=document.createElement('p'),b=document.createElement('button');h.textContent=v.bean;p.textContent=[v.origin,v.process,v.tags.join(' · '),v.notes].filter(Boolean).join('\n');b.textContent='删除此条';b.onclick=()=>{if(!confirm('删除这条本机笔记？'))return;notes.splice(i,1);save();renderNotes()};d.append(h,p,b);$('notesList').append(d)}}
 $('tasteForm').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(!f.bean.trim()){text('tasteError','请输入豆款名称');return}const v={bean:f.bean.trim(),origin:f.origin.trim(),process:f.process.trim(),notes:f.notes.trim(),tags:[...selected],date:new Date().toISOString()};notes.unshift(v);notes=notes.slice(0,50);text('tasteError',save()?'已保存在本机':'本机存储不可用，本次仅保留在当前页面');renderNotes()};$('clearNotes').onclick=()=>{if(confirm('清除所有本机风味笔记？')){notes=[];save();renderNotes();text('tasteError','已清空')}};renderNotes();
 $('poster').onclick=()=>{if(active==='roast'&&!calcRoast()||active==='brew'&&!calcBrew())return;let d=latest[active];if(active==='taste'){const v=notes[0];if(!v){text('shareStatus','请先保存一条风味笔记');return}d={title:v.bean,items:[['产地',v.origin||'未记录'],['处理法',v.process||'未记录'],['主观风味',v.tags.join(' · ')||'未记录'],['笔记',v.notes||'未记录']]}}if(!d)return;const c=$('posterCanvas'),ctx=c.getContext('2d');if(!ctx){text('shareStatus','当前环境不支持分享图');return}ctx.fillStyle='#f6f5ef';ctx.fillRect(0,0,1080,1440);ctx.fillStyle='#1b3b2b';ctx.fillRect(0,0,1080,24);ctx.font='bold 28px sans-serif';ctx.fillText('THREE BROTHERS / COFFEE ROASTERS',70,105);ctx.font='bold 56px sans-serif';ctx.fillText('咖啡记录',70,210);function wrap(str,x,y,width,lineHeight,max){let line='',count=0;for(const ch of String(str)){if(ch==='\n'||ctx.measureText(line+ch).width>width){ctx.fillText(line,x,y);y+=lineHeight;count++;line='';if(count>=max)return y;if(ch==='\n')continue}line+=ch}if(line&&count<max){ctx.fillText(line,x,y);y+=lineHeight}return y}ctx.font='bold 43px sans-serif';let y=wrap(d.title,70,300,940,56,2)+55;for(const [label,value] of d.items){ctx.strokeStyle='#c8cec1';ctx.beginPath();ctx.moveTo(70,y-30);ctx.lineTo(1010,y-30);ctx.stroke();ctx.fillStyle='#68706a';ctx.font='28px sans-serif';ctx.fillText(label,70,y+10);ctx.fillStyle='#1b3b2b';ctx.font='bold 43px sans-serif';y=wrap(value,70,y+72,940,50,label==='笔记'?4:2)+60;if(y>1160)break}ctx.fillStyle='#68706a';ctx.font='25px sans-serif';ctx.fillText('个人记录 · 非品质评分 · tbcoffeeos.com',70,1350);c.hidden=false;c.toBlob(blob=>{if(!blob){text('shareStatus','图片生成失败，可截图保存');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='coffee-journal.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);text('shareStatus','分享图已生成。如果平台阻止下载，可以长按图片或截图保存。')},'image/png')};
+
+let compareGeneration=0;
+function clearCompare(){ $('compareResult').hidden=true;text('compareError','') }
+$('compareCsv').addEventListener('input',()=>{compareGeneration++;clearCompare()});
+$('compareFile').onchange=async e=>{const id=++compareGeneration,f=e.target.files[0];clearCompare();if(!f)return;if(f.size>2097152){text('compareError','文件不能超过2MB');return}try{const v=await f.text();if(id!==compareGeneration)return;$('compareCsv').value=v}catch{if(id===compareGeneration)text('compareError','读取失败')}};
+function runCompare(){clearCompare();try{
+if(!points.length)throw Error('请先导入并分析第一锅曲线');
+const other=parseCurve($('compareCsv').value),c=compareCurves(points,other,Number($('window').value)),svg=$('compareChart');
+const all=[...points,...other],lo=Math.min(0,Math.floor(Math.min(...all.map(p=>p.bt))/50)*50),hi=Math.max(lo+50,Math.ceil(Math.max(...all.map(p=>p.bt))/50)*50),duration=Math.max(c.left.duration,c.right.duration);
+const x=t=>36+t/duration*288,y=v=>150-(v-lo)/(hi-lo)*124;
+svg.replaceChildren();
+function el(tag,attrs,label){const node=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs))node.setAttribute(k,v);if(label!=null)node.textContent=label;svg.append(node)}
+for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;el('line',{x1:36,x2:324,y1:y(v),y2:y(v),stroke:'#dedfd5'});el('text',{x:31,y:y(v)+3,'text-anchor':'end','font-size':10,fill:'#68706a'},fmt(v,0))}
+for(let i=0;i<=3;i++){const t=duration*i/3;el('text',{x:x(t),y:166,'text-anchor':'middle','font-size':10,fill:'#68706a'},clock(t))}
+for(const [series,color] of [[points,'#1b3b2b'],[other,'#ad734b']]){const d=series.map((p,i)=>(i?'L':'M')+x(p.t-series[0].t).toFixed(2)+','+y(p.bt).toFixed(2)).join(' ');el('path',{d,fill:'none',stroke:color,'stroke-width':2})}
+el('text',{x:36,y:14,'font-size':10,fill:'#1b3b2b'},'第一锅 BT / °C');el('text',{x:200,y:14,'font-size':10,fill:'#ad734b'},'第二锅 BT / °C');
+const signed=(v,unit)=>(v>0?'+':'')+fmt(v)+unit;
+metrics('compareMetrics',[['第一锅时长',clock(c.left.duration)],['第二锅时长',clock(c.right.duration)],['时长差（第二−第一）',signed(c.durationDelta,' 秒')],['末采样 BT 差',signed(c.dropDelta,' °C')],['第一锅峰值 RoR',c.left.peakRoR==null?'—':fmt(c.left.peakRoR)+' °C/min'],['第二锅峰值 RoR',c.right.peakRoR==null?'—':fmt(c.right.peakRoR)+' °C/min']]);
+text('compareSource',(sample?'第一锅为示例数据；':'第一锅为用户导入数据；')+'第二锅为用户输入。最大采样间隔：'+fmt(c.left.maxGap)+' / '+fmt(c.right.maxGap)+' 秒。');$('compareResult').hidden=false;
+}catch(e){text('compareError',e.message)}}
+$('compareRun').onclick=runCompare;
+for(const id of ['csv','csvFile','sampleCurve','importCurve','window'])$(id).addEventListener(id==='csv'?'input':id==='csvFile'||id==='window'?'change':'click',clearCompare);
