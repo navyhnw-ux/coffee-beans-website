@@ -1,4 +1,5 @@
 import {brew,roast,parseCurve,rates,curveSummary,compareCurves} from './core.mjs';
+import {validateBatch,mergeBatches} from './archive.mjs';
 const $=id=>document.getElementById(id), text=(id,s)=>{$(id).textContent=s}, n=(v)=>v===''?null:Number(v), fmt=(n,d=1)=>n==null?'—':Number(n.toFixed(d)).toString(), clock=s=>s==null?'—':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 let active='roast', points=[], sample=false, source='', generation=0, latest={}, notes=[], selected=new Set();
 const key='tb-coffee-tool-notes-v1';
@@ -48,3 +49,22 @@ text('compareSource',(sample?'第一锅为示例数据；':'第一锅为用户�
 }catch(e){text('compareError',e.message)}}
 $('compareRun').onclick=runCompare;
 for(const id of ['csv','csvFile','sampleCurve','importCurve','window'])$(id).addEventListener(id==='csv'?'input':id==='csvFile'||id==='window'?'change':'click',clearCompare);
+
+const batchKey='tb-coffee-roast-archive-v1';
+let batches=[];
+try{const v=JSON.parse(localStorage.getItem(batchKey)||'[]');batches=mergeBatches([],v)}catch{text('batchStatus','原档案无法读取，保存前请核实本机数据。')}
+function persistBatches(next){try{localStorage.setItem(batchKey,JSON.stringify(next));batches=next;renderBatches();return true}catch{text('batchStatus','本机存储空间不足或不可用，原档案未更改。');return false}}
+function renderBatches(){
+text('batchCount','('+batches.length+')');$('batchList').replaceChildren();
+for(const b of batches){const d=document.createElement('article');d.className='note';const h=document.createElement('strong'),p=document.createElement('p'),row=document.createElement('div');row.className='actions';h.textContent=b.fields.bean||'未命名批次';p.textContent=b.created.slice(0,10)+' · '+b.fields.total+' · '+(b.csv?'含曲线':'仅批次参数');d.append(h,p,row);
+for(const [label,action] of [['载入',()=>{generation++;for(const [k,v]of Object.entries(b.fields))$('roastForm').elements[k].value=v;$('csv').value=b.csv;points=[];sample=false;source='';$('chartWrap').hidden=true;clearCompare();if(b.csv)importCsv(false);calcRoast();text('batchStatus','已载入档案，可修改后另存');}],['设为对比锅',()=>{if(!b.csv){text('batchStatus','此档案没有曲线');return}compareGeneration++;$('compareCsv').value=b.csv;clearCompare();$('compareCsv').closest('details').open=true;text('batchStatus','已载入第二锅，请点击对比两锅');}],['删除',()=>{if(confirm('删除此烘焙档案？'))persistBatches(batches.filter(x=>x.id!==b.id));}]]){
+const btn=document.createElement('button');btn.textContent=label;btn.onclick=action;row.append(btn)}$('batchList').append(d)}}
+$('saveBatch').onclick=()=>{if(!calcRoast())return;try{
+if(sample&&points.length)throw Error('示例曲线不可作为真实档案保存，请导入实测数据或清空曲线。');
+const csv=$('csv').value.trim();if(csv&&(!points.length||$('csv').value!==source))throw Error('请先分析当前CSV或清空曲线');
+const fields=Object.fromEntries(new FormData($('roastForm')));const b=validateBatch({id:globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),created:new Date().toISOString(),fields,csv});
+if(persistBatches(mergeBatches(batches,[b])))text('batchStatus','已保存烘焙档案');
+}catch(e){text('batchStatus',e.message)}};
+$('exportBatches').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,batches},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='coffee-roast-archive.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);text('batchStatus','已请求下载备份，请检查浏览器下载记录。')};
+$('restoreBatches').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>2097152)throw Error('备份文件不能超过2MB');const v=JSON.parse(await f.text());if(v.version!==1)throw Error('不支持的备份版本');const next=mergeBatches(batches,v.batches);if(confirm('合并备份档案？同ID保留本机版本，不覆盖原记录。')&&persistBatches(next))text('batchStatus','已合并备份');}catch(err){text('batchStatus',err.message)}finally{e.target.value=''}};
+renderBatches();
