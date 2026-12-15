@@ -51,3 +51,22 @@ jobs:
         with:
           name: coffee-tool-web
           path: tools/xhs-coffee/coffee-tool-web.zip
+  wechat:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: tools/xhs-coffee
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts --no-package-lock --prefix . esbuild@0.25.12
+      - run: node build-wechat.mjs
+      - run: node --check release-wechat/pages/index/index.js
+      - run: node wechat-check.mjs
+      - run: cd release-wechat && zip -r ../coffee-tool-wechat-v01.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coffee-tool-wechat-v01
+          path: tools/xhs-coffee/coffee-tool-wechat-v01.zip
