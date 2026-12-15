@@ -17,3 +17,21 @@ export function compareCurves(first, second, windowSeconds=30) {
   const left=summarize(a),right=summarize(b);
   return {left,right,durationDelta:right.duration-left.duration,dropDelta:right.last-left.last};
 }
+
+export function brewRecipe({mode,dose,ratio,tds=null,beverage=null,icePercent=null}) {
+  if(!['filter','espresso','iced'].includes(mode))throw Error('未知冲煮模式');
+  if(mode==='espresso'){
+    finite(dose,'粉量',1,200);finite(ratio,'出液粉比',0.5,10);
+    const yieldTarget=dose*ratio;
+    let extraction=null;
+    if(tds!=null||beverage!=null){finite(tds,'TDS%',0,30);finite(beverage,'实测出液量',1,2000);extraction=beverage*tds/dose}
+    return {mode,yieldTarget,extraction};
+  }
+  const result=brew(dose,ratio,tds,beverage);
+  if(mode==='iced'){
+    finite(icePercent,'冰占总水量百分比',0,80);
+    const ice=result.water*icePercent/100;
+    return {mode,...result,ice,hotWater:result.water-ice};
+  }
+  return {mode,...result};
+}
