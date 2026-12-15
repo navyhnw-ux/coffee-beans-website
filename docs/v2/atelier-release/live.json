@@ -1,0 +1,69 @@
+{
+  "390": {
+    "ttfb": {
+      "values": [
+        872,
+        1013,
+        899,
+        586
+      ],
+      "p75": 899
+    },
+    "lcp": {
+      "values": [
+        1396,
+        1552,
+        1396,
+        940
+      ],
+      "p75": 1396
+    },
+    "cls": {
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "p75": 0
+    }
+  },
+  "1440": {
+    "ttfb": {
+      "values": [
+        592,
+        750,
+        671,
+        579
+      ],
+      "p75": 671
+    },
+    "lcp": {
+      "values": [
+        1008,
+        1196,
+        2112,
+        964
+      ],
+      "p75": 1196
+    },
+    "cls": {
+      "values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "p75": 0
+    }
+  },
+  "url": "https://tbcoffeeos.com/",
+  "version": "12.8.2",
+  "lab": {
+    "largest-contentful-paint": 3078.75,
+    "total-blocking-time": 58,
+    "cumulative-layout-shift": 0,
+    "server-response-time": 170.714,
+    "total-byte-weight": 503172
+  }
+}

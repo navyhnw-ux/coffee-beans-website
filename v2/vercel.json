@@ -1,0 +1,119 @@
+{
+  "headers": [
+    {
+      "source": "/_next/static/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.webp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/a/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/b/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/c/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "framework": null,
+  "outputDirectory": "out",
+  "buildCommand": "npm run build",
+  "redirects": [
+    {
+      "source": "/cms/:path*",
+      "destination": "https://tbcoffee-website-v1-rc.vercel.app/cms/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://tbcoffee-website-v1-rc.vercel.app/admin/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/v3/coffee.html",
+      "destination": "/coffee/",
+      "permanent": false
+    },
+    {
+      "source": "/v3/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/v3/roastery.html",
+      "destination": "/roast-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/v3/studio.html",
+      "destination": "/journal/",
+      "permanent": false
+    },
+    {
+      "source": "/v3/os.html",
+      "destination": "/os/",
+      "permanent": false
+    },
+    {
+      "source": "/v3/membership.html",
+      "destination": "/os/",
+      "permanent": false
+    },
+    {
+      "source": "/v3/wholesale.html",
+      "destination": "/wholesale/",
+      "permanent": false
+    },
+    {
+      "source": "/products",
+      "destination": "/coffee/",
+      "permanent": false
+    }
+  ]
+}

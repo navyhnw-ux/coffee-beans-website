@@ -1,0 +1,44 @@
+name: Gallery V2 static preview
+on:
+  push:
+    branches: [feat/website-v2]
+    paths: ['v2/**','brand-preview/**','public/gallery/**','.github/workflows/v2.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: v2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: v2/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm audit --omit=dev --audit-level=high
+      - run: node --experimental-strip-types --test tests/*.mjs
+      - run: npm run build
+      - run: |
+          for name in a b c; do
+            test -s "out/$name/index.html"
+            grep -q 'id="partner"' "out/$name/index.html"
+          done
+      - name: Verify all exported public routes
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync, statSync } from 'node:fs';
+          const ids = JSON.parse(readFileSync('app/ids.json', 'utf8'));
+          if (!Array.isArray(ids) || ids.length !== 16) throw new Error('Expected 16 product IDs');
+          const routes = ['', 'coffee', 'compare', 'roast-lab', 'trace', 'os', 'wholesale', 'journal', ...ids.map(id => 'product/' + id)];
+          for (const route of routes) {
+            const path = 'out/' + (route ? route + '/' : '') + 'index.html';
+            if (!statSync(path).size) throw new Error('Empty route: ' + route);
+            const html = readFileSync(path, 'utf8');
+            if (!/<title>[^<]+<\/title>/.test(html) || /<title>undefined/.test(html)) throw new Error('Invalid title: ' + route);
+          }
+          console.log('Verified ' + routes.length + ' exported public routes');
+          JS
