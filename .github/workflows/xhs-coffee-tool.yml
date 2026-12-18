@@ -1,7 +1,7 @@
 name: Coffee toolbox candidate
 on:
   push:
-    branches: [feat/xhs-coffee-tool]
+    branches: [feat/xhs-coffee-tool, codex/xhs-v06]
     paths: ['tools/xhs-coffee/**', '.github/workflows/xhs-coffee-tool.yml']
   pull_request:
     branches: [feat/website-v2]
@@ -33,7 +33,7 @@ jobs:
       - run: BROWSER_ENGINE=webkit RELEASE_VARIANT=xhs node browser-check.mjs
       - name: Package offline candidate
         run: |
-          cd release-xhs && zip -r ../coffee-tool-xhs-candidate.zip .
+          python3 package-xhs.py
       - uses: actions/upload-artifact@v4
         with:
           name: coffee-tool-xhs-candidate

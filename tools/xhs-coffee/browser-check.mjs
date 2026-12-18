@@ -11,7 +11,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1
 let browser;
 try{
 const engine=process.env.BROWSER_ENGINE==='webkit'?webkit:chromium;
-browser=await engine.launch({headless:true});
+browser=await engine.launch({headless:true,...(engine===chromium&&process.env.COFFEE_CHROMIUM?{executablePath:process.env.COFFEE_CHROMIUM}:{})});
 for(const width of [320,390,430,1440]){
 const ctx=await browser.newContext({viewport:{width,height:844},acceptDownloads:true});const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));if(variant==='xhs'){
  await page.addInitScript(()=>{
@@ -27,6 +27,8 @@ const ctx=await browser.newContext({viewport:{width,height:844},acceptDownloads:
  });
 }
 await page.goto(url);
+assert.equal(await page.locator('.edition').innerText(),variant==='xhs'?'06':'05');
+assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 await page.locator('#roastMetrics strong').first().waitFor();
 assert.match(await page.locator('#roastMetrics').innerText(),/14.3%/);
 await page.locator('[data-tab=brew]').click();await page.locator('#brewMode').selectOption('espresso');assert.match(await page.locator('#brewMetrics').innerText(),/36 g/);
@@ -45,7 +47,7 @@ if(variant==='xhs'){
  await page.locator('#savePoster').click();await page.waitForFunction(()=>document.getElementById('shareStatus').textContent.includes('已保存到相册'));
  await page.locator('#sharePoster').click();await page.waitForFunction(()=>document.getElementById('shareStatus').textContent.includes('发布流程已结束'));
  const calls=await page.evaluate(()=>window.__nativeCalls.map(c=>[c[0],c[0]==='save'?c[1].filePath.slice(0,22):c[1].mediaInfo.image_resources[0].url.slice(0,22)]));assert.deepEqual(calls,[['save','data:image/png;base64,'],['post','data:image/png;base64,']]);
- await page.locator('[data-tab=roast]').click();await page.locator('#exportBatches').click();assert.match(await page.locator('#backupText').inputValue(),/测试批次/);
+ await page.locator('[data-tab=roast]').click();await page.locator('#exportBatches').click();assert(await page.locator('#backupText').isVisible());assert.match(await page.locator('#backupText').inputValue(),/测试批次/);
  await page.evaluate(()=>{window.xhs.miniTool.setStorage=async()=>({errMsg:'setStorage:fail'})});
  await page.locator('#roastForm [name=bean]').fill('未确认批次');await page.locator('#saveBatch').click();await page.waitForFunction(()=>document.getElementById('batchStatus').textContent.includes('未确认保存'));
  assert.match(await page.locator('#batchCount').innerText(),/1/);
