@@ -4,10 +4,10 @@
 
 | 模块 | 基线与候选 | 自动检查 | 部署及验收边界 |
 |---|---|---|---|
-| OS、iPad、微信 | [#33](https://github.com/navyhnw-ux/sanxiongdi-coffee/pull/33) 20b44c4。#28 701c867 → #30 ad31d5e → #31 d8eb38e → #32 cb09be0，再合入 f3d6093 | [集成 CI](https://github.com/navyhnw-ux/sanxiongdi-coffee/actions/runs/50254684402) 待核；[上版通过](https://github.com/navyhnw-ux/sanxiongdi-coffee/actions/runs/50253470091) | [分支预览](https://sanxiongdi-coffee-beta-git-codex-8f4d62-navyhnw-2080s-projects.vercel.app)，可能要求 Vercel 登录。未发布网关和数据库 |
+| OS、iPad、微信 | [#33](https://github.com/navyhnw-ux/sanxiongdi-coffee/pull/33) 20b44c4。#28 701c867 → #30 ad31d5e → #31 d8eb38e → #32 cb09be0，再合入 f3d6093 | [集成 CI](https://github.com/navyhnw-ux/sanxiongdi-coffee/actions/runs/50254684402) 通过；[上版通过](https://github.com/navyhnw-ux/sanxiongdi-coffee/actions/runs/50253470091) | [分支预览](https://sanxiongdi-coffee-beta-git-codex-8f4d62-navyhnw-2080s-projects.vercel.app)，[Vercel 构建通过](https://vercel.com/navyhnw-2080s-projects/sanxiongdi-coffee-beta/4NSBqqAgdHeEPKdRXw3j3qYj3MWN)，可能要求登录。未发布网关和数据库 |
 | Atelier 与 CMS | [#7](https://github.com/navyhnw-ux/coffee-beans-website/pull/7) f0732fd，基于 #4 bd72791 | [站点](https://github.com/navyhnw-ux/coffee-beans-website/actions/runs/50253745727)、[静态构建](https://github.com/navyhnw-ux/coffee-beans-website/actions/runs/50253720225) 通过 | 本地联调，正式站 https://tbcoffeeos.com 未变。cms.tbcoffeeos.com 本机解析失败，待核 DNS 和 TLS |
 | 小红书工具箱 | [#6](https://github.com/navyhnw-ux/coffee-beans-website/pull/6) ad0c363，基于 #5 9da93de | [工具及微信构建](https://github.com/navyhnw-ux/coffee-beans-website/actions/runs/50253544969) 通过 | 离线候选，未提交平台审核 |
-| 咖啡物语 | [#3](https://github.com/navyhnw-ux/three-brothers-coffee-story/pull/3) f5321ce，包含 V11 177f347 | [游戏 CI](https://github.com/navyhnw-ux/three-brothers-coffee-story/actions/runs/50254463198) 待核 | 本地 Web 和小红书包，未上架 |
+| 咖啡物语 | [#3](https://github.com/navyhnw-ux/three-brothers-coffee-story/pull/3) f5321ce，包含 V11 177f347 | [游戏 CI](https://github.com/navyhnw-ux/three-brothers-coffee-story/actions/runs/50254463198) 通过 | 本地 Web 和小红书包，未上架 |
 
 ## 通过范围
 
