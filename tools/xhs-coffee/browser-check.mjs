@@ -44,6 +44,10 @@ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWid
 await page.locator('#poster').click();await page.locator('#posterPreview').waitFor({state:'visible'});await page.locator('#posterPreview').evaluate(img=>img.decode());assert.equal(await page.locator('#posterPreview').evaluate(img=>img.naturalWidth),1080);assert.equal(await page.locator('#posterPreview').evaluate(img=>img.naturalHeight),1440);assert.equal(await page.locator('#posterCanvas').evaluate(c=>c.width),1080);assert.equal(await page.locator('#posterCanvas').evaluate(c=>c.height),1440);
 if(variant==='xhs'){
  assert.equal(await page.locator('input[type=file]').count(),0);
+ page.once('dialog',d=>d.dismiss());
+ await page.locator('#savePoster').click();
+ assert.equal(await page.evaluate(()=>window.__nativeCalls.length),0);
+ page.once('dialog',d=>d.accept());
  await page.locator('#savePoster').click();await page.waitForFunction(()=>document.getElementById('shareStatus').textContent.includes('已保存到相册'));
  await page.locator('#sharePoster').click();await page.waitForFunction(()=>document.getElementById('shareStatus').textContent.includes('发布流程已结束'));
  const calls=await page.evaluate(()=>window.__nativeCalls.map(c=>[c[0],c[0]==='save'?c[1].filePath.slice(0,22):c[1].mediaInfo.image_resources[0].url.slice(0,22)]));assert.deepEqual(calls,[['save','data:image/png;base64,'],['post','data:image/png;base64,']]);
