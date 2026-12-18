@@ -2,7 +2,8 @@
 import { useState, useEffect } from "react";
 import { sample, time, phases } from "./curve";
 // Separate scales: BT 0–250°C; RoR 0–40°C/min.
-const y = (value: number, rate: boolean) => 227 - value * 200 / (rate ? 40 : 250);
+const y = (value: number, rate: boolean) =>
+  227 - (value * 200) / (rate ? 40 : 250);
 const plot = (rate: boolean) =>
   Array.from({ length: 45 }, (_, i) => {
     const v = sample(i * 15);
@@ -26,8 +27,12 @@ export function Graph({ seconds = 660 }: { seconds?: number }) {
       {[27, 77, 127, 177, 227].map((y) => (
         <path key={y} d={"M0 " + y + "H660"} stroke="#918678" opacity=".35" />
       ))}
-      <text x="8" y="18" fill="#f89e59" fontSize="12">BT 0–250°C</text>
-      <text x="652" y="18" textAnchor="end" fill="#7db6aa" fontSize="12">RoR 0–40°C/min</text>
+      <text x="8" y="18" fill="#f89e59" fontSize="12">
+        BT 0–250°C
+      </text>
+      <text x="652" y="18" textAnchor="end" fill="#7db6aa" fontSize="12">
+        RoR 0–40°C/min
+      </text>
       <path d="M510 0V227" stroke="#b99d7b" strokeDasharray="4 7" />
       {curves.map((d, i) => (
         <g key={d} color={i ? "#7db6aa" : "#f89e59"}>
@@ -48,7 +53,7 @@ export function Graph({ seconds = 660 }: { seconds?: number }) {
     </svg>
   );
 }
-export default function Lab() {
+export default function Lab({ title }: { title?: string }) {
   const [sec, set] = useState(510),
     [run, play] = useState(false);
   useEffect(() => {
@@ -85,7 +90,7 @@ export default function Lab() {
       </div>
       <div className="labTitle">
         <small>03　/　ROAST LAB　·　模拟演示</small>
-        <h2>烘焙实验室</h2>
+        <h2>{title || "烘焙实验室"}</h2>
         <p>曲线为模拟数据，不作生产建议。</p>
         <p>一爆 08:30　 /　发展 {time(Math.max(0, sec - 510))}</p>
       </div>

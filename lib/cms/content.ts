@@ -3,6 +3,8 @@ import beanImages from "../../brand-preview/bean-image-map.json";
 
 export const beanIds = Object.keys(beanImages.images);
 export const navLabels = {
+  "trace": "批次溯源",
+  "compare": "风味对比",
   "index.html": "首页",
   "coffee.html": "咖啡豆",
   "index.html#flavor": "风味探索",
@@ -23,6 +25,14 @@ const imageUrl = z.union([
   z.string().max(250).regex(/^assets\/(?:[\w-]+\/)*[\w-]+\.(?:webp|png|jpe?g|avif)$/i),
 ]);
 const bean = z.strictObject({
+  listed: z.boolean().optional(),
+  kind: z.enum(["单品", "拼配"]).optional(),
+  origin: shortText.optional(),
+  roast: shortText.optional(),
+  brew: shortText.optional(),
+  process: shortText.optional(),
+  spec: shortText.optional(),
+  price: z.int().positive().max(99999999).optional(),
   name: shortText.optional(),
   notes: z.array(shortText).max(12).optional(),
   packaging: imageUrl.optional(),
@@ -49,7 +59,22 @@ export const contentSchema = z.strictObject({
     xiaohongshuUrl: z.union([secureUrl, z.literal("")]).optional(),
   }).optional(),
   nav: z.partialRecord(z.enum(Object.keys(navLabels)), shortText).optional(),
-  beans: z.partialRecord(z.enum(beanIds), bean).optional(),
+  sections: z.partialRecord(z.enum(["lab", "trace", "journal", "wholesale"]),
+    z.strictObject({ title: shortText.optional(), description: paragraph.optional(),
+      image: imageUrl.optional(),
+      entries: z.array(z.strictObject({ title: shortText, text: paragraph })).max(12).optional()
+    })).optional(),
+  beans: z.record(z.string().refine(id => beanIds.includes(id) || /^coffee-[a-z0-9][a-z0-9-]{0,39}$/.test(id)), bean)
+    .superRefine((rows, ctx) => {
+      if (Object.keys(rows).length > 120) ctx.addIssue({code:"custom", message:"最多 120 项"});
+      for (const [id, item] of Object.entries(rows)) {
+        if(item.price && !item.spec)ctx.addIssue({code:"custom",path:[id,"spec"],message:"请注明价格对应规格"});
+        if (beanIds.includes(id)) continue;
+        for(const key of ["name", "kind", ...imageSlots] as const) {
+          if(!item[key])ctx.addIssue({code:"custom",path:[id,key],message:"新豆款需要名称、分类和三张图片"});
+        }
+      }
+    }).optional(),
 });
 
 export type SiteContent = z.infer<typeof contentSchema>;

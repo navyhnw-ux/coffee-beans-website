@@ -111,7 +111,7 @@ test("only approved public text and contact hosts are exposed", () => {
       },
       ids,
     ),
-    { site },
+    { site: { ...site, os: { trialEnabled: true } } },
   );
 });
 
@@ -156,4 +156,33 @@ test("legacy endpoint uses the fixed V1 host without forwarding cookies or servi
   );
   assert.equal(opts.headers, undefined);
   assert.equal(opts.redirect, "error");
+});
+test("dynamic catalogue publishes complete products only and drops private fields", () => {
+  const v = {
+    name: "验收",
+    spec: "200g",
+    price: 2000,
+    kind: "单品",
+    packaging: "assets/one.webp",
+    beans: "assets/two.webp",
+    cupping: "assets/three.webp",
+    recipe: "never public",
+  };
+  const x = publicFields(
+    {
+      content: {
+        beans: {
+          "coffee-one": v,
+          "coffee-two": { ...v, listed: false },
+          "coffee-three": { ...v, beans: "javascript:bad" },
+          sidamo: { ...v, listed: false },
+        },
+      },
+    },
+    ids,
+  );
+  assert.deepEqual(Object.keys(x).sort(), ["coffee-one", "sidamo"]);
+  assert.deepEqual(x.sidamo, { listed: false });
+  assert.equal(x["coffee-one"].price, 2000);
+  assert(!("recipe" in x["coffee-one"]));
 });
