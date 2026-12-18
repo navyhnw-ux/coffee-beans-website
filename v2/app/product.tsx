@@ -1,4 +1,5 @@
 "use client";
+import { detail } from "./live";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import type { Bean } from "./catalog";
@@ -22,7 +23,10 @@ export function Info({ bean: b }: { bean: Bean }) {
             ? "偏爱" + b.notes.slice(0, 2).join("、") + "风味的人（历史档案）"
             : "暂无依据"}
       </p>
-      <p>规格与售价　请咨询工作室</p>
+      <p>
+        规格与售价　{b.spec}{" "}
+        {b.price ? "¥" + (b.price / 100).toFixed(2) : "请咨询工作室"}
+      </p>
     </div>
   );
 }
@@ -72,17 +76,17 @@ export function Product({ bean: b, beans }: { bean: Bean; beans: Bean[] }) {
           </div>
         </div>
       </div>
-      <a className="nextBean" href={"/product/" + next.id + "/"}>
+      <a className="nextBean" href={detail(next.id)}>
         下一款　{next.name}　→
       </a>
     </section>
   );
 }
 export function Compare({ beans }: { beans: Bean[] }) {
-  const [keys, set] = useState([beans[1].id, beans[2].id]);
+  const [keys, set] = useState([beans[0].id, beans[1].id]);
   useEffect(() => {
     const p = new URLSearchParams(location.search),
-      a = beans.find((x) => x.id === p.get("a")) || beans[1],
+      a = beans.find((x) => x.id === p.get("a")) || beans[0],
       b =
         beans.find((x) => x.id === p.get("b") && x !== a) ||
         beans.find((x) => x !== a)!;
@@ -116,7 +120,7 @@ export function Compare({ beans }: { beans: Bean[] }) {
                 </option>
               ))}
             </select>
-            <a href={"/product/" + b.id + "/"}>
+            <a href={detail(b.id)}>
               <img
                 src={b.images[0]}
                 width="310"

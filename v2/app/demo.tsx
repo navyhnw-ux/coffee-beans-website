@@ -36,10 +36,12 @@ export default function OS({
   beans,
   title,
   description,
+  demoDescription,
 }: {
   beans: Bean[];
   title?: string;
   description?: string;
+  demoDescription?: string;
 }) {
   const [phase, send] = useReducer(transition, "pending");
   const [device, view] = useState(0),
@@ -132,6 +134,7 @@ export default function OS({
         {description ||
           "从放行到发货，跟随同一批咖啡豆，查看生产、库存和订单如何变动。"}
       </p>
+      {demoDescription && <p>{demoDescription}</p>}
       <div className="toolbar">
         <div>
           {names.map((n, k) => (
@@ -172,7 +175,16 @@ export default function OS({
           <small>{s.batch}　/　模拟批次</small>
           <ol>
             {labels.map((n, k) => (
-              <li key={n} className={i === k ? "now" : i > k || (phase === "cancelled" && k < 3) ? "past" : ""}>
+              <li
+                key={n}
+                className={
+                  i === k
+                    ? "now"
+                    : i > k || (phase === "cancelled" && k < 3)
+                      ? "past"
+                      : ""
+                }
+              >
                 0{k + 1}　{n}
               </li>
             ))}

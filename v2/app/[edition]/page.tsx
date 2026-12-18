@@ -7,6 +7,7 @@ export const generateStaticParams = () =>
     "b",
     "c",
     "coffee",
+    "bean",
     "compare",
     "roast-lab",
     "trace",
@@ -33,6 +34,7 @@ export async function generateMetadata({
 }) {
   const titles: Record<string, string> = {
     coffee: "咖啡豆单",
+    bean:"咖啡详情",
     compare: "风味对比",
     "roast-lab": "烘焙实验室",
     trace: "批次溯源",
