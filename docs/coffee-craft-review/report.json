@@ -1,0 +1,38 @@
+[
+  {
+    "file": "page-1440x900.png",
+    "state": null,
+    "size": "1440x900",
+    "zoom": 1,
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": [
+      {
+        "rule": "bilingualLeakage",
+        "label": "中文页面混入英文标题或整句（请统一为自然中文，仅保留真实产品/品牌专名）",
+        "count": 1,
+        "examples": [
+          "p「An ongoing exploration o」（An ongoing exploration of coffee）"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "page-390x844.png",
+    "state": null,
+    "size": "390x844",
+    "zoom": 1,
+    "animationWaitMs": 0,
+    "issues": [],
+    "lint": [
+      {
+        "rule": "bilingualLeakage",
+        "label": "中文页面混入英文标题或整句（请统一为自然中文，仅保留真实产品/品牌专名）",
+        "count": 1,
+        "examples": [
+          "p「An ongoing exploration o」（An ongoing exploration of coffee）"
+        ]
+      }
+    ]
+  }
+]
