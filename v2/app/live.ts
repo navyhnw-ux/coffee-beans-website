@@ -16,6 +16,7 @@ type Site = Record<
     wechatUrl?: string;
     xiaohongshuUrl?: string;
     heroImage?: string;
+    heroVideo?: string;
     trialEnabled?: boolean;
     demoDescription?: string;
   }

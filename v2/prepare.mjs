@@ -44,3 +44,13 @@ for (const [file, width, quality] of [
 await sharp("public/logo.png")
   .webp({ lossless: true })
   .toFile("public/mark.webp");
+for (const asset of [
+  "os-v1/web-curve.png",
+  "os-v1/web-inventory.png",
+  "os-v1/ipad-counter.png",
+  "os-v1/wechat-trace.png",
+  "v4/story/extraction.webp",
+  "v4/story/green-beans.webp",
+  "v4/story/cup.webp",
+])
+  await cp(src + asset, "public/" + asset.split("/").pop());

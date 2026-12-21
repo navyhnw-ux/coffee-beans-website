@@ -1,3 +1,4 @@
+import Craft from "../craft";
 import Journey from "../journey";
 import { publishedCatalog } from "../catalog";
 export const dynamicParams = false;
@@ -7,6 +8,7 @@ export const generateStaticParams = () =>
     "b",
     "c",
     "coffee",
+    "archive",
     "bean",
     "compare",
     "roast-lab",
@@ -20,9 +22,12 @@ export default async function Page({
 }: {
   params: Promise<{ edition: string }>;
 }) {
+  const { edition } = await params;
+  if (edition === "coffee")
+    return <Craft base={await publishedCatalog()} view="list" />;
   return (
     <Journey
-      edition={(await params).edition}
+      edition={edition === "archive" ? "coffee" : edition}
       beans={await publishedCatalog()}
     />
   );
@@ -33,8 +38,9 @@ export async function generateMetadata({
   params: Promise<{ edition: string }>;
 }) {
   const titles: Record<string, string> = {
-    coffee: "咖啡豆单",
-    bean:"咖啡详情",
+    archive: "历史豆单",
+    coffee: "本季豆单",
+    bean: "咖啡详情",
     compare: "风味对比",
     "roast-lab": "烘焙实验室",
     trace: "批次溯源",

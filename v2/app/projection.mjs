@@ -18,6 +18,7 @@ const short = (x) =>
   typeof x === "string" && x.trim().length > 0 && x.length <= 100;
 export function publicFields(data, ids) {
   if (!data || !Object.hasOwn(data, "content")) throw Error("Invalid response");
+  ids = [...ids, "kitano", "blind-box"];
   const fields = data.content?.beans;
   const result = {};
   const added = Object.keys(fields ?? {})
@@ -71,6 +72,25 @@ export function publicFields(data, ids) {
       out.description = source.description;
     if (key === "home" && asset(source.heroImage))
       out.heroImage = asset(source.heroImage);
+    if (
+      key === "home" &&
+      typeof source.heroVideo === "string" &&
+      source.heroVideo.length <= 600
+    ) {
+      try {
+        const u = new URL(source.heroVideo);
+        if (
+          u.protocol === "https:" &&
+          !u.port &&
+          !u.username &&
+          !u.password &&
+          !u.search &&
+          !u.hash &&
+          /\.(mp4|webm)$/i.test(u.pathname)
+        )
+          out.heroVideo = u.href;
+      } catch {}
+    }
     if (key === "os") {
       if (paragraph(source.demoDescription))
         out.demoDescription = source.demoDescription;
@@ -102,7 +122,7 @@ export function publicFields(data, ids) {
     }
     if (Object.keys(out).length) site[key] = out;
   }
-  for (const key of ["lab", "journal", "wholesale", "trace"]) {
+  for (const key of ["lab", "journal", "wholesale", "trace", "studio"]) {
     const section = data.content?.sections?.[key];
     if (!section) continue;
     const entry = {};

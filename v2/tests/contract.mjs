@@ -186,3 +186,84 @@ test("dynamic catalogue publishes complete products only and drops private field
   assert.equal(x["coffee-one"].price, 2000);
   assert(!("recipe" in x["coffee-one"]));
 });
+
+import menu from "../app/menu.json" with { type: "json" };
+import { project } from "../api/retail.mjs";
+test("OS seven products, distinct SKUs and blind box unit", () => {
+  assert.deepEqual(
+    menu.map((m) => m.productId),
+    [
+      "rock_blend_1",
+      "rock_blend_2",
+      "spark_blend",
+      "kitano_blend",
+      "ethiopia_sidama",
+      "ethiopia_yirgacheffe",
+      "blind_box",
+    ],
+  );
+  assert.equal(
+    new Set(menu.flatMap((m) => m.skus.map((s) => s.skuId))).size,
+    19,
+  );
+  assert.deepEqual(
+    menu[6].skus.map((s) => [s.skuId, s.netWeightGrams, s.priceMinor]),
+    [["blind_box_18x4", 72, 1990]],
+  );
+});
+test("retail projection rejects mixed products, ambiguous SKUs and incomplete media", () => {
+  const m = menu[0],
+    s = m.skus[0],
+    row = {
+      ...s,
+      priceText: "¥45.80",
+      priceKind: "official",
+      availability: "in_stock",
+      cost: 10,
+    };
+  const data = (skus, productId = m.productId) => ({
+    ok: true,
+    value: { product: { skus, productId } },
+  });
+  for (const d of [
+    undefined,
+    data([row], "blind_box"),
+    data([row, row]),
+    data([{ ...row, priceText: "¥1" }]),
+    data([{ ...row, netWeightGrams: 1 }]),
+  ])
+    assert.deepEqual(project(m, d).skuState, {});
+  const images = Array.from({ length: 6 }, (_, i) => {
+    const assetKey = m.productId + "/0" + (i + 1) + ".webp";
+    return {
+      assetKey,
+      url: "https://example.invalid/v1/" + assetKey,
+      position: i + 1,
+    };
+  });
+  const manifest = {
+    ok: true,
+    value: { version: 1, products: [{ productId: m.productId, images }] },
+  };
+  assert.deepEqual(project(m, data([row]), manifest), {
+    skuState: { [s.skuId]: "in_stock" },
+    images: images.map((x) => x.url),
+  });
+  images[1].url = "javascript:invalid";
+  assert.deepEqual(project(m, null, manifest).images, []);
+});
+test("CMS video and studio records accept only public fields and preserve delistings", () => {
+  const input = {
+    content: {
+      home: { heroVideo: "https://example.invalid/demo.mp4" },
+      sections: { studio: { title: "筹备记录", internal: "private" } },
+      beans: { kitano: { listed: false, name: "deleted" } },
+    },
+  };
+  assert.deepEqual(publicFields(input, ids), {
+    site: { studio: { title: "筹备记录" }, home: input.content.home },
+    kitano: { listed: false },
+  });
+  input.content.home.heroVideo += "?key=private";
+  assert(!publicFields(input, ids).site.home);
+});

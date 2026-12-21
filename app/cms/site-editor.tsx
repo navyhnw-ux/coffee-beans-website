@@ -53,6 +53,7 @@ function readDraft(form: HTMLFormElement): SiteContent {
     title: value("home-title") || undefined,
     description: value("home-description") || undefined,
     heroImage: value("home-image") || undefined,
+    heroVideo: value("home-video") || undefined,
   };
   const os = {
     title: value("os-title") || undefined,
@@ -100,7 +101,7 @@ function readDraft(form: HTMLFormElement): SiteContent {
   return { home, os, contact, nav, beans, sections };
 }
 
-const chapters={lab:"烘焙实验室",trace:"溯源说明",journal:"工作室日志",wholesale:"商业合作"}
+const chapters={studio:"工作室空间与筹备记录",lab:"烘焙实验室",trace:"溯源说明",journal:"工作室日志",wholesale:"商业合作"}
 function DraftFields({ content }: { content: SiteContent }) {
   const [ids,changeIds]=useState(()=>Array.from(new Set([...beanIds,...Object.keys(content.beans??{})])))
   const [slug,edit]=useState("")
@@ -110,6 +111,7 @@ function DraftFields({ content }: { content: SiteContent }) {
       <legend className="px-2 font-semibold">首页</legend>
       <Field label="主标题" name="home-title" value={content.home?.title} />
       <Field label="首屏简介" name="home-description" value={content.home?.description} />
+      <Field label="首屏视频（公开 HTTPS MP4 或 WebM，不带查询参数）" name="home-video" value={content.home?.heroVideo} />
       <Field label="首图" name="home-image" value={content.home?.heroImage} placeholder="assets/v4/concept/hero-green.webp 或 HTTPS 图片地址" />
     </fieldset>
     <fieldset className="grid gap-4 rounded-lg border border-sand p-4 sm:grid-cols-2">

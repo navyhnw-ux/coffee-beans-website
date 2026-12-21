@@ -1,7 +1,7 @@
 name: Gallery V2 static preview
 on:
   push:
-    branches: [feat/website-v2, feat/cms-a]
+    branches: [feat/website-v2, feat/cms-a, codex/coffee-craft-redesign]
     paths: ['v2/**','brand-preview/**','public/gallery/**','.github/workflows/v2.yml']
 permissions:
   contents: read

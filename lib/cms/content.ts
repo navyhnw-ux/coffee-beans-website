@@ -1,7 +1,7 @@
 import { z } from "zod";
 import beanImages from "../../brand-preview/bean-image-map.json";
 
-export const beanIds = Object.keys(beanImages.images);
+export const beanIds = [...Object.keys(beanImages.images), "kitano", "blind-box"];
 export const navLabels = {
   "trace": "批次溯源",
   "compare": "风味对比",
@@ -45,6 +45,10 @@ export const contentSchema = z.strictObject({
     title: shortText.optional(),
     description: paragraph.optional(),
     heroImage: imageUrl.optional(),
+    heroVideo: secureUrl.refine(value=>{
+      const url=new URL(value);
+      return !url.port && !url.username && !url.password && !url.search && !url.hash && /\.(mp4|webm)$/i.test(url.pathname);
+    },"请填写可公开访问的 HTTPS MP4 或 WebM 直链").optional(),
   }).optional(),
   os: z.strictObject({
     title: shortText.optional(),
@@ -59,7 +63,7 @@ export const contentSchema = z.strictObject({
     xiaohongshuUrl: z.union([secureUrl, z.literal("")]).optional(),
   }).optional(),
   nav: z.partialRecord(z.enum(Object.keys(navLabels)), shortText).optional(),
-  sections: z.partialRecord(z.enum(["lab", "trace", "journal", "wholesale"]),
+  sections: z.partialRecord(z.enum(["lab", "trace", "journal", "wholesale", "studio"]),
     z.strictObject({ title: shortText.optional(), description: paragraph.optional(),
       image: imageUrl.optional(),
       entries: z.array(z.strictObject({ title: shortText, text: paragraph })).max(12).optional()

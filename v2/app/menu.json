@@ -1,0 +1,210 @@
+[
+  {
+    "productId": "rock_blend_1",
+    "name": "经济 · 岩石拼配 1",
+    "nameEn": "Rock Blend 1",
+    "bakeLevel": "中深烘",
+    "skus": [
+      {
+        "skuId": "rock_blend_1_227",
+        "name": "227g",
+        "netWeightGrams": 227,
+        "unitLabel": "袋",
+        "priceMinor": 4580,
+        "minOrderQty": 1
+      },
+      {
+        "skuId": "rock_blend_1_454",
+        "name": "454g",
+        "netWeightGrams": 454,
+        "unitLabel": "袋",
+        "priceMinor": 6600,
+        "minOrderQty": 1
+      },
+      {
+        "skuId": "rock_blend_1_908",
+        "name": "908g",
+        "netWeightGrams": 908,
+        "unitLabel": "袋",
+        "priceMinor": 10800,
+        "minOrderQty": 1
+      }
+    ]
+  },
+  {
+    "productId": "rock_blend_2",
+    "name": "经济 · 岩石拼配 2",
+    "nameEn": "Rock Blend 2",
+    "bakeLevel": "中深烘",
+    "skus": [
+      {
+        "skuId": "rock_blend_2_227",
+        "name": "227g",
+        "netWeightGrams": 227,
+        "unitLabel": "袋",
+        "priceMinor": 4580,
+        "minOrderQty": 1
+      },
+      {
+        "skuId": "rock_blend_2_454",
+        "name": "454g",
+        "netWeightGrams": 454,
+        "unitLabel": "袋",
+        "priceMinor": 6600,
+        "minOrderQty": 1
+      },
+      {
+        "skuId": "rock_blend_2_908",
+        "name": "908g",
+        "netWeightGrams": 908,
+        "unitLabel": "袋",
+        "priceMinor": 10800,
+        "minOrderQty": 1
+      }
+    ]
+  },
+  {
+    "productId": "spark_blend",
+    "name": "经典 · 星火拼配",
+    "nameEn": "Spark Blend",
+    "bakeLevel": "标准深烘",
+    "skus": [
+      {
+        "skuId": "spark_blend_227",
+        "name": "227g",
+        "netWeightGrams": 227,
+        "unitLabel": "袋",
+        "priceMinor": 5280,
+        "minOrderQty": 1
+      },
+      {
+        "skuId": "spark_blend_454",
+        "name": "454g",
+        "netWeightGrams": 454,
+        "unitLabel": "袋",
+        "priceMinor": 7650,
+        "minOrderQty": 1
+      },
+      {
+        "skuId": "spark_blend_908",
+        "name": "908g",
+        "netWeightGrams": 908,
+        "unitLabel": "袋",
+        "priceMinor": 12500,
+        "minOrderQty": 1
+      }
+    ]
+  },
+  {
+    "productId": "kitano_blend",
+    "name": "精品 · 北野拼配",
+    "nameEn": "Kitano Blend",
+    "bakeLevel": "黄金中烘",
+    "skus": [
+      {
+        "skuId": "kitano_blend_227",
+        "name": "227g",
+        "netWeightGrams": 227,
+        "unitLabel": "袋",
+        "priceMinor": 5280,
+        "minOrderQty": 1
+      },
+      {
+        "skuId": "kitano_blend_454",
+        "name": "454g",
+        "netWeightGrams": 454,
+        "unitLabel": "袋",
+        "priceMinor": 7650,
+        "minOrderQty": 1
+      },
+      {
+        "skuId": "kitano_blend_908",
+        "name": "908g",
+        "netWeightGrams": 908,
+        "unitLabel": "袋",
+        "priceMinor": 12500,
+        "minOrderQty": 1
+      }
+    ]
+  },
+  {
+    "productId": "ethiopia_sidama",
+    "name": "应季 · 埃塞西达摩",
+    "nameEn": "Ethiopia Sidama",
+    "bakeLevel": "中浅烘",
+    "skus": [
+      {
+        "skuId": "ethiopia_sidama_227",
+        "name": "227g",
+        "netWeightGrams": 227,
+        "unitLabel": "袋",
+        "priceMinor": 5880,
+        "minOrderQty": 1
+      },
+      {
+        "skuId": "ethiopia_sidama_454",
+        "name": "454g",
+        "netWeightGrams": 454,
+        "unitLabel": "袋",
+        "priceMinor": 8400,
+        "minOrderQty": 1
+      },
+      {
+        "skuId": "ethiopia_sidama_908",
+        "name": "908g",
+        "netWeightGrams": 908,
+        "unitLabel": "袋",
+        "priceMinor": 13800,
+        "minOrderQty": 1
+      }
+    ]
+  },
+  {
+    "productId": "ethiopia_yirgacheffe",
+    "name": "应季 · 埃塞耶加雪菲",
+    "nameEn": "Ethiopia Yirgacheffe",
+    "bakeLevel": "浅烘焙",
+    "skus": [
+      {
+        "skuId": "ethiopia_yirgacheffe_227",
+        "name": "227g",
+        "netWeightGrams": 227,
+        "unitLabel": "袋",
+        "priceMinor": 5880,
+        "minOrderQty": 1
+      },
+      {
+        "skuId": "ethiopia_yirgacheffe_454",
+        "name": "454g",
+        "netWeightGrams": 454,
+        "unitLabel": "袋",
+        "priceMinor": 8400,
+        "minOrderQty": 1
+      },
+      {
+        "skuId": "ethiopia_yirgacheffe_908",
+        "name": "908g",
+        "netWeightGrams": 908,
+        "unitLabel": "袋",
+        "priceMinor": 13500,
+        "minOrderQty": 1
+      }
+    ]
+  },
+  {
+    "productId": "blind_box",
+    "name": "18g×4 随机风味盲盒",
+    "nameEn": "Random flavor box",
+    "description": "由烘焙师于当日现烘豆中随机抽取 4 款不同风味，不是自选组合，也不是四选一。",
+    "skus": [
+      {
+        "skuId": "blind_box_18x4",
+        "name": "18g×4",
+        "netWeightGrams": 72,
+        "unitLabel": "盒",
+        "priceMinor": 1990,
+        "minOrderQty": 1
+      }
+    ]
+  }
+]

@@ -27,7 +27,7 @@ const server=createServer(async(req,res)=>{
  }catch{res.writeHead(404).end()}
 })
 await new Promise((yes,no)=>server.once("error",no).listen(47302,"127.0.0.1",yes))
-const b=await chromium.launch({channel:"chrome"})
+const b=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{channel:"chrome"})
 try{
 const admin=await b.newPage({viewport:{width:390,height:844}})
 const shop=await b.newPage({viewport:{width:390,height:844}})
@@ -56,9 +56,12 @@ await click("保存草稿")
 await admin.getByText("草稿已保存",{exact:true}).waitFor()
 await click("预览 V2 已保存草稿")
 const preview=admin.frameLocator("iframe")
+await preview.locator(".ccGrid .ccWork").first().waitFor()
+assert.equal(await preview.locator(".ccGrid .ccWork").count(),7)
+await admin.getByLabel("预览页面").selectOption("archive/")
 await preview.locator("#coffee-atelier").waitFor()
 assert.equal(await preview.locator(".products article").count(),17)
-await shop.goto(site+"/coffee/")
+await shop.goto(site+"/archive/")
 await shop.locator(".open").first().waitFor()
 assert.equal(await shop.locator(".open").count(),16)
 if(process.env.QA_DIR){
