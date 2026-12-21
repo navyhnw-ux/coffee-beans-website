@@ -267,3 +267,49 @@ test("CMS video and studio records accept only public fields and preserve delist
   input.content.home.heroVideo += "?key=private";
   assert(!publicFields(input, ids).site.home);
 });
+
+import handler from "../api/published.mjs";
+test("published content retries a transient read once and never invents success", async (t) => {
+  let queue = [];
+  const calls = t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(
+      url,
+      "https://tbcoffee-website-v1-rc.vercel.app/api/cms/published",
+    );
+    assert.equal(options.cache, "no-store");
+    assert.equal(options.redirect, "error");
+    assert(options.signal instanceof AbortSignal);
+    const status = queue.shift();
+    if (status === 0) throw Error("network unavailable");
+    return Response.json({ content: { home: { title: "测试" } } }, { status });
+  });
+  for (const [statuses, expected] of [
+    [[503, 200], 200],
+    [[0, 200], 200],
+    [[502, 504], 503],
+    [[403], 503],
+    [[0, 0], 503],
+  ]) {
+    queue = [...statuses];
+    const start = calls.mock.callCount();
+    const result = await handler(
+      { method: "GET" },
+      {
+        setHeader(k, v) {
+          assert.equal(v, "no-store");
+        },
+        status(code) {
+          return {
+            json(data) {
+              return { code, data };
+            },
+          };
+        },
+      },
+    );
+    assert.equal(result.code, expected);
+    assert.equal(calls.mock.callCount() - start, statuses.length);
+    if (expected === 200) assert.equal(result.data.site.home.title, "测试");
+    else assert(result.data.error);
+  }
+});
