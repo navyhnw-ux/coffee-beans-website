@@ -29,7 +29,15 @@ export function Arrow({ angle = 0 }: { angle?: number }) {
     </svg>
   );
 }
-function Mast({ count, open }: { count: number; open: () => void }) {
+function Mast({
+  count,
+  open,
+  labels,
+}: {
+  count: number;
+  open: () => void;
+  labels?: Record<string, string>;
+}) {
   const [show, toggle] = useState(false);
   return (
     <div
@@ -45,9 +53,19 @@ function Mast({ count, open }: { count: number; open: () => void }) {
         </span>
       </a>
       <nav aria-label="章节" data-show={show}>
-        {chapters.map(([label, href]) => (
+        {chapters.map(([label, href], i) => (
           <a key={href} href={href} onClick={() => toggle(false)}>
-            {label}
+            {labels?.[
+              [
+                "coffee",
+                "roast-lab",
+                "flavor",
+                "os",
+                "studio",
+                "journal",
+                "wholesale",
+              ][i]
+            ] || label}
           </a>
         ))}
       </nav>
@@ -121,7 +139,7 @@ function Hero({ home }: { home: Site["home"] }) {
   }, []);
   return (
     <div className="ccHero">
-      <div className="ccFilm">
+      <div className="ccFilm" data-frame={frame}>
         {movie ? (
           <video
             ref={video}
@@ -274,10 +292,15 @@ function attributes(b: Bean) {
 function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
   const [filters, filter] = useState(facets.map(() => "")),
     [pair, set] = useState<string[]>([]);
-  const matching = beans.filter((b) =>
-    filters.every((f, i) => !f || attributes(b)[i].includes(f)),
-  );
+  const matching = beans
+    .filter((b) => list || filters.some(Boolean) || b.notes.length > 0)
+    .filter((b) => filters.every((f, i) => !f || attributes(b)[i].includes(f)));
   const compare = pair.flatMap((id) => beans.filter((b) => b.id === id));
+  const paired = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (compare.length === 2) paired.current?.showModal();
+    else paired.current?.close();
+  }, [compare.length]);
   const words = [...new Set(matching.flatMap((b) => b.notes))];
   return (
     <div className={list ? "ccList" : "ccSection"} id="flavour">
@@ -320,41 +343,69 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
         <span>共 {matching.length} 款</span>
         {!list && (
           <div key={words.join("|")}>
-            {words.length ? words.join("　/　") : "暂无对应风味记录"}
+            {words.length
+              ? words.map((word) => (
+                  <button
+                    key={word}
+                    aria-pressed={filters[3] === word}
+                    onClick={() =>
+                      filter(
+                        filters.map((f, i) =>
+                          i === 3 ? (f === word ? "" : word) : f,
+                        ),
+                      )
+                    }
+                  >
+                    {word}
+                  </button>
+                ))
+              : "暂无对应风味记录"}
           </div>
         )}
       </div>
-      {compare.length > 0 && (
-        <div className="ccCompare">
-          <button onClick={() => set([])}>清空对比 ×</button>
-          {compare.length === 1 ? (
-            <p>已选 {compare[0].name}，再选一款对比。</p>
-          ) : (
-            <table>
-              <thead>
-                <tr>
-                  <th>对比</th>
-                  {compare.map((b) => (
-                    <th key={b.id}>{b.name}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {facets.map((label, i) => (
-                  <tr key={label}>
-                    <th>{label}</th>
-                    {compare.map((b) => (
-                      <td key={b.id}>
-                        {attributes(b)[i].join("、") || "未记录"}
-                      </td>
-                    ))}
-                  </tr>
+      <div className="ccChoice" aria-live="polite">
+        {compare.length === 0 ? (
+          "选择两款咖啡，比较风味与烘焙度。"
+        ) : (
+          <>
+            <span>
+              {compare.length === 1
+                ? "已选 " + compare[0].name + " · 再选一款"
+                : "已选两款"}
+            </span>
+            {compare.length === 2 && (
+              <button onClick={() => paired.current?.showModal()}>
+                查看对比
+              </button>
+            )}
+            <button onClick={() => set([])}>清空</button>
+          </>
+        )}
+      </div>
+      <dialog ref={paired} className="ccCompare" aria-label="两款咖啡对比">
+        <button onClick={() => paired.current?.close()}>关闭</button>
+        <button onClick={() => set([])}>清空对比 ×</button>
+        <table>
+          <thead>
+            <tr>
+              <th>对比</th>
+              {compare.map((b) => (
+                <th key={b.id}>{b.name}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {facets.map((label, i) => (
+              <tr key={label}>
+                <th>{label}</th>
+                {compare.map((b) => (
+                  <td key={b.id}>{attributes(b)[i].join("、") || "未记录"}</td>
                 ))}
-              </tbody>
-            </table>
-          )}
-        </div>
-      )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </dialog>
       {matching.length === 0 && <p>没有符合条件的咖啡，请调整筛选条件。</p>}
       <div className={list ? "ccGrid" : "ccRows"}>
         {matching.map((b) => {
@@ -390,7 +441,7 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
       <p className="ccNote">
         {list
           ? "档案图片仅供参考。标价来自 Coffee OS 零售价清单，实际供应请与工作室确认。"
-          : "按历史杯测词筛选，未记录的项目不参与匹配。"}{" "}
+          : "默认展示已有杯测记录的咖啡。点击风味词筛选，其他豆款可按产地或烘焙度查找。"}{" "}
       </p>
     </div>
   );
@@ -419,11 +470,18 @@ function Detail({ item: b, add }: { item: Coffee; add: (id: string) => void }) {
   const sku = b.menu.skus[pos],
     stock = data.skuState?.[sku.skuId];
   const photos = data.images?.length === 6 ? data.images : b.images;
+  function fallback() {
+    if (data.images?.length) {
+      select(0);
+      update((prev) => ({ ...prev, images: [] }));
+    }
+  }
   return (
     <div className="ccDetail">
       <div>
         <img
           className="ccMainPhoto"
+          onError={fallback}
           key={pic}
           src={photos[pic]}
           alt={b.name + " · 图 " + (pic + 1)}
@@ -436,7 +494,7 @@ function Detail({ item: b, add }: { item: Coffee; add: (id: string) => void }) {
               aria-pressed={pic === i}
               onClick={() => select(i)}
             >
-              <img src={url} alt="" />
+              <img onError={fallback} src={url} alt="" />
             </button>
           ))}
         </div>
@@ -556,7 +614,11 @@ export default function Craft({
     .join("\n");
   return (
     <div className="craft">
-      <Mast count={count} open={() => drawer.current?.showModal()} />
+      <Mast
+        labels={site.nav}
+        count={count}
+        open={() => drawer.current?.showModal()}
+      />
       {view === "home" ? (
         <>
           <Hero home={site.home} />
