@@ -1285,3 +1285,18 @@ html:has(.craft) {
     gap: 12px;
   }
 }
+
+.ccWord {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ccPortfolio[aria-busy="true"] {
+  visibility: hidden;
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .ccPortfolio .ccDesc {
+    display: grid;
+    gap: 6px;
+  }
+}

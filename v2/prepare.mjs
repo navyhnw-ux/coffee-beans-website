@@ -42,6 +42,7 @@ for (const [file, width, quality] of [
     .toFile("public/" + file + "-" + width + ".webp");
 }
 await sharp("public/logo.png")
+  .resize({ width: 336, withoutEnlargement: true })
   .webp({ lossless: true })
   .toFile("public/mark.webp");
 for (const asset of [

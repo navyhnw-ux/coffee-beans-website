@@ -30,6 +30,7 @@ try {
     };
     const contents = (selector) => $(selector).innerText();
     await visit("/");
+    await $('.ccPortfolio[aria-busy="false"]').waitFor();
     assert.equal(await $(".ccPortfolio .ccWork").count(), 7);
     if (width <= 768) {
       await click("展开菜单");
@@ -125,16 +126,19 @@ try {
     }),
   );
   await p.goto(origin, { waitUntil: "networkidle" });
+  await p.locator('.ccPortfolio[aria-busy="false"]').waitFor();
   assert.equal(await p.locator("video").count(), 0);
   assert.equal(await p.locator(".ccPortfolio .ccWork").count(), 6);
   await p.getByLabel("处理法").selectOption("隔离处理法");
   assert.equal(await p.locator(".ccRows>div").count(), 1);
   await p.goto(origin + "/product/kitano/", { waitUntil: "networkidle" });
+  await p.getByText("本款已下架。", { exact: false }).waitFor();
   assert.equal(await p.locator(".ccSpecs").count(), 0);
   await p.route("**/api/retail**", (r) =>
     r.fulfill({ json: { skuState: { rock_blend_1_227: "out_of_stock" } } }),
   );
   await p.goto(origin + "/product/rock-blend-1/", { waitUntil: "networkidle" });
+  await p.getByText(/已售罄/).waitFor();
   assert(await p.getByRole("button", { name: "加入购物袋" }).isDisabled());
   console.log(
     "Synthetic CMS process, delisting, reduced video and sold out PASS",

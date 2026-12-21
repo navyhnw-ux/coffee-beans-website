@@ -2,7 +2,7 @@
 
 |用途|来源及使用边界|
 |---|---|
-|原标|brand-preview/assets/logo.png 原始图，prepare 输出无损 WebP，保留原色及字样|
+|原标|brand-preview/assets/logo.png 原始图，prepare 输出 336px 等比例无损 WebP，保留原色及字样|
 |首屏|story.webp 工作室档案烘焙机，hero.webp 杯测与 v4/craft/beans-macro.webp。来源为旧站，实拍权属待签收。缺真实出豆短片，需 16:9 与 4:5 无字静音 H.264，锁定出豆口、冷却盘和自然光，提供首帧|
 |商品|bean-image-map.json 包含 16×3，岩石 1/2、星火、西达摩、耶加使用对应旧版包装、豆粒、杯测示意图。Northfield 不能认作已核实的北野，盲盒无包装，使用豆粒及杯测场景，明确区分。请补七款正反包装与高清原片|
 |42 张|未交付已审核文件。按 OS productId/01.webp 至 06.webp 排序，每款完整六张，核对无价格、配方和个人信息后由 OS 发布媒体接口|

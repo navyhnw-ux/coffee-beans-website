@@ -273,7 +273,12 @@ function Work({ item: b }: { item: Coffee }) {
       <div className="ccDesc">
         <span>
           {b.index === 6 ? "18g × 4 包" : b.roast}
-          {b.notes.length > 0 ? " · " + b.notes.slice(0, 2).join("、") : ""}
+          {b.notes.slice(0, 2).map((note, i) => (
+            <span className="ccWord" key={i}>
+              {i === 0 ? " · " : "、"}
+              {note}
+            </span>
+          ))}
         </span>
         <strong>
           {money(b.menu.skus[0].priceMinor)}
@@ -629,7 +634,7 @@ export default function Craft({
               title="本季咖啡作品集"
               link="/coffee/"
             />
-            <div className="ccPortfolio">
+            <div className="ccPortfolio" aria-busy={!loaded}>
               {items.map((b) => (
                 <Work item={b} key={b.id} />
               ))}
