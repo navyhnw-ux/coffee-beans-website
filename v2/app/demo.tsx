@@ -128,7 +128,7 @@ export default function OS({
   );
   return (
     <section id="os" className="part showcase">
-      <small>06　 /　 COFFEE OS　 ·　 全程模拟，无真实支付</small>
+      <small>隔离演示 · 不写入实际库存，不产生支付</small>
       <h2>{title || "一炉豆，三端接力。"}</h2>
       <p>
         {description ||

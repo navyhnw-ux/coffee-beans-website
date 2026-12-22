@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
+import { RoastLine } from "./roast-line";
 import type { usePublished } from "./live";
 import { sample, time, phases } from "./curve";
 import { snapshot, transition, type Phase } from "./batch";
@@ -44,10 +45,6 @@ export function Process() {
   }, []);
   return (
     <div className="ccSection" id="process">
-      <div className="ccCode">
-        <i />
-        03　 /　 PROCESS
-      </div>
       <h2>一颗豆子的旅程</h2>
       <div className="ccProcess">
         <div className="ccTrack">
@@ -57,17 +54,11 @@ export function Process() {
             src={"/" + steps[index][2] + ".webp"}
             alt={steps[index][0]}
           />
-          <svg viewBox="0 0 500 42" width="100%" aria-hidden>
-            <path
-              d="M1 1 Q40 64 135 27 T315 16 T499 1"
-              pathLength={4}
-              strokeDasharray="4"
-              strokeDashoffset={3 - index}
-              stroke="currentColor"
-              strokeWidth="2"
-              fill="none"
-            />
-          </svg>
+          <RoastLine
+            current={index}
+            total={steps.length}
+            label={steps[index][0]}
+          />
         </div>
         <div ref={list}>
           {steps.map(([title, text], i) => (
@@ -77,7 +68,6 @@ export function Process() {
               onClick={() => set(i)}
               aria-pressed={index === i}
             >
-              <small>0{i + 1} / 04</small>
               <h3>{title}</h3>
               <p>{text}</p>
             </button>
@@ -122,10 +112,6 @@ export function System({ site }: Props) {
   const [label, file] = modules[page];
   return (
     <div className="ccSection ccOS" id="system">
-      <div className="ccCode">
-        <i />
-        05　 /　 COFFEE OS LIVE
-      </div>
       <div className="ccHeading">
         <h2>{site.os?.title || "Coffee OS"}</h2>
         <a className="ccLink" href="https://app.tbcoffeeos.com/pricing">
@@ -155,8 +141,15 @@ export function System({ site }: Props) {
           <span>放大实屏 ↗</span>
         </button>
         <div className="ccControls">
-          <small>独立模拟　/　{s.batch}</small>
+          <small>演示批次　{s.batch}</small>
           <h3>{label}</h3>
+          {page !== 0 && (
+            <RoastLine
+              current={next < 0 ? (phase === "shipped" ? 5 : 2) : next}
+              total={6}
+              label={status[phase]}
+            />
+          )}
           {page === 0 ? (
             <>
               <strong>{record.temp.toFixed(1)} °C</strong>
@@ -170,7 +163,7 @@ export function System({ site }: Props) {
                     [i * 5, 110 - sample(i * 10).temp / 2].join(","),
                   ).join(" ")}
                   fill="none"
-                  stroke="#d9bc8d"
+                  stroke="#c7dfcf"
                   strokeWidth="2"
                 />
                 <circle
@@ -266,8 +259,7 @@ export function System({ site }: Props) {
             </>
           )}
           <p className="ccNote">
-            {site.os?.demoDescription ||
-              "实屏为测试记录。交互仅在本页模拟，不写入工作室库存。"}
+            {site.os?.demoDescription || "操作仅用于演示，不写入工作室库存。"}
           </p>
         </div>
       </div>
@@ -297,10 +289,6 @@ export function Studio({ site }: Props) {
     <>
       <div className="ccSection ccStudio" id="studio">
         <div>
-          <div className="ccCode">
-            <i />
-            06　 /　 STUDIO
-          </div>
           <h2>{st?.title || "咖啡工作室"}</h2>
           <p>
             {st?.description ||
@@ -319,16 +307,10 @@ export function Studio({ site }: Props) {
             src={st?.image || "/roastery.webp"}
             alt="工作室空间"
           />
-          <figcaption>
-            {st?.image ? "工作室记录" : "空间概念设计 · 非营业门店实拍"}
-          </figcaption>
+          <figcaption>{"空间概念与筹备记录 · 不代表门店已营业"}</figcaption>
         </figure>
       </div>
       <div className="ccSection" id="journal">
-        <div className="ccCode">
-          <i />
-          07　 /　 JOURNAL &amp; TOOLS
-        </div>
         <h2>{j?.title || "咖啡笔记与工具"}</h2>
         <div className="ccTools">
           <div>
@@ -379,10 +361,6 @@ export function Studio({ site }: Props) {
       </div>
       <div className="ccSection ccPartners" id="partner">
         <div>
-          <div className="ccCode">
-            <i />
-            08　 /　 PARTNERSHIP
-          </div>
           <h2>{site.wholesale?.title || "一起做一支咖啡。"}</h2>
           <p>
             {c?.description ||

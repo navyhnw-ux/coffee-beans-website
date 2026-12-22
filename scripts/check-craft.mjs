@@ -50,6 +50,12 @@ try {
       "none",
     );
     await $(".ccProcess button").nth(1).click();
+    assert.equal(await $(".ccFamilies button").count(), 6);
+    await click("柑橘");
+    assert.equal(await $(".ccRows>div").count(), 1);
+    assert.match(await contents(".ccRows"), /耶加雪菲/);
+    await click("清除筛选");
+    await click("专业选豆");
     await p.getByLabel("风味倾向").selectOption("茉莉花");
     assert.equal(await $(".ccRows>div").count(), 1);
     await click("清除筛选");
@@ -68,6 +74,13 @@ try {
     assert.equal(await $(".ccCompare").isVisible(), false);
     await $(".ccRows button").nth(1).click();
     assert.equal(await $(".ccCompare tr").count(), 6);
+    if (width <= 390)
+      assert.equal(
+        await $(".ccCompare tbody tr")
+          .first()
+          .evaluate((el) => getComputedStyle(el).display),
+        "grid",
+      );
     await click("清空对比 ×");
     await click("放大界面记录");
     await p.keyboard.press("Escape");
@@ -93,6 +106,8 @@ try {
     await $(".ccSpecs button").nth(1).click();
     assert.match(await contents(".ccMoney"), /66.00/);
     await click("查看图片 2");
+    await $(".ccRoute button").nth(2).click();
+    assert.match(await contents(".ccRoute"), /轨迹示意 · 非实测/);
     assert.match(await $(".ccMainPhoto").getAttribute("src"), /beans/);
     await click("加入购物袋");
     await click("增加");
@@ -107,11 +122,30 @@ try {
     await visit("/product/blind-box/");
     assert.match(await contents(".ccSpecs"), /18g×4 包/);
     assert.match(await contents(".ccMoney"), /19.90/);
+    await visit("/os/");
+    assert.equal(await $(".ccMast .ccLogo").count(), 1);
+    assert.equal(await $(".osSteps button").count(), 7);
+    for (let i = 0; i < 7; i++) {
+      const btn = $(".osSteps button").nth(i);
+      await btn.click();
+      assert((await contents(".osRead")).includes(await btn.innerText()));
+      await $(".osIntro img").evaluate((im) => im.decode());
+      assert.equal(await p.evaluate(() => document.body.scrollWidth), width);
+    }
+    await click("查看界面原图");
+    await p.keyboard.press("Escape");
+    assert.match(await contents(".osPlans"), /2998/);
+    assert.equal(await $(".osPlans article").count(), 4);
+    assert.equal((await $("#os .toolbar button").count()) >= 5, true);
+    await visit("/trace/");
+    await p.getByLabel("模拟包装编号").fill("TB-01-P01");
+    await click("查看档案 →");
+    assert.match(await contents(".roastLine"), /杯测 · 包装/);
     assert.deepEqual(errors, []);
     assert.deepEqual(writes, []);
     console.log(
       width,
-      "PASS navigation / reduced motion / filters / compare / OS inventory, cancellation and dispatch / recipe / SKU / bag persistence / no writes",
+      "PASS navigation / reduced motion / filters / compare / OS inventory, cancellation and dispatch / recipe / SKU / bag persistence / seven stages / plans / trace / no writes",
     );
     await p.close();
   }
@@ -129,6 +163,7 @@ try {
   await p.locator('.ccPortfolio[aria-busy="false"]').waitFor();
   assert.equal(await p.locator("video").count(), 0);
   assert.equal(await p.locator(".ccPortfolio .ccWork").count(), 6);
+  await p.getByRole("button", { name: "专业选豆" }).click();
   await p.getByLabel("处理法").selectOption("隔离处理法");
   assert.equal(await p.locator(".ccRows>div").count(), 1);
   await p.goto(origin + "/product/kitano/", { waitUntil: "networkidle" });

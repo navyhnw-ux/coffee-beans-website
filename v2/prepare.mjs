@@ -49,6 +49,8 @@ for (const asset of [
   "os-v1/web-curve.png",
   "os-v1/web-inventory.png",
   "os-v1/ipad-counter.png",
+  "os-v1/ipad-quality.png",
+  ...["floral","berry","nuts","caramel","chocolate","citrus"].map(id=>"v4/flavor/"+id+".webp"),
   "os-v1/wechat-trace.png",
   "v4/story/extraction.webp",
   "v4/story/green-beans.webp",

@@ -1,5 +1,8 @@
 "use client";
+import { Mast } from "./craft";
+import { OperatingStory, Plans } from "./product-story";
 import Link from "next/link";
+import { RoastLine } from "./roast-line";
 import { useState, useRef, useEffect } from "react";
 const OS = dynamic(() => import("./demo"));
 import { Sensory } from "./sensory";
@@ -273,9 +276,14 @@ function Trace({ beans, data }: { beans: Bean[]; data?: Section }) {
   const index = [1, 2, 5].find((n) => key === "TB-0" + n + "-P01");
   return (
     <section className="part editorial">
-      <small>TRACE　 /　模拟追溯</small>
+      <small>模拟追溯</small>
       <h2>{data?.title || "从一袋豆，回看一炉。"}</h2>
       <SectionBody data={data} />
+      <RoastLine
+        current={index ? 3 : 0}
+        total={4}
+        label={index ? "领料 · 烘焙 · 杯测 · 包装" : "从领料到包装"}
+      />
       <p>仅展示模拟档案，不查询真实订单。示例 TB-01-P01</p>
       <form
         onSubmit={(e) => {
@@ -493,8 +501,14 @@ export default function Journey({
   const nav = site.nav;
 
   return (
-    <main className="studio c">
-      <Header page={e} labels={nav} />
+    <main className={e === "os" ? "studio c osProduct" : "studio c"}>
+      {e === "os" ? (
+        <div className="craft osHead">
+          <Mast labels={nav} />
+        </div>
+      ) : (
+        <Header page={e} labels={nav} />
+      )}
       {offline && (
         <p role="status">
           暂时无法同步最新豆单，以下为档案资料，请联系工作室确认。
@@ -567,7 +581,13 @@ export default function Journey({
       {home ? (
         <DeferredOS beans={simulation} site={site.os} />
       ) : (
-        e === "os" && <OS beans={simulation} {...site.os} />
+        e === "os" && (
+          <>
+            <OperatingStory />
+            <OS beans={simulation} {...site.os} />
+            <Plans />
+          </>
+        )
       )}
       {(home || e === "os") && site.os?.trialEnabled && (
         <div className="part">
@@ -576,7 +596,7 @@ export default function Journey({
       )}
       <footer id="partner" className="part">
         <div>
-          <small>07　/　PARTNERSHIP</small>
+          {e !== "os" && <small>07　/　PARTNERSHIP</small>}
           <h2>{nav?.contact || "一起做一支咖啡。"}</h2>
           <p>商用供豆　 /　定制烘焙　 /　样品申请　 /　系统合作</p>
           <p>

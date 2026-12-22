@@ -3,12 +3,14 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import type { Bean } from "./catalog";
 import { usePublished } from "./live";
 import "./craft.css";
+import { families, matchesFamily } from "./flavour";
+import { RoastLine } from "./roast-line";
 
 const chapters = [
   ["本季豆单", "/coffee/"],
   ["烘焙工艺", "/#process"],
   ["风味探索", "/#flavour"],
-  ["Coffee OS", "/#system"],
+  ["Coffee OS", "/os/"],
   ["工作室", "/#studio"],
   ["笔记与工具", "/#journal"],
   ["商务合作", "/#partner"],
@@ -29,13 +31,13 @@ export function Arrow({ angle = 0 }: { angle?: number }) {
     </svg>
   );
 }
-function Mast({
+export function Mast({
   count,
   open,
   labels,
 }: {
-  count: number;
-  open: () => void;
+  count?: number;
+  open?: () => void;
   labels?: Record<string, string>;
 }) {
   const [show, toggle] = useState(false);
@@ -47,7 +49,7 @@ function Mast({
       }}
     >
       <a className="ccLogo" href="/">
-        <img src="/mark.webp" alt="三兄弟咖啡" width="114" height="61" />
+        <img src="/mark.webp" alt="三兄弟咖啡" width="112" height="60" />
         <span>
           THREE BROTHERS<b>COFFEE &amp; CRAFT</b>
         </span>
@@ -69,26 +71,32 @@ function Mast({
           </a>
         ))}
       </nav>
-      <button
-        className="ccBag"
-        onClick={() => {
-          toggle(false);
-          open();
-        }}
-      >
-        <svg
-          width="22"
-          height="23"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden
+      {open ? (
+        <button
+          className="ccBag"
+          onClick={() => {
+            toggle(false);
+            open();
+          }}
         >
-          <path d="M4 7h16l1 15H3L4 7ZM8 9V6a4 4 0 1 1 8 0v3" />
-        </svg>{" "}
-        <span>购物袋</span> ({count})
-      </button>
+          <svg
+            width="22"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            aria-hidden
+          >
+            <path d="M4 7h16l1 15H3L4 7ZM8 9V6a4 4 0 1 1 8 0v3" />
+          </svg>{" "}
+          <span>购物袋</span> ({count})
+        </button>
+      ) : (
+        <a className="ccBag" href="#plans">
+          会员方案
+        </a>
+      )}
       <button
         className="ccMenu"
         aria-label={show ? "关闭菜单" : "展开菜单"}
@@ -177,16 +185,13 @@ function Hero({ home }: { home: Site["home"] }) {
         )}
       </div>
       <div className="ccIntro">
-        <div className="ccCode">
-          <i />
-          01　 /　 PROLOGUE
-        </div>
+        <div className="ccSignature">三兄弟咖啡烘焙工作室</div>
         <h1 className={home?.title ? "custom" : ""}>
           {home?.title || (
             <>
               关于咖啡，
               <br />
-              我们始终保持探索。
+              我们始终保持<span>探索。</span>
             </>
           )}
         </h1>
@@ -196,13 +201,10 @@ function Hero({ home }: { home: Site["home"] }) {
         </a>
       </div>
       <div className="ccBottom">
-        <a className="ccDown" href="#collection">
-          <Arrow angle={90} /> SCROLL TO EXPLORE
-        </a>
         <div className="ccCapture" aria-live="polite">
-          FIG. 0{frame + 1}
+          0{frame + 1} / 03
           <i />
-          {frames[frame][1]} <span>· {frames[frame][2]}</span>
+          {frames[frame][1]}
         </div>
         <div className="ccTurn">
           <button aria-label="上一张" onClick={() => set((frame + 2) % 3)}>
@@ -226,24 +228,10 @@ import {
   type Bag,
 } from "./season";
 import { Process, System, Studio } from "./features";
-function Heading({
-  n,
-  en,
-  title,
-  link,
-}: {
-  n: string;
-  en: string;
-  title: string;
-  link?: string;
-}) {
+function Heading({ title, link }: { title: string; link?: string }) {
   return (
     <div className="ccHeading">
       <div>
-        <div className="ccCode">
-          <i />
-          {n}　 /　 {en}
-        </div>
         <h2>{title}</h2>
       </div>
       {link && (
@@ -257,15 +245,12 @@ function Heading({
 function Work({ item: b }: { item: Coffee }) {
   return (
     <a className="ccWork" id={b.id} href={b.url}>
-      <div className="ccPicture">
+      <div className="ccPicture" data-coffee={b.id}>
         <img loading="lazy" src={b.images[0]} alt={b.name + " · 档案示意"} />
         <img loading="lazy" src={b.images[1]} alt="" />
       </div>
       <div className="ccCaption">
         <div>
-          <small>
-            0{b.index + 1}　/　{b.menu.nameEn.toUpperCase()}
-          </small>
           <h3>{b.name}</h3>
         </div>
         <Arrow angle={-45} />
@@ -297,7 +282,14 @@ function attributes(b: Bean) {
 function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
   const [filters, filter] = useState(facets.map(() => "")),
     [pair, set] = useState<string[]>([]);
+  const [pro, mode] = useState(list),
+    [group, groupBy] = useState("");
+  function clear() {
+    filter(facets.map(() => ""));
+    groupBy("");
+  }
   const matching = beans
+    .filter((b) => matchesFamily(b.notes, group))
     .filter((b) => list || filters.some(Boolean) || b.notes.length > 0)
     .filter((b) => filters.every((f, i) => !f || attributes(b)[i].includes(f)));
   const compare = pair.flatMap((id) => beans.filter((b) => b.id === id));
@@ -317,36 +309,76 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
           </a>
         </div>
       ) : (
-        <Heading n="04" en="FLAVOUR EXPLORER" title="风味探索" />
+        <Heading title="风味探索" />
       )}
-      <div className="ccFilters">
-        {facets.map((label, i) => {
-          const options = [...new Set(beans.flatMap((b) => attributes(b)[i]))];
-          return (
-            <select
-              key={label}
-              aria-label={label}
-              disabled={!options.length}
-              value={filters[i]}
-              onChange={(e) =>
-                filter(filters.map((v, k) => (k === i ? e.target.value : v)))
-              }
+      {!list && (
+        <div className="ccModes">
+          {["感官探索", "专业选豆"].map((n, i) => (
+            <button
+              key={n}
+              aria-pressed={pro === !!i}
+              onClick={() => {
+                if (pro !== !!i) {
+                  mode(!!i);
+                  clear();
+                }
+              }}
             >
-              <option value="">
-                {label}
-                {!options.length ? " · 待补录" : ""}
-              </option>
-              {options.map((o) => (
-                <option key={o}>{o}</option>
-              ))}
-            </select>
-          );
-        })}
-        <button onClick={() => filter(facets.map(() => ""))}>清除筛选</button>
-      </div>
+              {n}
+            </button>
+          ))}
+        </div>
+      )}
+      {!pro ? (
+        <div className="ccFamilies">
+          {families.map((f) => (
+            <button
+              key={f.id}
+              aria-pressed={group === f.id}
+              disabled={!beans.some((b) => matchesFamily(b.notes, f.id))}
+              onClick={() => groupBy(group === f.id ? "" : f.id)}
+            >
+              <img loading="lazy" src={"/" + f.id + ".webp"} alt="" />
+              <span>{f.name}</span>
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="ccFilters">
+          {facets.map((label, i) => {
+            const options = [
+              ...new Set(beans.flatMap((b) => attributes(b)[i])),
+            ];
+            return (
+              <select
+                key={label}
+                aria-label={label}
+                disabled={!options.length}
+                value={filters[i]}
+                onChange={(e) =>
+                  filter(filters.map((v, k) => (k === i ? e.target.value : v)))
+                }
+              >
+                <option value="">
+                  {label}
+                  {!options.length ? " · 待补录" : ""}
+                </option>
+                {options.map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            );
+          })}
+          <button onClick={clear}>清除筛选</button>
+        </div>
+      )}
       <div className="ccResults" aria-live="polite">
-        <span>共 {matching.length} 款</span>
-        {!list && (
+        <span>
+          {group && families.find((f) => f.id === group)?.name + " · "}共{" "}
+          {matching.length} 款
+        </span>
+        {!pro && <button onClick={clear}>清除筛选</button>}
+        {!list && pro && (
           <div key={words.join("|")}>
             {words.length
               ? words.map((word) => (
@@ -395,14 +427,17 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
             <tr>
               <th>对比</th>
               {compare.map((b) => (
-                <th key={b.id}>{b.name}</th>
+                <th scope="col" key={b.id}>
+                  <img src={b.images[0]} alt="" />
+                  {b.name}
+                </th>
               ))}
             </tr>
           </thead>
           <tbody>
             {facets.map((label, i) => (
               <tr key={label}>
-                <th>{label}</th>
+                <th scope="row">{label}</th>
                 {compare.map((b) => (
                   <td key={b.id}>{attributes(b)[i].join("、") || "未记录"}</td>
                 ))}
@@ -412,7 +447,7 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
         </table>
       </dialog>
       {matching.length === 0 && <p>没有符合条件的咖啡，请调整筛选条件。</p>}
-      <div className={list ? "ccGrid" : "ccRows"}>
+      <div className={list ? "ccGrid" : "ccRows"} data-sensory={!pro}>
         {matching.map((b) => {
           const active = compare.includes(b);
           return (
@@ -421,8 +456,9 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
                 <Work item={b as Coffee} />
               ) : (
                 <a href={"/product/" + b.id + "/"}>
-                  <span>{b.name}</span>
-                  <span>{b.roast}</span>
+                  <img src={b.images[0]} loading="lazy" alt="" />
+                  <strong>{b.name}</strong>
+                  <span>{b.roast || "烘焙度未记录"}</span>
                   <span>{b.notes.join("、") || "风味待补录"}</span>
                 </a>
               )}
@@ -446,15 +482,19 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
       <p className="ccNote">
         {list
           ? "档案图片仅供参考。标价来自 Coffee OS 零售价清单，实际供应请与工作室确认。"
-          : "默认展示已有杯测记录的咖啡。点击风味词筛选，其他豆款可按产地或烘焙度查找。"}{" "}
+          : pro
+            ? "按杯测记录筛选，未记录的项目不参与匹配。"
+            : "风味分类依据已记录的杯测词，同一款咖啡可归入多类。摄影取自豆单档案。"}{" "}
       </p>
     </div>
   );
 }
 function Detail({ item: b, add }: { item: Coffee; add: (id: string) => void }) {
+  const [stage, selectStage] = useState(1);
   const [pos, choose] = useState(0),
     [pic, select] = useState(0);
   const [data, update] = useState<{
+    catalogStatus?: string;
     skuState?: Record<string, string>;
     images?: string[];
   }>({});
@@ -512,9 +552,7 @@ function Detail({ item: b, add }: { item: Coffee; add: (id: string) => void }) {
           <Arrow angle={180} /> 本季豆单
         </a>
         <h1>{b.name}</h1>
-        <small>
-          {b.menu.nameEn.toUpperCase()}　 /　 {b.roast}
-        </small>
+        <small>{b.roast}</small>
         <p>
           {b.menu.description ||
             b.notes.join(" · ") ||
@@ -541,7 +579,9 @@ function Detail({ item: b, add }: { item: Coffee; add: (id: string) => void }) {
             ? "有库存"
             : stock === "out_of_stock"
               ? "已售罄"
-              : "库存待确认"}
+              : data.catalogStatus === "unavailable"
+                ? "库存待确认 · 实时目录暂不可用"
+                : "库存待确认"}
         </p>
         <button
           className="ccCTA"
@@ -553,6 +593,28 @@ function Detail({ item: b, add }: { item: Coffee; add: (id: string) => void }) {
         <p className="ccNote">
           仅保存选购清单，不占用库存。下单前请先确认供应。
         </p>
+        <details className="ccRoute" open>
+          <summary>从产地到杯中</summary>
+          <div>
+            {["产地", "烘焙", "杯测", "冲煮"].map((name, i) => (
+              <button
+                key={name}
+                aria-pressed={stage === i}
+                onClick={() => selectStage(i)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <RoastLine
+            current={stage}
+            total={4}
+            label={
+              [b.origin, b.roast, b.notes.join("、"), b.brew][stage] ||
+              "本批次资料待补录"
+            }
+          />
+        </details>
         <details open>
           <summary>冲煮建议与适合人群</summary>
           <p>
@@ -628,12 +690,7 @@ export default function Craft({
         <>
           <Hero home={site.home} />
           <div className="ccSection ccCollection" id="collection">
-            <Heading
-              n="02"
-              en="COLLECTION"
-              title="本季咖啡作品集"
-              link="/coffee/"
-            />
+            <Heading title="本季咖啡作品集" link="/coffee/" />
             <div className="ccPortfolio" aria-busy={!loaded}>
               {items.map((b) => (
                 <Work item={b} key={b.id} />

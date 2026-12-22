@@ -249,6 +249,16 @@ test("retail projection rejects mixed products, ambiguous SKUs and incomplete me
     skuState: { [s.skuId]: "in_stock" },
     images: images.map((x) => x.url),
   });
+  const list = manifest.value.products;
+  assert.deepEqual(
+    project(m, null, {
+      ok: true,
+      value: { version: 1, products: [...list, ...list] },
+    }).images,
+    [],
+  );
+  images[1].url = images[1].url.replace("v1/", "v2/");
+  assert.deepEqual(project(m, null, manifest).images, []);
   images[1].url = "javascript:invalid";
   assert.deepEqual(project(m, null, manifest).images, []);
 });
@@ -312,4 +322,48 @@ test("published content retries a transient read once and never invents success"
     if (expected === 200) assert.equal(result.data.site.home.title, "测试");
     else assert(result.data.error);
   }
+});
+import { families, matchesFamily } from "../app/flavour.ts";
+import retail from "../api/retail.mjs";
+test("sensory groups require exact, recorded notes and allow overlap", () => {
+  assert.equal(families.length, 6);
+  assert(matchesFamily(["黑巧克力", "烤杏仁"], "nuts"));
+  assert(matchesFamily(["黑巧克力", "烤杏仁"], "chocolate"));
+  assert(!matchesFamily(["无黑巧克力"], "chocolate"));
+  assert(!matchesFamily([], "citrus"));
+  assert(!matchesFamily(["柠檬柑橘"], "unknown"));
+});
+test("503 never supplies fake inventory and upstream requests are anonymous", async (t) => {
+  const requests = t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(options.headers, undefined);
+    assert.equal(options.redirect, "error");
+    assert.equal(options.cache, "no-store");
+    assert.match(
+      url,
+      /^https:\/\/app\.tbcoffeeos\.com\/api\/mp\/v1\/catalog\//,
+    );
+    return Response.json({ code: "CLOUD_STORAGE_REQUIRED" }, { status: 503 });
+  });
+  const result = await retail(
+    {
+      method: "GET",
+      query: { id: "blind_box" },
+      headers: { cookie: "private" },
+    },
+    {
+      setHeader(k, v) {
+        assert.equal(v, "no-store");
+      },
+      status(code) {
+        assert.equal(code, 200);
+        return { json: (data) => data };
+      },
+    },
+  );
+  assert.equal(requests.mock.callCount(), 2);
+  assert.deepEqual(result, {
+    catalogStatus: "unavailable",
+    images: [],
+    skuState: {},
+  });
 });

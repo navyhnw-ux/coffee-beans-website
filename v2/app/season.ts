@@ -1,24 +1,23 @@
 import type { Bean } from "./catalog";
-import menu from "./menu.json";
+import source from "./menu.json";
 
-export const keys = [
-  "rock-blend-1",
-  "rock-blend-2",
-  "spark-blend",
-  "kitano",
-  "sidamo",
-  "yirgacheffe",
-  "blind-box",
+// Stable OS identity → archive slug and approved display name. Never pair by array order.
+const editions = [
+  ["rock_blend_1", "rock-blend-1", "岩石拼配 1"],
+  ["rock_blend_2", "rock-blend-2", "岩石拼配 2"],
+  ["spark_blend", "spark-blend", "星火拼配"],
+  ["kitano_blend", "kitano", "北野拼配"],
+  ["ethiopia_sidama", "sidamo", "埃塞西达摩"],
+  ["ethiopia_yirgacheffe", "yirgacheffe", "埃塞耶加雪菲"],
+  ["blind_box", "blind-box", "风味盲盒"],
 ];
-const titles = [
-  "岩石拼配 1",
-  "岩石拼配 2",
-  "星火拼配",
-  "北野拼配",
-  "埃塞西达摩",
-  "埃塞耶加雪菲",
-  "风味盲盒",
-];
+const menu = editions.map(([id]) => {
+  const matches = source.filter((item) => item.productId === id);
+  if (matches.length !== 1) throw Error("Ambiguous seasonal product: " + id);
+  return matches[0];
+});
+export const keys = editions.map((row) => row[1]);
+const titles = editions.map((row) => row[2]);
 export const money = (n: number) => "¥" + (n / 100).toFixed(2);
 export function season(base: Bean[]) {
   return menu.map((m, i) => {

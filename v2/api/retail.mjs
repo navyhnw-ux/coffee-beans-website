@@ -24,9 +24,10 @@ export function project(item, data, manifest) {
     manifest.value?.version === 1 &&
     Array.isArray(manifest.value.products)
   ) {
-    const set = manifest.value.products.find(
+    const matches = manifest.value.products.filter(
       (p) => p?.productId === item.productId,
-    )?.images;
+    );
+    const set = matches.length === 1 ? matches[0].images : null;
     if (
       Array.isArray(set) &&
       set.length === 6 &&
@@ -36,7 +37,9 @@ export function project(item, data, manifest) {
           r.assetKey === item.productId + "/0" + (i + 1) + ".webp" &&
           typeof r.url === "string" &&
           /^https:\/\/[a-z0-9.-]+\/[a-zA-Z0-9_/-]+\.webp$/.test(r.url) &&
-          r.url.endsWith("/" + r.assetKey),
+          r.url.endsWith("/" + r.assetKey) &&
+          r.url.slice(0, -r.assetKey.length) ===
+            set[0].url.slice(0, -set[0].assetKey.length),
       )
     )
       images = set.map((r) => r.url);
@@ -65,5 +68,11 @@ export default async function retail(req, res) {
     read("products/" + item.productId),
     read("media"),
   ]);
-  return res.status(200).json(project(item, product, media));
+  const result = project(item, product, media);
+  return res
+    .status(200)
+    .json({
+      ...result,
+      catalogStatus: product?.ok === true ? "available" : "unavailable",
+    });
 }
