@@ -57,6 +57,7 @@ function merge(base: Bean[], changes: Record<string, Override>) {
       notes: item.notes ?? b?.notes ?? [],
       spec: item.spec,
       price: item.price,
+      archive: b?.archive,
       images: [
         item.packaging ?? b!.images[0],
         item.beans ?? b!.images[1],

@@ -13,6 +13,7 @@ export type Bean = {
   spec?: string;
   price?: number;
   images: string[];
+  archive?: string[];
 };
 export function catalog(): Bean[] {
   const html = readFileSync("../brand-preview/coffee.html", "utf8");

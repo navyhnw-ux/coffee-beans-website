@@ -1,4 +1,5 @@
 import type { Bean } from "./catalog";
+import notes from "./atelier.json";
 import source from "./menu.json";
 
 // Stable OS identity → archive slug and approved display name. Never pair by array order.
@@ -27,12 +28,14 @@ export function season(base: Bean[]) {
       name: titles[i],
       kind: b?.kind ?? (i === 6 ? "组合" : "拼配"),
       origin: b?.origin ?? "",
-      notes: b?.notes ?? [],
+      notes: notes[m.productId as keyof typeof notes],
       roast: m.bakeLevel || "随机组合",
       brew: b?.brew ?? "",
       process: b?.process,
-      images:
-        b?.images ??
+      images: ["pack", "beans", "flavour"].map(
+        (key) => "/atelier/" + m.productId + "/" + key + ".webp",
+      ),
+      archive: b?.images ??
         (i === 3
           ? ["/beans-macro.webp", "/stage-4.webp", "/cupping.webp"]
           : ["/hero.webp", "/stage-3.webp", "/stage-5.webp"]),

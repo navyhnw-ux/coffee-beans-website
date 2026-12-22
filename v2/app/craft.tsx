@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import type { Bean } from "./catalog";
 import { usePublished } from "./live";
 import "./craft.css";
+import { Cover, Plates } from "./plates";
 import { families, matchesFamily } from "./flavour";
 import { RoastLine } from "./roast-line";
 
@@ -246,8 +247,8 @@ function Work({ item: b }: { item: Coffee }) {
   return (
     <a className="ccWork" id={b.id} href={b.url}>
       <div className="ccPicture" data-coffee={b.id}>
-        <img loading="lazy" src={b.images[0]} alt={b.name + " · 档案示意"} />
-        <img loading="lazy" src={b.images[1]} alt="" />
+        <Cover bean={b} describe />
+        <Cover bean={b} slot={1} />
       </div>
       <div className="ccCaption">
         <div>
@@ -292,6 +293,7 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
     .filter((b) => matchesFamily(b.notes, group))
     .filter((b) => list || filters.some(Boolean) || b.notes.length > 0)
     .filter((b) => filters.every((f, i) => !f || attributes(b)[i].includes(f)));
+  const historical = matching.filter((b) => !keys.includes(b.id)).length;
   const compare = pair.flatMap((id) => beans.filter((b) => b.id === id));
   const paired = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -375,7 +377,7 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
       <div className="ccResults" aria-live="polite">
         <span>
           {group && families.find((f) => f.id === group)?.name + " · "}共{" "}
-          {matching.length} 款
+          {matching.length} 款{!list && historical > 0 && "（含历史档案 " + historical + " 款）"}
         </span>
         {!pro && <button onClick={clear}>清除筛选</button>}
         {!list && pro && (
@@ -428,7 +430,7 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
               <th>对比</th>
               {compare.map((b) => (
                 <th scope="col" key={b.id}>
-                  <img src={b.images[0]} alt="" />
+                  <Cover bean={b} />
                   {b.name}
                 </th>
               ))}
@@ -456,7 +458,7 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
                 <Work item={b as Coffee} />
               ) : (
                 <a href={"/product/" + b.id + "/"}>
-                  <img src={b.images[0]} loading="lazy" alt="" />
+                  <Cover bean={b} slot={!pro && b.archive ? 2 : 0} />
                   <strong>{b.name}</strong>
                   <span>{b.roast || "烘焙度未记录"}</span>
                   <span>{b.notes.join("、") || "风味待补录"}</span>
@@ -481,18 +483,17 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
       </div>
       <p className="ccNote">
         {list
-          ? "档案图片仅供参考。标价来自 Coffee OS 零售价清单，实际供应请与工作室确认。"
+          ? "包装图展示 227 g 袋装或 18 g × 4 盲盒。其他规格见商品详情。"
           : pro
-            ? "按杯测记录筛选，未记录的项目不参与匹配。"
-            : "风味分类依据已记录的杯测词，同一款咖啡可归入多类。摄影取自豆单档案。"}{" "}
+            ? "按包装和杯测记录筛选，未记录的项目不参与匹配。"
+            : "风味词来自本季包装和历年杯测档案，同一款咖啡可归入多类。"}{" "}
       </p>
     </div>
   );
 }
 function Detail({ item: b, add }: { item: Coffee; add: (id: string) => void }) {
   const [stage, selectStage] = useState(1);
-  const [pos, choose] = useState(0),
-    [pic, select] = useState(0);
+  const [pos, choose] = useState(0);
   const [data, update] = useState<{
     catalogStatus?: string;
     skuState?: Record<string, string>;
@@ -514,44 +515,18 @@ function Detail({ item: b, add }: { item: Coffee; add: (id: string) => void }) {
   }, [b.menu.productId]);
   const sku = b.menu.skus[pos],
     stock = data.skuState?.[sku.skuId];
-  const photos = data.images?.length === 6 ? data.images : b.images;
-  function fallback() {
-    if (data.images?.length) {
-      select(0);
-      update((prev) => ({ ...prev, images: [] }));
-    }
-  }
   return (
     <div className="ccDetail">
-      <div>
-        <img
-          className="ccMainPhoto"
-          onError={fallback}
-          key={pic}
-          src={photos[pic]}
-          alt={b.name + " · 图 " + (pic + 1)}
-        />
-        <div className="ccThumbs">
-          {photos.map((url, i) => (
-            <button
-              key={i}
-              aria-label={"查看图片 " + (i + 1)}
-              aria-pressed={pic === i}
-              onClick={() => select(i)}
-            >
-              <img onError={fallback} src={url} alt="" />
-            </button>
-          ))}
-        </div>
-        {!data.images?.length && (
-          <p className="ccNote">档案示意图，包装与杯测请以实际批次为准。</p>
-        )}
+      <div className="ccMobileProduct">
+        <h1>{b.name}</h1>
+        <span>{sku.name} · {money(sku.priceMinor)}</span>
       </div>
+      <Plates key={b.menu.productId} item={b} remote={data.images} />
       <div>
         <a className="ccLink" href="/coffee/">
           <Arrow angle={180} /> 本季豆单
         </a>
-        <h1>{b.name}</h1>
+        <h1 className="ccDesktopName">{b.name}</h1>
         <small>{b.roast}</small>
         <p>
           {b.menu.description ||
@@ -697,7 +672,7 @@ export default function Craft({
               ))}
             </div>
             <p className="ccNote">
-              档案影像 · 零售价按 Coffee OS 菜单展示，供应以当季批次为准。
+              袋装图示为 227 g，盲盒为 18 g × 4。价格与规格见豆单。
             </p>
           </div>
           <Process />

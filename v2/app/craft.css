@@ -1669,3 +1669,86 @@ html:has(.craft) {
     top: calc(100cqw / 1.66 + 13px);
   }
 }
+
+/* Preserve the packaging and its net weight at every breakpoint. */
+.craft .ccWork .ccPicture,
+.craft .ccPortfolio .ccWork:nth-child(4) .ccPicture {
+  aspect-ratio: 4 / 5;
+}
+.craft .ccWork .ccPicture img:first-child {
+  object-position: 50% 68%;
+}
+.ccCompare thead img,
+.ccRows[data-sensory="false"] a img {
+  object-fit: contain;
+}
+.ccPlates { min-width: 0; }
+.ccEnlarge {
+  display: block;
+  margin: auto;
+  width: min(100%, 52svh);
+  cursor: zoom-in;
+
+}
+.ccPlates .ccMainPhoto, .ccPlates .ccThumbs img {
+  display: block;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+.ccPlateBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.ccPlateBar button { min-height: 44px; }
+.ccPlates .ccThumbs {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 16px);
+}
+.ccDetail .ccPlates .ccThumbs button { width: 100%; min-width: 0; min-height: 44px; }
+.ccPlates .ccThumbs img { max-height: 92px; }
+.ccZoom {
+  position: fixed;
+  margin: auto;
+  padding: 0;
+  width: min(96vw, 1080px);
+  max-width: 100vw;
+  max-height: 96dvh;
+  color: var(--color-forest);
+  background: var(--color-paper);
+  overscroll-behavior: contain;
+}
+.ccZoom::backdrop { background: #101b15c9; }
+.ccZoom .ccPlateBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-inline: 16px;
+  background: var(--color-paper);
+}
+.craft .ccEnlarge { touch-action: pan-y pinch-zoom; }
+.ccZoom .ccMainPhoto { width: 100%; max-width: none; }
+.ccZoom[data-zoom="true"] .ccMainPhoto { width: min(200%, 1440px); }
+.ccZoom .ccPlateBar { left: 0; }
+.ccMobileProduct { display: none; }
+html:has(.ccZoom[open]) { overflow: hidden; }
+@media (max-width: 760px) {
+  .ccEnlarge { width: min(100%, 380px); }
+  .ccDetail .ccDesktopName { display: none; }
+  .ccDetail .ccMobileProduct {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 10px 0 -12px;
+  }
+  .craft .ccMobileProduct h1 { margin: 0; font-size: clamp(20px, 5.9vw, 28px); }
+  .ccMobileProduct span { font-size: 14px; white-space: nowrap; }
+  .ccZoom .ccPlateBar { padding-inline: 10px; }
+  .ccZoom .ccPlateBar button { min-width: 44px; }
+  .ccDetail > div:last-child > small { display: block; margin-top: 12px; }
+}

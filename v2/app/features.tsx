@@ -311,8 +311,9 @@ export function Studio({ site }: Props) {
         <figure>
           <img
             loading="lazy"
-            src={st?.image || "/roastery.webp"}
-            alt="工作室空间"
+            src={st?.image || "/studio-concept.webp"}
+            alt="咖啡工作室空间示意"
+            onError={(e) => { e.currentTarget.srcset = ""; if (!e.currentTarget.src.endsWith("/roastery.webp")) e.currentTarget.src = "/roastery.webp"; }}
           />
           <figcaption>{"空间概念与筹备记录 · 不代表门店已营业"}</figcaption>
         </figure>
