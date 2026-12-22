@@ -1,4 +1,5 @@
 "use client";
+import { useReady } from "./use-ready";
 import { useEffect, useState, useRef } from "react";
 import { RoastLine } from "./roast-line";
 import type { usePublished } from "./live";
@@ -93,6 +94,7 @@ const status = {
   cancelled: "已取消",
 };
 export function System({ site }: Props) {
+  const ready = useReady();
   const [page, set] = useState(0),
     [t, tick] = useState(510),
     [grams, weigh] = useState<100 | 150 | 200>(200),
@@ -121,7 +123,12 @@ export function System({ site }: Props) {
       <p>{site.os?.description || "从一条烘焙曲线，到一袋咖啡的去向。"}</p>
       <div className="ccModules">
         {modules.map(([name], i) => (
-          <button key={name} aria-pressed={page === i} onClick={() => set(i)}>
+          <button
+            disabled={!ready}
+            key={name}
+            aria-pressed={page === i}
+            onClick={() => set(i)}
+          >
             {name}
           </button>
         ))}

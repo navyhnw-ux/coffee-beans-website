@@ -1,4 +1,5 @@
 "use client";
+import { useReady } from "./use-ready";
 import { useState, useRef } from "react";
 import { RoastLine } from "./roast-line";
 import "./product-story.css";
@@ -61,6 +62,7 @@ const plans = [
   ["Business", "商业版", 299, 2998, 15, 3],
 ] as const;
 export function OperatingStory() {
+  const ready = useReady();
   const [step, select] = useState(1);
   const [name, platform, file, description, screen] = stages[step];
   const modal = useRef<HTMLDialogElement>(null);
@@ -87,6 +89,7 @@ export function OperatingStory() {
           <button
             onClick={() => modal.current?.showModal()}
             aria-label="查看界面原图"
+            disabled={!ready}
           >
             <img
               key={file}
@@ -99,10 +102,16 @@ export function OperatingStory() {
           </figcaption>
         </figure>
       </div>
+      {!ready && (
+        <span role="status" style={{ position: "absolute" }}>
+          演示加载中…
+        </span>
+      )}
       <div className="osSteps" aria-label="批次流程">
         {stages.map(([stage], i) => (
           <button
             key={stage}
+            disabled={!ready}
             aria-pressed={step === i}
             onClick={() => select(i)}
           >
