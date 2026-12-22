@@ -132,7 +132,22 @@ try {
       await $(".osIntro img").evaluate((im) => im.decode());
       assert.equal(await p.evaluate(() => document.body.scrollWidth), width);
     }
+    assert.equal(
+      await $(".osSteps button")
+        .last()
+        .evaluate((el) => getComputedStyle(el).textDecorationLine),
+      "none",
+    );
+    if (width <= 390)
+      assert(
+        await $(".osIntro img").evaluate(
+          (im) =>
+            im.clientWidth >= innerWidth - 44 &&
+            getComputedStyle(im).objectFit === "cover",
+        ),
+      );
     await click("查看界面原图");
+    assert(await $(".osStory dialog img").isVisible());
     await p.keyboard.press("Escape");
     assert.match(await contents(".osPlans"), /2998/);
     assert.equal(await $(".osPlans article").count(), 4);

@@ -707,6 +707,7 @@ html:has(.craft) {
   color: #d1d9d2;
 }
 .ccModules button[aria-pressed="true"] {
+  text-decoration: none;
   border-color: white;
   color: white;
 }
