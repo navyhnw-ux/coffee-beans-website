@@ -44,3 +44,28 @@ Coffee OS 入驻申请入口默认走咨询。核验目标 Auth V3 已获准上�
 - Chromium 确认默认咨询入口、登录后的草稿预览及发布后的注册链接。回滚后恢复默认咨询。浏览器验证的是链接和 CMS 状态，正式域名的申请流程另见 Coffee OS RC 验收。
 - ESLint、TypeScript 检查通过，Jest 通过 5 套件共 44 项。
 - 使用独立商品库、CMS 测试数据库和临时会话密钥运行正式构建，24 个静态页面全部生成。启动正式构建后，软件会员、三端演示及 CMS 的隔离预览均返回 HTTP 200。
+
+## 第二轮发布闸门与恢复
+
+1. 核对官网管理站的项目、分支、数据库名、TLS 和角色。正式与 Preview 隔离。只在空库由独立迁移角色按校验清单执行 prisma/cms/001-initial.sql。已存在六表的库先比对结构，部分安装或结构漂移立即停止。此轮不增加表。禁止将管理员、表所有者或迁移连接作为应用连接。
+2. 运维方单独创建不继承其他权限的专用登录。在独立 CMS 数据库用所有者执行 `psql -X -v cms_role=目标登录名 -f prisma/cms/runtime-grants.psql`。模板只增授需要的权限，不能清理历史授权。核实无多余角色成员资格、SET ROLE 路径、跨业务表或函数权限。通过受控引导工具创建 publisher 和 editor。切换为应用连接，执行 `psql -X -v ON_ERROR_STOP=1 -f scripts/check-cms-release.sql`，检查表权限、发布指针、审计和有效发布者。失败不切换。发布和回滚由服务端检查 publisher，编辑仅可保存，浏览器不持数据库凭证。
+3. 暂停 CMS 写入，记录版本号、发布指针、部署 ID 和时间。使用受限直连备份账号、受保护的 PGSERVICE 配置和 0600 的 PGPASSFILE。PG 客户端版本不得低于服务端。下列命令以独立 CMS 库为前提，在私有工作目录执行。按组织密钥管理要求预先核验收件人指纹，私钥分开托管，保留至少一个已验证回退点。另存角色定义、授权清单和引用的媒体版本，凭证单独保管。会话和登录限流数据不恢复。
+
+```bash
+set -euo pipefail
+umask 077
+PGSERVICE=cms_backup pg_dump -Fc --no-acl --no-owner \
+  --table='public."Cms"*' --exclude-table-data='public."CmsSession"' \
+  --exclude-table-data='public."CmsLoginWindow"' |
+  gpg --encrypt --recipient "$CMS_RECOVERY_FINGERPRINT" -o cms.dump.gpg
+sha256sum cms.dump.gpg > cms.sha256
+sha256sum -c cms.sha256
+# 核对 cms_restore 仅指向新建的、隔离的空数据库
+gpg --decrypt cms.dump.gpg | pg_restore --dbname='service=cms_restore' \
+  --no-owner --no-acl --single-transaction --exit-on-error
+```
+
+4. 在恢复库重新授权，使用运行身份执行只读检查。对账号、版本、状态、审计四表分别按主键排序 COPY 到受保护管道，比较行数和 SHA-256，确认会话及登录窗口为空。使用独立测试账号检查匿名拒绝、编辑无权发布、并发版本冲突、发布与回滚，不将正式内容或哈希写入仓库。验收未通过前不得升级。
+5. 内容异常由 publisher 回退至已发布版本并验证匿名读取；应用异常先切回旧部署。权限异常先禁用受影响登录及撤销会话。确需数据库恢复时先保全新写入，在隔离库恢复并核对差异，批准后切换应用连接，保留旧库只读。禁止向运行库直接覆盖恢复。检查 5、15、60 分钟的 401/403、5xx、版本一致性和素材可用性。
+
+本轮仅在本地 PostgreSQL 19 空库演练。受限账号通过 45 项 HTTP 测试，所有者连接被预检拒绝。使用一次性 AES256 对称密钥演练加密归档与独立空库恢复，四表一致，恢复版本 12、5 条修订、12 条审计、2 个合成账号。未验证正式 Neon 备份权限、生产收件人密钥或生产恢复能力。

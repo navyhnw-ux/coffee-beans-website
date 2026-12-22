@@ -54,7 +54,8 @@ await post("/api/cms", 200, publisher, { action: "publish", version, revisionId:
 version++;
 
 const changed = {
-  home: { title: "CMS 验收草稿", heroImage: "assets/v4/concept/hero-green.webp" },
+  sections: { studio: { title: "筹备记录" } },
+  home: { title: "CMS 验收草稿", heroVideo:"https://example.invalid/roast.mp4", heroImage: "assets/v4/concept/hero-green.webp" },
   os: { title: "测试 Coffee OS", demoDescription: "同批次的演示说明", trialEnabled: true },
   beans: { sidamo: { name: "QA 西达摩", notes: ["柠檬柑橘"], beans: "assets/sidamo-beans.webp" } },
   nav: { "coffee.html": "测试豆单" },
@@ -63,6 +64,7 @@ const changed = {
 await post("/api/cms", 400, editor, { action: "save", version, content: {
   home: { heroImage: "javascript:void(0)" },
 } });
+await post("/api/cms",400,editor,{action:"save",version,content:{home:{heroVideo:"https://user@example.invalid/movie.mp4"}}});
 const competing = await Promise.all([changed, changed].map(content => fetch(new URL("/api/cms", base), {
   method: "POST", headers: { ...mutation, cookie: editor },
   body: JSON.stringify({ action: "save", version, content }),
@@ -92,4 +94,25 @@ assert.deepEqual(log.audit.slice(0, 3).map(event => [event.action, event.actorEm
 ]);
 await check("/api/cms/auth", 200, { method: "DELETE", cookie: editor });
 await check("/api/cms/preview", 401, { cookie: editor });
-console.log(`CMS acceptance: ${checks} HTTP checks passed against the isolated database.`);
+
+
+const extra = "coffee-isolated";
+const product = {name:"隔离验收豆",kind:"单品",spec:"100g",price:2500,packaging:"assets/sidamo-packaging.webp",beans:"assets/sidamo-beans.webp",cupping:"assets/sidamo-cupping.webp"};
+let rev = log.state.version;
+for (const bean of [{name:"缺图"},{...product,recipe:"private"},{...product,price:-1}]) {
+  await post("/api/cms",400,publisher,{action:"save",version:rev,content:{beans:{[extra]:bean}}});
+}
+async function publishItem(bean,listed){
+ const saved=(await post("/api/cms",200,publisher,{action:"save",version:rev,content:{beans:{[extra]:bean}}})).payload;
+ const current=await check("/api/cms/published",200);
+ assert.notDeepEqual(current.payload.content.beans?.[extra],bean);
+ const published=await post("/api/cms",200,publisher,{action:"publish",revisionId:saved.revisionId,version:saved.version});
+ rev=published.payload.version;
+ assert.deepEqual((await check("/api/cms/published",200)).payload.content.beans[extra],listed?bean:{listed:false});
+}
+await publishItem(product,true);
+await publishItem({...product,beans:"assets/nyeri-beans.webp"},true);
+await publishItem({...product,listed:false},false);
+await post("/api/cms",200,publisher,{action:"rollback",version:rev,revisionId:baselineId});
+assert.deepEqual((await check("/api/cms/published",200)).payload.content,{});
+console.log("CMS V2 including isolated catalogue:",checks,"HTTP checks passed");

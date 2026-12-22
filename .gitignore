@@ -25,3 +25,6 @@ npm-debug.log*
 
 # Exported hosting credentials
 .env.vercel
+
+.agents/skills/oil-ui/
+.oil-ui/

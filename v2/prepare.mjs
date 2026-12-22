@@ -42,5 +42,47 @@ for (const [file, width, quality] of [
     .toFile("public/" + file + "-" + width + ".webp");
 }
 await sharp("public/logo.png")
+  .resize({ width: 336, withoutEnlargement: true })
   .webp({ lossless: true })
   .toFile("public/mark.webp");
+for (const asset of [
+  "os-v1/web-curve.png",
+  "os-v1/web-inventory.png",
+  "os-v1/ipad-counter.png",
+  "os-v1/ipad-quality.png",
+  ...["floral","berry","nuts","caramel","chocolate","citrus"].map(id=>"v4/flavor/"+id+".webp"),
+  "os-v1/wechat-trace.png",
+  "v4/story/extraction.webp",
+  "v4/story/green-beans.webp",
+  "v4/story/cup.webp",
+])
+  await cp(src + asset, "public/" + asset.split("/").pop());
+
+// Only ship the seven listed products. Keep full plates intact for reading,
+// and extract text-free detail crops for the collection and flavour explorer.
+const menu = JSON.parse(await readFile("app/menu.json", "utf8"));
+await cp("media/studio-concept.webp", "public/studio-concept.webp");
+for (const { productId } of menu) {
+  if (!/^[a-z0-9_]+$/.test(productId)) throw Error("Invalid product ID");
+  const src = "media/atelier/" + productId + "/";
+  const dest = "public/atelier/" + productId + "/";
+  await mkdir(dest, { recursive: true });
+  for (const key of ["pack", "01", "02", "03", "04", "05", "06"]) {
+    const file = key + ".webp";
+    await cp(src + file, dest + file);
+    const photo = sharp(src + file);
+    if (key === "pack") {
+      await photo.resize(540).webp({ quality: 85 }).toFile(dest + "small.webp");
+      continue;
+    }
+    const { width, height } = await photo.metadata();
+    if (width !== 1440 || height !== 1920) throw Error("Recheck photo crops: " + src + file);
+    await photo.resize(144).webp({ quality: 75 }).toFile(dest + key + "-thumb.webp");
+  }
+  await sharp(src + "02.webp")
+    .extract({ left: 560, top: 454, width: 776, height: 1180 })
+    .webp({ quality: 83 }).toFile(dest + "flavour.webp");
+  await sharp(src + "03.webp")
+    .extract({ left: 116, top: 406, width: 1208, height: 1064 })
+    .resize(880).webp({ quality: 83 }).toFile(dest + "beans.webp");
+}

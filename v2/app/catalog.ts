@@ -10,7 +10,10 @@ export type Bean = {
   roast: string;
   brew: string;
   process?: string;
+  spec?: string;
+  price?: number;
   images: string[];
+  archive?: string[];
 };
 export function catalog(): Bean[] {
   const html = readFileSync("../brand-preview/coffee.html", "utf8");
@@ -54,11 +57,14 @@ export async function publishedCatalog() {
   )
     throw Error("Catalogue mismatch");
   if (process.env.WEBSITE_PUBLIC_SNAPSHOT !== "1") return beans;
-  const response = await fetch("https://tbcoffee-website-v1-rc.vercel.app/api/cms/published", {
-    redirect: "error",
-    cache: "force-cache",
-    signal: AbortSignal.timeout(8000),
-  });
+  const response = await fetch(
+    "https://tbcoffee-website-v1-rc.vercel.app/api/cms/published",
+    {
+      redirect: "error",
+      cache: "force-cache",
+      signal: AbortSignal.timeout(8000),
+    },
+  );
   if (!response.ok) throw Error("Public snapshot unavailable");
   const fields = (await response.json()).content?.beans;
   return beans.map((b) => {
