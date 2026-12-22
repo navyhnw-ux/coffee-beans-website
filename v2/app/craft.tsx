@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import type { Bean } from "./catalog";
 import { usePublished } from "./live";
 import "./craft.css";
+import { useRetail, useRetailSet, stockFor, stockText } from "./retail";
 import { Cover, Plates } from "./plates";
 import { families, matchesFamily } from "./flavour";
 import { RoastLine } from "./roast-line";
@@ -494,27 +495,10 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
 function Detail({ item: b, add }: { item: Coffee; add: (id: string) => void }) {
   const [stage, selectStage] = useState(1);
   const [pos, choose] = useState(0);
-  const [data, update] = useState<{
-    catalogStatus?: string;
-    skuState?: Record<string, string>;
-    images?: string[];
-  }>({});
-  useEffect(() => {
-    const c = new AbortController();
-    fetch("/api/retail?id=" + b.menu.productId, {
-      cache: "no-store",
-      credentials: "omit",
-      signal: c.signal,
-    })
-      .then((r) => (r.ok ? r.json() : {}))
-      .then((x) => {
-        if (!c.signal.aborted) update(x);
-      })
-      .catch(() => {});
-    return () => c.abort();
-  }, [b.menu.productId]);
-  const sku = b.menu.skus[pos],
-    stock = data.skuState?.[sku.skuId];
+  const data = useRetail("id=" + b.menu.productId);
+  const sku = b.menu.skus[pos], stock = stockFor(data, sku.skuId);
+  if (data.catalogStatus === "unlisted")
+    return <p role="status">本款已下架。<a href="/coffee/">返回豆单</a></p>;
   return (
     <div className="ccDetail">
       <div className="ccMobileProduct">
@@ -550,17 +534,12 @@ function Detail({ item: b, add }: { item: Coffee; add: (id: string) => void }) {
         </div>
         <p role="status">
           清单零售价 ·{" "}
-          {stock === "in_stock"
-            ? "有库存"
-            : stock === "out_of_stock"
-              ? "已售罄"
-              : data.catalogStatus === "unavailable"
-                ? "库存待确认 · 实时目录暂不可用"
-                : "库存待确认"}
+          {stockText(stock)}
+          {data.catalogStatus === "unavailable" && " · 实时目录暂不可用"}
         </p>
         <button
           className="ccCTA"
-          disabled={stock === "out_of_stock"}
+          disabled={stock === "out_of_stock" || stock === "unlisted"}
           onClick={() => add(sku.skuId)}
         >
           加入购物袋 <Arrow />
@@ -612,6 +591,7 @@ function Detail({ item: b, add }: { item: Coffee; add: (id: string) => void }) {
     </div>
   );
 }
+const stockQuery = (item: Coffee) => "id=" + item.menu.productId + "&view=stock";
 const storage = "coffee-craft:bag:1";
 export default function Craft({
   base,
@@ -625,8 +605,11 @@ export default function Craft({
     [base],
   );
   const { site, rows, loaded, offline } = usePublished(initial, true);
-  const items = withMenu(rows),
+  const { listed } = useRetail(view === "home" || view === "list" ? "view=listing" : "");
+  const listedItems = withMenu(rows);
+  const items = listedItems.filter((item) => !listed || listed.includes(item.menu.productId)),
     product = items.find((x) => x.id === view);
+  const [opened, setOpened] = useState(false);
   const [bag, set] = useState<Bag>({}),
     [copied, copy] = useState(""),
     [local, stored] = useState(true);
@@ -639,8 +622,20 @@ export default function Craft({
       stored(false);
     }
   }, []);
-  const lines = selected(items, bag),
-    count = lines.reduce((sum, x) => sum + x.qty, 0);
+  const saved = withMenu(initial)
+    .map((item) => listedItems.find((row) => row.id === item.id) ?? item)
+    .filter((item) => selected([item], bag).length > 0);
+  const checks = useRetailSet(opened ? saved.map(stockQuery) : []);
+  const lines = selected(saved, bag).map((line) => {
+    const removed = loaded && !items.some((row) => row.id === line.item.id);
+    const data = checks[stockQuery(line.item)];
+    const stock = removed ? "unlisted" : stockFor(data ?? {}, line.sku.skuId);
+    const blocked = stock === "unlisted" || stock === "out_of_stock";
+    return { ...line, stock, blocked, pending: !removed && !data };
+  });
+  const count = lines.reduce((sum, x) => sum + x.qty, 0);
+  const eligible = lines.filter(x => !x.blocked);
+  const checking = !loaded || lines.some(x => x.pending);
   function change(id: string, n: number) {
     const next = { ...bag, [id]: Math.max(0, Math.min(99, n)) };
     set(next);
@@ -651,15 +646,21 @@ export default function Craft({
       stored(false);
     }
   }
-  const summary = lines
+  function openBag() {
+    setOpened(true);
+    copy("");
+    drawer.current?.showModal();
+  }
+  const summary = eligible
     .map((x) => x.item.name + " " + x.sku.name + " × " + x.qty)
     .join("\n");
+  useEffect(() => copy(""), [summary]);
   return (
     <div className="craft">
       <Mast
         labels={site.nav}
         count={count}
-        open={() => drawer.current?.showModal()}
+        open={openBag}
       />
       {view === "home" ? (
         <>
@@ -667,6 +668,7 @@ export default function Craft({
           <div className="ccSection ccCollection" id="collection">
             <Heading title="本季咖啡作品集" link="/coffee/" />
             <div className="ccPortfolio" aria-busy={!loaded}>
+              {items.length === 0 && <p>本季豆单更新中</p>}
               {items.map((b) => (
                 <Work item={b} key={b.id} />
               ))}
@@ -676,7 +678,7 @@ export default function Craft({
             </p>
           </div>
           <Process />
-          <Explorer beans={rows.filter((b) => !b.id.startsWith("coffee-"))} />
+          <Explorer beans={rows.filter((b) => !b.id.startsWith("coffee-") && (!keys.includes(b.id) || items.some((item) => item.id === b.id)))} />
           <System site={site} />
           <Studio site={site} />
         </>
@@ -689,7 +691,7 @@ export default function Craft({
           item={product}
           add={(id) => {
             change(id, (lines.find((x) => x.sku.skuId === id)?.qty || 0) + 1);
-            drawer.current?.showModal();
+            openBag();
           }}
         />
       ) : (
@@ -705,39 +707,43 @@ export default function Craft({
         <a href="/#partner">商务合作 ↗</a>
         <a href="#">回到顶部 ↑</a>
       </div>
-      <dialog ref={drawer} className="ccDrawer" aria-label="购物袋">
+      <dialog ref={drawer} onClose={() => setOpened(false)} className="ccDrawer" aria-label="购物袋">
         <button onClick={() => drawer.current?.close()}>关闭 ×</button>
         <h2>购物袋 ({count})</h2>
-        {lines.map(({ item, sku, qty }) => (
-          <div className="ccLine" key={sku.skuId}>
-            <a href={item.url}>
-              {item.name} · {sku.name}
-            </a>
-            <div>
-              <button
-                aria-label="减少"
-                onClick={() => change(sku.skuId, qty - 1)}
-              >
-                −
-              </button>
-              {qty}
-              <button
-                aria-label="增加"
-                disabled={qty === 99}
-                onClick={() => change(sku.skuId, qty + 1)}
-              >
-                ＋
-              </button>
-              <strong>{money(qty * sku.priceMinor)}</strong>
+        {lines.map(({ item, sku, qty, stock, blocked }) => {
+          const label = item.name + " · " + sku.name;
+          return (
+            <div className="ccLine" key={sku.skuId} data-blocked={blocked}>
+              {stock === "unlisted" ? <span>{label}</span> : <a href={item.url}>{label}</a>}
+              <div role="status">{stockText(stock)}</div>
+              <div>
+                <button aria-label="减少" onClick={() => change(sku.skuId, qty - 1)}>−</button>
+                {qty}
+                <button aria-label="增加" disabled={blocked || qty === 99}
+                  onClick={() => change(sku.skuId, qty + 1)}>＋</button>
+                {!blocked && <strong>{money(qty * sku.priceMinor)}</strong>}
+              </div>
+              {blocked && <button onClick={() => change(sku.skuId, 0)}>移出清单</button>}
             </div>
-          </div>
-        ))}
-        {count ? (
+          );
+        })}
+        {count === 0 ? (
+          <a href="/coffee/">还没有选择咖啡，去看豆单 ↗</a>
+        ) : checking ? (
+          <p role="status">正在核对库存…</p>
+        ) : !eligible.length ? (
+          <>
+            <p>暂无可选购商品</p>
+            <a className="ccLink" href="/coffee/">返回豆单 ↗</a>
+            <a className="ccLink" href="/#partner" onClick={() => drawer.current?.close()}>咨询补货 ↗</a>
+          </>
+        ) : (
           <>
             <p>
-              清单合计　
-              {money(lines.reduce((n, x) => n + x.qty * x.sku.priceMinor, 0))}
+              清单参考小计　
+              {money(eligible.reduce((n, x) => n + x.qty * x.sku.priceMinor, 0))}
             </p>
+            {eligible.length !== lines.length && <p>小计和复制的清单已排除售罄、下架商品。</p>}
             <p>暂不在线结算。请将清单发给工作室，确认库存与下单方式。</p>
             <button
               className="ccCTA"
@@ -762,8 +768,6 @@ export default function Craft({
               咨询下单 <Arrow />
             </a>
           </>
-        ) : (
-          <a href="/coffee/">还没有选择咖啡，去看豆单 ↗</a>
         )}
         {!local && <p>浏览器不允许保存，刷新后清单可能丢失。</p>}
       </dialog>

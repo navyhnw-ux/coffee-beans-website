@@ -1752,3 +1752,7 @@ html:has(.ccZoom[open]) { overflow: hidden; }
   .ccZoom .ccPlateBar button { min-width: 44px; }
   .ccDetail > div:last-child > small { display: block; margin-top: 12px; }
 }
+
+.ccLine [role="status"] { font-size: 14px; color: #526057; }
+.ccLine[data-blocked="true"] > button { text-decoration: underline; }
+.ccDrawer .ccLink + .ccLink { margin-left: 24px; }
