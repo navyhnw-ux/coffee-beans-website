@@ -1,0 +1,7 @@
+[1/2] page-390x844.png 完成
+[2/2] page-1440x900.png 完成
+输出目录：oil-final
+- page-1440x900.png  ◇ 可读性提示：中文页面混入英文标题或整句（请统一为自然中文，仅保留真实产品/品牌专名） 1 处（p「An ongoing exploration o」（An ongoing exploration of coffee））
+- page-390x844.png  ◇ 可读性提示：中文页面混入英文标题或整句（请统一为自然中文，仅保留真实产品/品牌专名） 1 处（p「An ongoing exploration o」（An ongoing exploration of coffee））
+检查通过：没有控制台错误、横向溢出或加载失败的图片
+可读性与渲染提示 1 类：中文页面混入英文标题或整句（请统一为自然中文，仅保留真实产品/品牌专名）。详见 report.json 的 lint

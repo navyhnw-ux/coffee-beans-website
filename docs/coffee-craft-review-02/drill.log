@@ -1,0 +1,16 @@
+cms.gpg: OK
+CmsEditor identical
+CmsState identical
+CmsAudit identical
+CmsRevision identical
+No sessions or previous login challenges restored
+BEGIN
+SET
+DO
+ version | published | revisions | audit_records | enabled_accounts 
+---------+-----------+-----------+---------------+------------------
+      12 | t         |         5 |            12 |                2
+(1 row)
+
+COMMIT
+Restored isolated fixture with runtime grants, no production access

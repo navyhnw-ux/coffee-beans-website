@@ -1,0 +1,19 @@
+CREATE ROLE
+BEGIN
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+COMMIT
+BEGIN
+SET
+DO
+ version | published | revisions | audit_records | enabled_accounts 
+---------+-----------+-----------+---------------+------------------
+      12 | t         |         5 |            12 |                2
+(1 row)
+
+COMMIT
+Owner credential correctly rejected

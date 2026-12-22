@@ -1,0 +1,44 @@
+
+> build
+> node prepare.mjs && next build
+
+   ▲ Next.js 15.5.29
+   - Experiments (use with caution):
+     ✓ inlineCss
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 6.2s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/34) ...
+   Generating static pages (8/34) 
+   Generating static pages (16/34) 
+   Generating static pages (25/34) 
+ ✓ Generating static pages (34/34)
+   Finalizing page optimization ...
+   Collecting build traces ...
+   Exporting (0/2) ...
+ ✓ Exporting (2/2)
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      160 B         117 kB
+├ ○ /_not-found                            995 B         104 kB
+├ ● /[edition]                             133 B         131 kB
+├   ├ /a
+├   ├ /b
+├   ├ /c
+├   └ [+9 more paths]
+└ ● /product/[id]                          132 B         131 kB
+    ├ /product/sidamo
+    ├ /product/yirgacheffe
+    ├ /product/nyeri
+    └ [+15 more paths]
++ First Load JS shared by all             103 kB
+  ├ chunks/255-0e5ac6cd71b0e266.js       46.7 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          2.05 kB
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+

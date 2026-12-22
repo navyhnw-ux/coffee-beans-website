@@ -1,0 +1,28 @@
+(node:70277) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/coffee-beans-website/v2/app/batch.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/coffee-beans-website/v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ batch conserves mass and reservation through shipment (3.094551ms)
+✔ cancellation restores stock without deleting the order (1.4003ms)
+✔ cannot skip phases and reset never reuses an active reservation (0.376185ms)
+✔ published fields are whitelisted and rollback removes overrides (1.137696ms)
+✔ RoR agrees with temperature derivative and first crack precedes development (5.96204ms)
+✔ package sizes preserve remaining bulk, reserved and dispatched mass (0.695983ms)
+✔ only approved public text and contact hosts are exposed (0.792709ms)
+✔ runtime rejects unsupported package sizes and invalid batch identifiers (2.425617ms)
+✔ legacy endpoint uses the fixed V1 host without forwarding cookies or serving drafts (55.065841ms)
+✔ dynamic catalogue publishes complete products only and drops private fields (0.903966ms)
+✔ OS seven products, distinct SKUs and blind box unit (0.246169ms)
+✔ retail projection rejects mixed products, ambiguous SKUs and incomplete media (3.239853ms)
+✔ CMS video and studio records accept only public fields and preserve delistings (1.358868ms)
+✔ published content retries a transient read once and never invents success (11.146876ms)
+✔ sensory groups require exact, recorded notes and allow overlap (0.210666ms)
+✔ 503 never supplies fake inventory and upstream requests are anonymous (2.016364ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.907004

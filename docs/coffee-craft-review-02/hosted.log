@@ -1,0 +1,8 @@
+Preview host verified true HTTP 200
+Portfolio count 7
+API [{"url":"/api/published","status":200,"type":"application/json"},{"url":"/api/retail?id=blind_box","status":200,"type":"application/json"},{"url":"/api/retail?id=unknown","status":404}]
+os initial Web　·　烘焙 []
+os after 微信小程序　·　批次溯源 []
+PASS sensory filter, OS hands-on demo loaded and trace switched
+Blind box catalog, verified stock rows, verified images [ 'unavailable', 0, 0 ]
+PASS hosted seven products, manual blind-box selection and constrained API
