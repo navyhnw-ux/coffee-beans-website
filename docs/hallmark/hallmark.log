@@ -1,0 +1,399 @@
+v2/app/craft.css
+  FAIL 7a :137 pure #fff: color: white (.ccFilm button) | fix: Tint the base toward the anchor hue
+  FAIL 7a :194 pure #fff: color: white (.ccIntro .ccCTA, .craft .ccCTA)
+  FAIL 7a :711 pure #fff: border-color: white (.ccModules button[aria-pressed="true"])
+  FAIL 7a :712 pure #fff: color: white (.ccModules button[aria-pressed="true"])
+  FAIL 7a :743 pure #fff: color: white (.ccDisplay span)
+  FAIL 7a :779 pure #fff: background: white (.ccOS dialog)
+  FAIL 7a :1305 pure #fff: background: white (.ccMast)
+  FAIL 48 :2 colour literal #f5f6f2 outside tokens (--color-paper on .craft) | fix: Lift the value into the token block
+  FAIL 48 :3 colour literal #223d30 outside tokens (--color-forest on .craft)
+  FAIL 48 :4 colour literal #202420 outside tokens (--color-ink on .craft)
+  FAIL 48 :5 colour literal #68736b outside tokens (--color-muted on .craft)
+  FAIL 48 :6 colour literal #b7bdb7 outside tokens (--color-industrial on .craft)
+  FAIL 48 :7 colour literal #e7eae5 outside tokens (--color-line on .craft)
+  FAIL 48 :8 colour literal #c4ae8c outside tokens (--color-kraft on .craft)
+  FAIL 48 :29 colour literal #f5f6f2 outside tokens (background on html:has(.craft))
+  FAIL 48 :121 colour literal #292923 outside tokens (background on .ccFilm)
+  FAIL 48 :138 colour literal #16241dcc outside tokens (background on .ccFilm button)
+  FAIL 48 :171 colour literal #fff outside tokens (background on .craft .ccIntro h1)
+  FAIL 48 :206 colour literal #375943 outside tokens (background on .craft .ccCTA:hover)
+  FAIL 48 :536 colour literal #526057 outside tokens (color on .ccDesc, .ccNote, .ccStudio f…)
+  FAIL 48 :568 colour literal #223d3055 outside tokens (background on .ccTrack svg)
+  FAIL 48 :583 colour literal #b7bdb7 outside tokens (border-top on .ccProcess button)
+  FAIL 48 :584 colour literal #526057 outside tokens (color on .ccProcess button)
+  FAIL 48 :588 colour literal #223d30 outside tokens (color on .ccProcess button[aria-presse…)
+  FAIL 48 :609 colour literal #9ca59e outside tokens (border-color on .ccFilters select)
+  FAIL 48 :637 colour literal #e7eae5 outside tokens (background on .ccCompare)
+  FAIL 48 :664 colour literal #ccd2cb outside tokens (border-top on .ccRows > div, .ccTools a, .c…)
+  FAIL 48 :679 colour literal #526057 outside tokens (color on .ccRows span:nth-child(n + 2))
+  FAIL 48 :689 colour literal #223d30 outside tokens (background on .ccOS)
+  FAIL 48 :690 colour literal #f5f6f2 outside tokens (color on .ccOS)
+  FAIL 48 :702 colour literal #ffffff50 outside tokens (border-bottom on .ccModules)
+  FAIL 48 :707 colour literal #d1d9d2 outside tokens (color on .ccModules button)
+  FAIL 48 :725 colour literal #f7f6f1 outside tokens (background on .ccDisplay)
+  FAIL 48 :742 colour literal #17271e outside tokens (background on .ccDisplay span)
+  FAIL 48 :755 colour literal #c7dfcf outside tokens (accent-color on .ccControls input)
+  FAIL 48 :763 colour literal #d1d9d2 outside tokens (color on .ccOS .ccNote)
+  FAIL 48 :767 colour literal #223d30 outside tokens (background on .ccControls select, .ccContro…)
+  FAIL 48 :813 colour literal #e7eae5 outside tokens (background on .ccTools > div:first-child)
+  FAIL 48 :873 colour literal #b7bdb7 outside tokens (border on .ccSpecs button)
+  FAIL 48 :877 colour literal #e7eae5 outside tokens (background on .ccSpecs button[aria-pressed=…)
+  FAIL 48 :900 colour literal #f5f6f2 outside tokens (background on .craft .ccDrawer)
+  FAIL 48 :901 colour literal #223d30 outside tokens (color on .craft .ccDrawer)
+  FAIL 48 :1009 colour literal #f5f6f2 outside tokens (background on .ccTrack)
+  FAIL 48 :1148 colour literal #223d30 outside tokens (color on .ccResults button:hover, .ccR…)
+  FAIL 48 :1246 colour literal #526057 outside tokens (color on .ccChoice)
+  FAIL 48 :1340 colour literal #0c1811 outside tokens (background on .ccFilm::after)
+  FAIL 48 :1342 colour literal #000 outside tokens (mask-image on .ccFilm::after)
+  FAIL 48 :1420 colour literal #000 outside tokens (mask-image on .ccFilm::after)
+  FAIL 48 :1477 colour literal #c9d1cb outside tokens (border-bottom on .ccModes)
+  FAIL 48 :1484 colour literal #526057 outside tokens (color on .ccModes button)
+  FAIL 48 :1616 colour literal #c9d1cb outside tokens (border-bottom on .ccCompare tr)
+  FAIL 48 :1630 colour literal #526057 outside tokens (color on .ccCompare tr th:first-child)
+  FAIL 48 :1649 colour literal #58665b outside tokens (color on .ccRoute div button)
+  FAIL 48 :1725 colour literal #101b15c9 outside tokens (background on .ccZoom::backdrop)
+  FAIL 48 :1756 colour literal #526057 outside tokens (color on .ccLine [role="status"])
+  FAIL 50 :110 bare 1fr track holds images (.ccHero) | fix: Use minmax(0, 1fr) for image tracks
+  FAIL 50 :551 bare 1.1fr track holds images (.ccProcess, .ccStudio, .ccDetail, .ccTools, .ccScreen)
+  FAIL 50 :715 bare 1.95fr track holds images (.ccScreen)
+  FAIL 50 :797 bare 1fr track holds images (.ccStudio)
+  FAIL 50 :945 bare 1.55fr track holds images (.ccScreen)
+  FAIL 50 :1493 bare 1fr track holds images (.ccFamilies)
+  FAIL 50 :1585 bare 1fr track holds images (.ccFamilies)
+  FAIL 67 :151 .ccCode, .ccBottom: letter-spaced tracked 0.085em at 14px in a label role | fix: Labels, captions, table heads, nav links and meta are the body face (or the theme's label face), a step smaller, sentence case, untracked
+  FAIL 67 :1098 .ccLogo b: letter-spaced tracked 0.045em at 11px in a label role
+  FAIL 67 :1430 .ccSignature: letter-spaced tracked 0.1em at 14px in a label role
+  REFLEX 2b :176 gradient text on .craft .ccIntro h1 | fix: Solid ink; weight or a display face. Guard: a single-hue ramp from two tokens with 40 and 41 passing
+  REFLEX 24b :82 margin-left: -27px (off the 4px scale) on .ccLogo img | fix: Use the 4px spacing scale
+  REFLEX 24b :83 margin-right: -14px (off the 4px scale) on .ccLogo img
+  REFLEX 24b :101 gap: 7px (off the 4px scale) on .ccBag
+  REFLEX 24b :139 padding: 10px 20px (off the 4px scale) on .ccFilm button
+  REFLEX 24b :170 margin: clamp(30px, 3.3vw, 60px) 0 … (off the 4px scale) on .craft .ccIntro h1
+  REFLEX 24b :191 gap: 42px (off the 4px scale) on .ccIntro .ccCTA, .craft .ccCTA
+  REFLEX 24b :192 padding: 16px 25px (off the 4px scale) on .ccIntro .ccCTA, .craft .ccCTA
+  REFLEX 24b :202 margin-top: clamp(34px, 4.4vw, 80px) (off the 4px scale) on .ccIntro .ccCTA
+  REFLEX 24b :222 gap: 14px (off the 4px scale) on .ccDown, .ccCapture
+  REFLEX 24b :297 margin-right: -9px (off the 4px scale) on .ccMenu
+  REFLEX 24b :329 gap: 6px (off the 4px scale) on .ccDown
+  REFLEX 24b :343 margin-left: -21px (off the 4px scale) on .ccLogo img
+  REFLEX 24b :344 margin-right: -10px (off the 4px scale) on .ccLogo img
+  REFLEX 24b :357 padding: 26px 0 0 (off the 4px scale) on .ccIntro
+  REFLEX 24b :366 margin: 21px 0 12px (off the 4px scale) on .craft .ccIntro h1
+  REFLEX 24b :377 margin: -25px 0 0 7vw (off the 4px scale) on .ccFilm
+  REFLEX 24b :381 margin-top: 26px (off the 4px scale) on .ccIntro .ccCTA
+  REFLEX 24b :382 gap: 26px (off the 4px scale) on .ccIntro .ccCTA
+  REFLEX 24b :383 padding: 13px 18px (off the 4px scale) on .ccIntro .ccCTA
+  REFLEX 24b :394 gap: 10px (off the 4px scale) on .ccCapture
+  REFLEX 24b :433 margin: 22px 0 0 (off the 4px scale) on .craft h2, .craft .ccDetail h1, .craft .ccList h1
+  REFLEX 24b :438 margin: 7px 0 (off the 4px scale) on .craft h3
+  REFLEX 24b :452 gap: 14px (off the 4px scale) on .ccHeading, .ccCaption, .ccDesc, .ccLink, .ccLinks, .ccEnd, .ccPartners, .ccResults, .…
+  REFLEX 24b :463 gap: 14px (off the 4px scale) on .ccLink, .ccLinks a, .ccTools a
+  REFLEX 24b :470 gap: clamp(46px, 6vw, 100px) 2vw (off the 4px scale) on .ccPortfolio
+  REFLEX 24b :543 margin-top: 22px (off the 4px scale) on .ccNote
+  REFLEX 24b :567 margin-top: 26px (off the 4px scale) on .ccTrack svg
+  REFLEX 24b :594 padding-top: 30px (off the 4px scale) on .ccList
+  REFLEX 24b :601 gap: 14px (off the 4px scale) on .ccFilters, .ccModules, .ccSpecs, .ccThumbs
+  REFLEX 24b :607 padding: 10px 0 (off the 4px scale) on .ccFilters select
+  REFLEX 24b :618 margin-block: 26px (off the 4px scale) on .ccResults
+  REFLEX 24b :638 padding: 18px (off the 4px scale) on .ccCompare
+  REFLEX 24b :649 padding: 9px 0 (off the 4px scale) on .ccCompare td, .ccCompare th
+  REFLEX 24b :675 padding: 14px 0 (off the 4px scale) on .ccRows a
+  REFLEX 24b :688 padding: clamp(54px, 7vw, 120px) var… (off the 4px scale) on .ccOS
+  REFLEX 24b :693 margin-bottom: 14px (off the 4px scale) on .ccOS .ccHeading
+  REFLEX 24b :752 margin: 18px 0 (off the 4px scale) on .ccControls strong, .ccMoney, .ccTools output
+  REFLEX 24b :793 gap: 26px (off the 4px scale) on .ccLinks
+  REFLEX 24b :810 margin-top: 10px (off the 4px scale) on .ccStudio figcaption
+  REFLEX 24b :819 margin: 30px 0 (off the 4px scale) on .ccTools > div > div
+  REFLEX 24b :824 padding: 10px (off the 4px scale) on .ccTools input
+  REFLEX 24b :845 padding: 34px 0 (off the 4px scale) on .ccEnd
+  REFLEX 24b :872 padding: 11px 22px (off the 4px scale) on .ccSpecs button
+  REFLEX 24b :880 margin-top: 22px (off the 4px scale) on .ccDetail .ccCTA
+  REFLEX 24b :884 padding: 18px 0 (off the 4px scale) on .ccDetail details, .ccTools details
+  REFLEX 24b :918 padding: 22px 0 (off the 4px scale) on .ccLine
+  REFLEX 24b :958 gap: 6px (off the 4px scale) on .ccLink
+  REFLEX 24b :993 margin-top: 26px (off the 4px scale) on .ccScreen, .ccStudio, .ccProcess, .ccTools, .ccDetail
+  REFLEX 24b :1019 padding: 26px 0 (off the 4px scale) on .ccProcess button
+  REFLEX 24b :1027 gap: 3px (off the 4px scale) on .ccRows a
+  REFLEX 24b :1068 padding: 22px (off the 4px scale) on .ccTools > div:first-child
+  REFLEX 24b :1078 margin-top: 6px (off the 4px scale) on .ccDetail
+  REFLEX 24b :1081 padding: 11px 16px (off the 4px scale) on .ccSpecs button
+  REFLEX 24b :1104 margin-left: -18px (off the 4px scale) on .ccLogo img
+  REFLEX 24b :1105 margin-right: -10px (off the 4px scale) on .ccLogo img
+  REFLEX 24b :1108 margin-right: 7px (off the 4px scale) on .ccBag
+  REFLEX 24b :1139 gap: 4px 18px (off the 4px scale) on .ccResults div
+  REFLEX 24b :1205 gap: 0 15px (off the 4px scale) on .ccResults div
+  REFLEX 24b :1215 gap: 8px 14px (off the 4px scale) on .ccFilters
+  REFLEX 24b :1244 gap: 14px (off the 4px scale) on .ccChoice
+  REFLEX 24b :1299 gap: 6px (off the 4px scale) on .ccPortfolio .ccDesc
+  REFLEX 24b :1364 margin-bottom: clamp(25px, 3vw, 46px) (off the 4px scale) on .ccSection .ccHeading
+  REFLEX 24b :1367 margin-top: 17px (off the 4px scale) on .ccSection .ccCaption
+  REFLEX 24b :1370 margin: 0 0 9px (off the 4px scale) on .ccWork .ccCaption h3
+  REFLEX 24b :1439 padding-top: 34px (off the 4px scale) on .ccIntro
+  REFLEX 24b :1476 gap: 26px (off the 4px scale) on .ccModes
+  REFLEX 24b :1478 margin-bottom: 26px (off the 4px scale) on .ccModes
+  REFLEX 24b :1481 padding: 8px 0 13px (off the 4px scale) on .ccModes button
+  REFLEX 24b :1533 gap: 18px (off the 4px scale) on .ccRows a
+  REFLEX 24b :1560 gap: 3px (off the 4px scale) on .ccRows[data-sensory="true"] a
+  REFLEX 24b :1564 margin-bottom: 10px (off the 4px scale) on .ccRows[data-sensory="true"] img
+  REFLEX 24b :1615 gap: 4px 14px (off the 4px scale) on .ccCompare tr
+  REFLEX 24b :1617 padding-block: 10px (off the 4px scale) on .ccCompare tr
+  REFLEX 24b :1707 margin-top: 6px (off the 4px scale) on .ccPlates .ccThumbs
+  REFLEX 24b :1710 gap: clamp(6px, 1vw, 16px) (off the 4px scale) on .ccPlates .ccThumbs
+  REFLEX 24b :1747 margin: 10px 0 -12px (off the 4px scale) on .ccDetail .ccMobileProduct
+  REFLEX 24b :1751 padding-inline: 10px (off the 4px scale) on .ccZoom .ccPlateBar
+  REFLEX 26b :1 no :active styling anywhere | fix: All eight states; guard: not a form control, no aria-disabled anywhere
+  WARN F15 :1 3 different column gaps across multi-column sections (24px), 28px, 24px) | fix: One column gap for every multi-column section
+v2/app/product-story.css
+  FAIL 7a :126 pure #fff: color: white (.osSteps button[aria-pressed="true"])
+  FAIL 7a :127 pure #fff: border-color: white (.osSteps button[aria-pressed="true"])
+  FAIL 48 :2 colour literal #f5f6f2 outside tokens (--paper on .studio.osProduct)
+  FAIL 48 :3 colour literal #223d30 outside tokens (--green on .studio.osProduct)
+  FAIL 48 :20 colour literal #19372b outside tokens (background on .osStory)
+  FAIL 48 :54 colour literal #dee8df outside tokens (color on .osStory p)
+  FAIL 48 :87 colour literal #0c1811c9 outside tokens (background on .osStory dialog::backdrop)
+  FAIL 48 :120 colour literal #83988d outside tokens (border-bottom on .osSteps button)
+  FAIL 48 :121 colour literal #d2ded3 outside tokens (color on .osSteps button)
+  FAIL 48 :125 colour literal #fff outside tokens (box-shadow on .osSteps button[aria-pressed=…)
+  FAIL 48 :147 colour literal #c2cbc4 outside tokens (border-top on .osPlans)
+  FAIL 50 :26 bare 35fr track holds images (.osIntro, .osRead)
+  FAIL 50 :178 bare 40fr track holds images (.osIntro)
+  REFLEX 24b :49 margin: 0 0 22px (off the 4px scale) on .osProduct .osStory h2
+  REFLEX 24b :80 padding: 14px (off the 4px scale) on .osStory dialog
+  REFLEX 24b :95 padding: 10px 14px (off the 4px scale) on .osStory dialog button
+  REFLEX 24b :100 gap: 12px 26px (off the 4px scale) on .osGo
+  REFLEX 24b :116 margin: clamp(32px, 4vw, 78px) 0 24… (off the 4px scale) on .osSteps
+  REFLEX 24b :119 padding-block: 15px (off the 4px scale) on .osSteps button
+  REFLEX 24b :134 margin-bottom: 10px (off the 4px scale) on .osRead h3
+  REFLEX 24b :162 margin-top: 22px (off the 4px scale) on .osPlans article strong
+  REFLEX 24b :167 margin-bottom: 14px (off the 4px scale) on .osPlans h3
+  REFLEX 24b :202 padding: 12px 14px (off the 4px scale) on .osGo a:first-child
+  REFLEX 24b :210 padding-block: 13px (off the 4px scale) on .osSteps button
+v2/app/round.css
+  FAIL 7a :352 pure #fff: color: white (.kiln .legend b)
+  FAIL 7a :360 pure #fff: color: white (.kiln .spread button)
+  FAIL 7a :451 pure #fff: color: white (.showcase .oper)
+  FAIL 7a :513 pure #fff: background: #fff (.bar)
+  FAIL 7a :564 pure #fff: color: white (.plot)
+  FAIL 48 :8 colour literal #f5f3eef7 outside tokens (background on .studio .mast)
+  FAIL 48 :91 colour literal #926445 outside tokens (color on .intro em)
+  FAIL 48 :99 colour literal #565c52 outside tokens (color on .intro p)
+  FAIL 48 :120 colour literal #eae6dd outside tokens (background on .spread3 picture)
+  FAIL 48 :154 colour literal #efede6 outside tokens (background on .studio .origins)
+  FAIL 48 :348 colour literal #7db6aa outside tokens (color on .kiln .legend span:last-child)
+  FAIL 48 :367 colour literal #f89e59 outside tokens (color on .kiln .spread button[aria-pre…)
+  FAIL 48 :419 colour literal #e9e6dd outside tokens (background on .showcase)
+  FAIL 48 :420 colour literal #16362128 outside tokens (--edge on .showcase)
+  FAIL 48 :421 colour literal #1b3529 outside tokens (color on .showcase)
+  FAIL 48 :452 colour literal #204332 outside tokens (background on .showcase .oper)
+  FAIL 48 :469 colour literal #666b62 outside tokens (color on .ledger li)
+  FAIL 48 :504 colour literal #faf9f5 outside tokens (background on .screen, .phone)
+  FAIL 48 :505 colour literal #252823 outside tokens (border on .screen, .phone)
+  FAIL 48 :513 colour literal #fff outside tokens (background on .bar)
+  FAIL 48 :528 colour literal #efefe9 outside tokens (background on .rail)
+  FAIL 48 :538 colour literal #dce4db outside tokens (background on .screen button[aria-pressed="…)
+  FAIL 48 :562 colour literal #1d2822 outside tokens (background on .plot)
+  FAIL 48 :609 colour literal #eeeae2 outside tokens (background on .counter input)
+  FAIL 48 :663 colour literal #75947b outside tokens (border-left on .shop ol)
+  FAIL 50 :65 bare 38fr track holds images (.spread3)
+  FAIL 50 :399 bare 1fr track holds images (.kiln .legend)
+  FAIL 67 :19 .mast .brand small: letter-spaced tracked 0.115em at 9px in a label role
+  FAIL 67 :75 .intro small, .part > small, .quality small: letter-spaced tracked 0.12em at 11px in a label role
+  FAIL 67 :141 .spread3 figcaption small: letter-spaced tracked 0.08em at 10px in a label role
+  REFLEX 24b :16 margin-left: -29px (off the 4px scale) on .mast .brand img
+  REFLEX 24b :31 padding: 14px 0 14px 12px (off the 4px scale) on .mast aside button
+  REFLEX 24b :38 margin: 6px 0 (off the 4px scale) on .mast aside i
+  REFLEX 24b :49 padding: 30px (off the 4px scale) on .navlist
+  REFLEX 24b :107 padding: 15px 24px (off the 4px scale) on .primary
+  REFLEX 24b :167 margin-bottom: 14px (off the 4px scale) on .studio .products .open img
+  REFLEX 24b :197 padding: 12px 15px (off the 4px scale) on .primary
+  REFLEX 24b :212 margin-left: -22px (off the 4px scale) on .mast .brand img
+  REFLEX 24b :213 margin-right: -10px (off the 4px scale) on .mast .brand img
+  REFLEX 24b :222 padding-top: 66px (off the 4px scale) on main.studio
+  REFLEX 24b :229 gap: 26px (off the 4px scale) on .spread3
+  REFLEX 24b :255 margin: 0 0 5px (off the 4px scale) on .intro h1
+  REFLEX 24b :265 margin: 14px 0 20px (off the 4px scale) on .intro p
+  REFLEX 24b :340 gap: 26px (off the 4px scale) on .kiln .legend
+  REFLEX 24b :356 padding: 12px 22px (off the 4px scale) on .kiln .legend button
+  REFLEX 24b :364 margin-top: 7px (off the 4px scale) on .kiln .spread small
+  REFLEX 24b :384 margin-block: 9px (off the 4px scale) on .kiln .labTitle h2
+  REFLEX 24b :424 margin-bottom: 18px (off the 4px scale) on .showcase h2
+  REFLEX 24b :439 margin: 42px 0 28px (off the 4px scale) on .toolbar
+  REFLEX 24b :440 gap: 14px (off the 4px scale) on .toolbar
+  REFLEX 24b :447 padding: 11px 2px (off the 4px scale) on .showcase button
+  REFLEX 24b :450 padding: 10px 16px (off the 4px scale) on .showcase .oper
+  REFLEX 24b :468 padding: 10px 0 (off the 4px scale) on .ledger li
+  REFLEX 24b :498 padding-top: 18px (off the 4px scale) on .trail
+  REFLEX 24b :499 margin-top: 30px (off the 4px scale) on .trail
+  REFLEX 24b :514 padding: 14px 20px (off the 4px scale) on .bar
+  REFLEX 24b :529 padding: 18px 10px (off the 4px scale) on .rail
+  REFLEX 24b :547 gap: 18px (off the 4px scale) on .console
+  REFLEX 24b :598 gap: 10px (off the 4px scale) on .counter section:first-child button
+  REFLEX 24b :615 margin-top: 15px (off the 4px scale) on .counter .oper
+  REFLEX 24b :619 padding: 8px 6px (off the 4px scale) on .counter .sizes button
+  REFLEX 24b :624 margin: 10px 0 (off the 4px scale) on .counter p
+  REFLEX 24b :641 padding: 24px 16px 14px (off the 4px scale) on .phone .bar
+  REFLEX 24b :645 padding: 22px 16px (off the 4px scale) on .shop
+  REFLEX 24b :659 margin: 9px 0 (off the 4px scale) on .shop p
+  REFLEX 24b :664 padding-left: 14px (off the 4px scale) on .shop ol
+  REFLEX 24b :668 padding: 6px 12px 14px (off the 4px scale) on .phoneNav
+  REFLEX 24b :678 gap: 15px (off the 4px scale) on .playground
+  REFLEX 24b :697 margin-left: 6px (off the 4px scale) on .stock b
+  REFLEX 24b :705 margin: 22px 0 14px (off the 4px scale) on .toolbar
+  REFLEX 24b :709 gap: 6px (off the 4px scale) on .toolbar > div
+  REFLEX 24b :712 gap: 6px (off the 4px scale) on .ledger
+  REFLEX 24b :723 gap: 9px (off the 4px scale) on .ledger .stock
+  REFLEX 24b :728 padding: 9px 10px (off the 4px scale) on .showcase .oper
+  REFLEX 24b :750 padding: 18px 12px (off the 4px scale) on .console
+  REFLEX 24b :764 padding: 11px 10px (off the 4px scale) on .bar
+  REFLEX 24b :787 padding: 5px (off the 4px scale) on .counter input
+  REFLEX 24b :795 padding: 7px 2px (off the 4px scale) on .counter .sizes button
+  REFLEX 24b :798 padding: 9px 4px (off the 4px scale) on .counter .oper
+  REFLEX 24b :813 gap: 10px (off the 4px scale) on .itemButtons, .productActions, .nextBean
+  REFLEX 24b :818 padding: 10px 0 (off the 4px scale) on .itemButtons button
+  REFLEX 24b :821 gap: 15px (off the 4px scale) on .studio .filters
+  REFLEX 24b :853 margin-bottom: 10px (off the 4px scale) on .productView p
+  REFLEX 24b :861 gap: 25px (off the 4px scale) on .productActions
+  REFLEX 24b :862 margin-top: 30px (off the 4px scale) on .productActions
+  REFLEX 24b :874 margin-bottom: 26px (off the 4px scale) on .sideBy select
+  REFLEX 24b :877 margin: 46px 0 (off the 4px scale) on .sideBy .sensory
+  REFLEX 24b :880 padding: 14px 0 (off the 4px scale) on .sideBy .sensory :is(th, td)
+  REFLEX 24b :888 gap: 10px (off the 4px scale) on .studio .filters
+  REFLEX 24b :910 padding-top: 30px (off the 4px scale) on .studio .product, .studio .sideBy
+  REFLEX 24b :928 gap: 14px (off the 4px scale) on .mast aside
+  REFLEX 24b :937 gap: 9px (off the 4px scale) on .mast aside
+  REFLEX 24b :965 margin-bottom: 10px (off the 4px scale) on .codes img
+  REFLEX 24b :994 padding-bottom: 6px (off the 4px scale) on .editorial a, .quality a
+  REFLEX 24b :1012 gap: 14px (off the 4px scale) on .directory
+  REFLEX 24b :1032 padding-block: 42px (off the 4px scale) on .studio .showcase
+  WARN F6 :612 numeric selector .counter input at display size without tabular figures | fix: Add font-variant-numeric: tabular-nums
+  WARN F8 :299 4 scroll-choreography patterns on one page (ccfilm, studio, quality, cctrack) | fix: Budget is one scroll pattern per page (scroll-choreography.md); cut the rest
+v2/app/style.css
+  FAIL 7a :130 pure #fff: color: white (.opening)
+  FAIL 7a :331 pure #fff: color: white (.pair)
+  FAIL 7a :398 pure #fff: color: white (.cta)
+  FAIL 7a :471 pure #000: color: black (.b select option)
+  FAIL 7a :900 pure #fff: color: white (.studio .devices .active)
+  FAIL 39a :37 disabled via opacity alone on button:disabled | fix: Three disabled channels: fill, ink and cursor, plus the disabled attribute
+  FAIL 48 :15 colour literal #1c1c1a outside tokens (color on body)
+  FAIL 48 :129 colour literal #302921 outside tokens (background on .opening)
+  FAIL 48 :225 colour literal #101110 outside tokens (background on .lab)
+  FAIL 48 :226 colour literal #f5f3ee outside tokens (color on .lab)
+  FAIL 48 :259 colour literal #f6985c outside tokens (color on .labTitle small, .chart, .dia…)
+  FAIL 48 :295 colour literal #f6985c outside tokens (accent-color on .chart input)
+  FAIL 48 :303 colour literal #eae6dd outside tokens (background on .quality)
+  FAIL 48 :330 colour literal #2e5240 outside tokens (background on .pair)
+  FAIL 48 :368 colour literal #1b3b2b outside tokens (color on dialog)
+  FAIL 48 :374 colour literal #0e150ec9 outside tokens (background on dialog::backdrop)
+  FAIL 48 :412 colour literal #ffffff55 outside tokens (border-top on .devices > div)
+  FAIL 48 :428 colour literal #101110 outside tokens (background on .b)
+  FAIL 48 :430 colour literal #ffffff33 outside tokens (--hair on .b)
+  FAIL 48 :434 colour literal #101110 outside tokens (background on .b header)
+  FAIL 48 :450 colour literal #f6985c outside tokens (color on .b i)
+  FAIL 48 :454 colour literal #1c1c1a outside tokens (background on .b .quality, .b .os)
+  FAIL 48 :474 colour literal #f6985c outside tokens (color on .b .compare)
+  FAIL 48 :494 colour literal #b87a4b outside tokens (color on .c .headline span)
+  FAIL 48 :528 colour literal #eae6dd outside tokens (background on .c .origins)
+  FAIL 48 :837 colour literal #775439 outside tokens (color on .studio .headline h1 i)
+  FAIL 48 :846 colour literal #65594b outside tokens (color on .studio .caption)
+  FAIL 48 :850 colour literal #eae6dd outside tokens (background on .studio .origins)
+  FAIL 48 :856 colour literal #141411 outside tokens (background on .studio .lab)
+  FAIL 48 :891 colour literal #e8e5de outside tokens (background on .studio .os)
+  FAIL 48 :895 colour literal #1b3b2b66 outside tokens (border-top on .studio .devices > div)
+  FAIL 48 :947 colour literal #bc7139 outside tokens (outline on :focus-visible)
+  FAIL 50 :180 bare 1fr track holds images (.origins)
+  FAIL 50 :359 bare 1fr track holds images (.a .open span)
+  FAIL 50 :458 bare 1fr track holds images (.b .products)
+  FAIL 50 :506 bare 1fr track holds images (.c .products)
+  FAIL 50 :553 bare 1fr track holds images (.c .products)
+  FAIL 50 :997 bare 1fr track holds images (.studio .devices > div)
+  FAIL 56 :936 two sticky top:0 elements: .ccZoom .ccPlateBar + dialog .close | fix: Offset the second sticky by banner height
+  FAIL 67 :23 small, .caption, .dial span: letter-spaced tracked 0.09em at 12px in a label role
+  FAIL 67 :600 .headline p: letter-spaced tracked 0.04em at 15px in a label role
+  REFLEX 24b :97 margin: 0 -10px 0 -22px (off the 4px scale) on .brand img
+  REFLEX 24b :166 padding: 0 0 6px (off the 4px scale) on .headline a, footer a, .originPair a, .index a
+  REFLEX 24b :191 gap: 0 18px (off the 4px scale) on .places
+  REFLEX 24b :195 padding: 18px 0 (off the 4px scale) on .places button
+  REFLEX 24b :319 margin: 38px 0 (off the 4px scale) on .filters
+  REFLEX 24b :332 padding: 18px (off the 4px scale) on .pair
+  REFLEX 24b :334 gap: 10px (off the 4px scale) on .pair
+  REFLEX 24b :338 gap: 15px (off the 4px scale) on .products article
+  REFLEX 24b :462 gap: 22px (off the 4px scale) on .b .open
+  REFLEX 24b :519 margin-bottom: 18px (off the 4px scale) on .c .open img
+  REFLEX 24b :547 margin-bottom: 30px (off the 4px scale) on .places
+  REFLEX 24b :579 margin-left: -17px (off the 4px scale) on .brand img
+  REFLEX 24b :586 padding-top: 62px (off the 4px scale) on main
+  REFLEX 24b :613 gap: 8px 14px (off the 4px scale) on .places
+  REFLEX 24b :620 gap: 14px (off the 4px scale) on .originPair
+  REFLEX 24b :627 margin: 10px 0 (off the 4px scale) on .originPair h3
+  REFLEX 24b :644 margin: 14px 0 (off the 4px scale) on .labTitle h2, .b h1
+  REFLEX 24b :687 gap: 10px (off the 4px scale) on .open, .b .open
+  REFLEX 24b :699 margin: 5px 0 (off the 4px scale) on .open strong, .b .open strong, .c .open strong
+  REFLEX 24b :702 gap: 30px 14px (off the 4px scale) on .c .products
+  REFLEX 24b :705 padding: 18px (off the 4px scale) on dialog
+  REFLEX 24b :714 margin-right: 7px (off the 4px scale) on .tab
+  REFLEX 24b :747 margin: 10px 0 (off the 4px scale) on .c .headline h1
+  REFLEX 24b :750 margin-top: 14px (off the 4px scale) on .c .headline a
+  REFLEX 24b :888 padding-block: 10px (off the 4px scale) on .studio .compare
+  REFLEX 24b :905 padding: 10px 15px (off the 4px scale) on .devices button, .trace button
+  REFLEX 24b :914 padding-top: 25px (off the 4px scale) on .os .trace
+  REFLEX 24b :920 margin-top: 22px (off the 4px scale) on .sensory
+  REFLEX 24b :930 padding: 7px 0 (off the 4px scale) on .sensory :is(th, td)
+  REFLEX 24b :974 margin: 14px 0 (off the 4px scale) on .studio .headline h1
+  REFLEX 24b :993 gap: 30px 14px (off the 4px scale) on .studio .products
+  REFLEX 24b :996 padding: 15px (off the 4px scale) on .studio .devices > div
+  REFLEX 24b :1000 margin-top: 10px (off the 4px scale) on .studio .devices button
+  REFLEX 24b :1021 padding: 5px 0 (off the 4px scale) on .studio .pair button
+  REFLEX 38iii :493 accented word inside a heading (.c .headline span) | fix: Set the whole head one way: a line break, a second line at a second size, or the whole head in the accent. Guard: the theme names the coloured word as its signature and it appears once on the page, in the hero
+  REFLEX 38iii :836 accented word inside a heading (.studio .headline h1 i)
+  REFLEX 64 :24 monospace label voice on small, .caption, .dial span | fix: Labels in the body face, a step smaller, sentence case; mono only for code and figures
+v2/app/lab.tsx
+  FAIL 19 :31 dash "–" in copy | fix: A comma, a colon, a full stop or parentheses; never a dash
+  FAIL 54 :92 eyebrow "03 / ROAST LAB · 模拟演示" before <h2> | fix: Cut it; the heading already says this (craft.md § 7 has twelve other openings)
+  FAIL 67 :92 "03 / ROAST LAB · 模拟演示" typed in capitals at 10px tracked 0.09em (<small>) | fix: Sentence case in the body face; capitals survive only as a wordmark or as the display voice
+  WARN 28a :82 lazy-loaded first image (likely LCP) | fix: fetchpriority=high on the LCP element
+v2/app/features.tsx
+  FAIL 54 :151 eyebrow "演示批次" before <h3>
+  FAIL 63 :217 middle-dot meta string "· 可售 袋 · 预留 袋 · 发货 袋" | fix: Line breaks, columns or hairlines; one dot in a byline at most
+  FAIL 63 :222 arrow glued to the label "→" | fix: A verb as the label; the link already says it goes somewhere
+  FAIL 63 :275 arrow glued to the label "体验完整演示 →"
+  WARN 28a :52 lazy-loaded first image (likely LCP)
+v2/app/journey.tsx
+  FAIL 54 :72 eyebrow "05 / THE COLLECTION" before <h2>
+  FAIL 54 :238 eyebrow "02 / ORIGIN" before <h2>
+  FAIL 54 :279 eyebrow "模拟追溯" before <h2>
+  FAIL 54 :397 eyebrow "概念配图 · 非工作室实拍" before <article>
+  FAIL 54 :403 eyebrow "0" before <div>
+  FAIL 54 :544 eyebrow "04 / QUALITY · 杯测示意" before <h2>
+  FAIL 54 :599 eyebrow "07 / PARTNERSHIP" before <h2>
+  FAIL 63 :303 arrow glued to the label "查看档案 →"
+  FAIL 67 :72 "05 / THE COLLECTION" typed in capitals at 10px tracked 0.09em (<small>)
+  WARN 28a :144 lazy-loaded first image (likely LCP)
+v2/app/product.tsx
+  FAIL 54 :98 eyebrow "COFFEE / COMPARE" before <h2>
+  FAIL 63 :79 arrow glued to the label "下一款 →"
+  FAIL 63 :136 arrow glued to the label "回到豆单 →" (<Link>)
+  FAIL 67 :98 "COFFEE / COMPARE" typed in capitals at 10px tracked 0.09em (<small>)
+v2/app/spread.tsx
+  FAIL 54 :119 eyebrow "THREE BROTHERS / COFFEE ROASTERS" before <h1>
+  FAIL 63 :172 arrow glued to the label "→"
+  FAIL 67 :40 "THREE BROTHERS COFFEE" typed in capitals at 10px tracked 0.09em (<small>)
+  WARN F4 :172 two filled buttons side by side in the hero: "←" and "→" | fix: One filled primary per screen; the second action is outlined or a typographic link
+v2/app/demo.tsx
+  FAIL 63 :213 arrow glued to the label "回到 →"
+  FAIL 63 :298 arrow glued to the label "查看门店 →"
+  FAIL 67 :477 "WECHAT / 顾客视角" typed in capitals at 10px tracked 0.09em (<small>)
+  WARN 28a :124 lazy-loaded first image (likely LCP)
+v2/app/product-story.tsx
+  FAIL 63 :160 arrow glued to the label "咨询合作 →"
+  WARN F4 :111 two filled buttons side by side in the hero: "" and ""
+v2/app/craft.tsx
+  FAIL 67 :57 "COFFEE & CRAFT" typed in capitals at 12px tracked 0.165em (<b>)
+  FAIL 67 :710 "THREE BROTHERS — COFFEE & CRAFT…" typed in capitals at 14px (<div class="ccEnd">)
+v2/app/roast-line.css
+  REFLEX 24b :2 margin: 22px 0 (off the 4px scale) on .roastLine
+  REFLEX 24b :21 margin-top: 10px (off the 4px scale) on .roastLine figcaption
+  REFLEX 24b :25 gap: 4px 14px (off the 4px scale) on .roastLine figcaption
+v2/app/plates.tsx
+  WARN 28a :16 lazy-loaded first image (likely LCP)
+sloplint: 178 FAIL, 196 REFLEX, 10 WARN across 22 file(s).

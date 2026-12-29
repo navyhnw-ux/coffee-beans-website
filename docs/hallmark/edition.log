@@ -1,0 +1,4 @@
+v2/app/edition.css
+  REFLEX 26b :1 no :active styling anywhere | fix: All eight states; guard: not a form control, no aria-disabled anywhere
+  WARN F3 :9 no text-wrap: balance on any display head (3 head rule(s), e.g. h1, h2, h3) | fix: Add text-wrap: balance to h1/h2-level heads
+sloplint: 0 FAIL, 1 REFLEX, 1 WARN across 1 file(s).

@@ -1,0 +1,29 @@
+
+ RUN  v3.2.4 /dev/shm/verify
+
+ ✓ src/db/mp-retail-rpc.test.ts (3 tests) 20110ms
+   ✓ draft retail RPCs on the deployed consumer table schema > restricts retail write RPCs to the service role  6229ms
+   ✓ draft retail RPCs on the deployed consumer table schema > reserves, refuses the last bag twice, cancels, and ships without touching an unmapped twin  3826ms
+   ✓ issues, rotates and revokes consumer sessions on the deployed table schema  10051ms
+ ✓ src/app/api/mp/staff/v1/staff-routes.test.ts (24 tests) 263ms
+ ✓ src/domain/mp/order-price.test.ts (5 tests) 14502ms
+   ✓ keeps history, rolls back the mixed order and allows a priced order  14470ms
+ ✓ src/services/mp/cloud-gateway.test.ts (29 tests) 196ms
+ ✓ src/services/mp/retail-ledger.integration.test.ts (3 tests) 160ms
+ ✓ src/services/mp/consumer-backend.test.ts (6 tests) 84ms
+ ✓ src/app/api/mp/v1/mp-routes.test.ts (2 tests) 115ms
+ ✓ src/app/api/mp/v1/_lib/http.test.ts (3 tests) 145ms
+ ✓ src/services/mp/gateway.test.ts (8 tests) 141ms
+ ✓ src/domain/mp/retail-stock.test.ts (4 tests) 41ms
+ ✓ src/domain/mp/mp-domain.test.ts (6 tests) 56ms
+ ✓ src/app/api/mp/v1/trace/[code]/route.test.ts (5 tests) 262ms
+ ✓ src/services/mp/file-store.test.ts (1 test) 20ms
+ ✓ src/domain/mp/catalog-map.test.ts (3 tests) 12ms
+ ✓ src/domain/mp/hosted-gateway.test.ts (3 tests) 47ms
+ ✓ src/domain/mp/qa-entry.test.ts (3 tests) 25ms
+
+ Test Files  16 passed (16)
+      Tests  108 passed (108)
+   Start at  15:31:59
+   Duration  76.19s (transform 4.95s, setup 0ms, collect 13.52s, tests 36.18s, environment 11ms, prepare 9.31s)
+

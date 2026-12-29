@@ -1,0 +1,37 @@
+(node:2333) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///dev/shm/website-hallmark/v2/app/flavour.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /dev/shm/website-hallmark/v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ seven product folders each contain a pack and six distinct readable plates (10421.010153ms)
+✔ seasonal notes match the explorer, without implying blind box contents (0.944058ms)
+(node:2495) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///dev/shm/website-hallmark/v2/app/batch.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /dev/shm/website-hallmark/v2/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ batch conserves mass and reservation through shipment (19.527672ms)
+✔ cancellation restores stock without deleting the order (35.025659ms)
+✔ cannot skip phases and reset never reuses an active reservation (0.347075ms)
+✔ published fields are whitelisted and rollback removes overrides (3.93521ms)
+✔ RoR agrees with temperature derivative and first crack precedes development (36.197385ms)
+✔ package sizes preserve remaining bulk, reserved and dispatched mass (5.799368ms)
+✔ only approved public text and contact hosts are exposed (1.229369ms)
+✔ runtime rejects unsupported package sizes and invalid batch identifiers (9.166248ms)
+✔ legacy endpoint uses the fixed V1 host without forwarding cookies or serving drafts (436.810893ms)
+✔ dynamic catalogue publishes complete products only and drops private fields (16.101898ms)
+✔ OS seven products, distinct SKUs and blind box unit (0.506605ms)
+✔ retail projection rejects mixed products, ambiguous SKUs and incomplete media (17.263394ms)
+✔ CMS video and studio records accept only public fields and preserve delistings (9.780077ms)
+✔ published content retries a transient read once and never invents success (16.463245ms)
+✔ sensory groups require exact, recorded notes and allow overlap (0.838888ms)
+✔ 503 never supplies fake inventory and upstream requests are anonymous (47.94494ms)
+✔ only a complete listing may remove seasonal products (472.135377ms)
+✔ only an explicit product delisting counts as a removal (17.983972ms)
+✔ stock-only requests distinguish omitted SKUs, stale prices and sellouts (71.9979ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14755.669777
