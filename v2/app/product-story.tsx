@@ -77,8 +77,7 @@ export function OperatingStory() {
             从生豆到订单。
           </h2>
           <p>
-            在 Web 安排生产，在 iPad
-            称重接单，让顾客用微信小程序查看这袋豆子的来历。
+            Web 核对配方与库存，iPad 称重接单。微信轻量 OS 服务门店员工，顾客可扫码了解咖啡的来历。
           </p>
           <div className="osGo">
             <a href="#os">体验三端协作 ↓</a>

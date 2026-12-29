@@ -28,3 +28,6 @@ npm-debug.log*
 
 .agents/skills/oil-ui/
 .oil-ui/
+
+.agents/skills/hallmark/
+.hallmark/

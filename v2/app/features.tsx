@@ -374,6 +374,15 @@ export function Studio({ site }: Props) {
             {c?.description ||
               "商业供豆、定制烘焙与 Coffee OS 合作，请联系工作室。"}
           </p>
+          <div className="ccEnquiries">
+            {[
+              ["咖啡店供豆", "门店的意式配方、常用冲煮方式和预计月用量，能帮助我们一起筛选试饮豆。", "/coffee/", "浏览本季豆单"],
+              ["定制烘焙", "请告诉我们理想的风味、包装规格和交付时间，方便沟通样品与批次安排。", "/wholesale/", "了解供豆合作"],
+              ["Coffee OS 合作", "可先体验同一批咖啡从生产、称重到接单的过程，再与工作室沟通人员分工和设备需求。", "/os/", "体验三端协作"]
+            ].map(([title,copy,href,link])=>(
+              <details key={title}><summary>{title}</summary><p>{copy}</p><a href={href}>{link}</a></details>
+            ))}
+          </div>
           <div className="ccLinks">
             <a href="/wholesale/">商业合作 ↗</a>
             {c?.email && <a href={"mailto:" + c.email}>{c.email}</a>}

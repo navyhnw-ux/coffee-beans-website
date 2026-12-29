@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import type { Bean } from "./catalog";
 import { usePublished } from "./live";
 import "./craft.css";
+import "./edition.css";
 import { useRetail, useRetailSet, stockFor, stockText } from "./retail";
 import { Cover, Plates } from "./plates";
 import { families, matchesFamily } from "./flavour";
@@ -187,7 +188,7 @@ function Hero({ home }: { home: Site["home"] }) {
         )}
       </div>
       <div className="ccIntro">
-        <div className="ccSignature">三兄弟咖啡烘焙工作室</div>
+
         <h1 className={home?.title ? "custom" : ""}>
           {home?.title || (
             <>
@@ -203,8 +204,12 @@ function Hero({ home }: { home: Site["home"] }) {
         </a>
       </div>
       <div className="ccBottom">
+        <div className="ccIndex" role="group" aria-label="现场影像">
+          {["烘焙","熟豆","杯测"].map((name,i)=>(
+            <button key={name} aria-pressed={frame===i} onClick={()=>set(i)}>{name}</button>
+          ))}
+        </div>
         <div className="ccCapture" aria-live="polite">
-          0{frame + 1} / 03
           <i />
           {frames[frame][1]}
         </div>
@@ -262,7 +267,7 @@ function Work({ item: b }: { item: Coffee }) {
           {b.index === 6 ? "18g × 4 包" : b.roast}
           {b.notes.slice(0, 2).map((note, i) => (
             <span className="ccWord" key={i}>
-              {i === 0 ? " · " : "、"}
+              {i === 0 ? "　" : "、"}
               {note}
             </span>
           ))}
@@ -460,7 +465,7 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
               ) : (
                 <a href={"/product/" + b.id + "/"}>
                   <Cover bean={b} slot={!pro && b.archive ? 2 : 0} />
-                  <strong>{b.name}</strong>
+                  <strong>{b.name}{!keys.includes(b.id)&&<small className="ccArchive">历史档案</small>}</strong>
                   <span>{b.roast || "烘焙度未记录"}</span>
                   <span>{b.notes.join("、") || "风味待补录"}</span>
                 </a>
@@ -511,13 +516,13 @@ function Detail({ item: b, add }: { item: Coffee; add: (id: string) => void }) {
           <Arrow angle={180} /> 本季豆单
         </a>
         <h1 className="ccDesktopName">{b.name}</h1>
-        <small>{b.roast}</small>
-        <p>
-          {b.menu.description ||
-            b.notes.join(" · ") ||
-            "本批次杯测笔记待补录。"}
-        </p>
-        <div className="ccMoney">
+        <dl className="ccFacts">
+          {[["产地",b.origin],["处理法",b.process],["烘焙度",b.roast],["风味",b.notes.join("、")],["冲煮",b.brew]].map(([label,value])=>
+            value && !value.includes("待确认") ? <div key={label}><dt>{label}</dt><dd>{value}</dd></div> : null
+          )}
+        </dl>
+        {b.menu.description ? <p>{b.menu.description}</p> : !b.notes.length && <p>本批次杯测笔记待补录。</p>}
+        <div className="ccMoney" aria-live="polite">
           {money(sku.priceMinor)} <small>/ {sku.unitLabel}</small>
         </div>
         <div className="ccSpecs">

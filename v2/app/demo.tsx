@@ -32,7 +32,7 @@ const order: Record<Phase, string> = {
   shipped: "已发货",
   cancelled: "已取消",
 };
-const menu = ["生产概况", "生豆库存", "烘焙批次", "烘焙曲线", "杯测与放行"];
+const menu = ["生产概况", "生豆库存", "烘焙批次", "烘焙曲线", "杯测与放行", "配方称量", "经营分析"];
 export default function OS({
   beans,
   title,
@@ -49,6 +49,7 @@ export default function OS({
     [auto, play] = useState(false),
     [tab, panel] = useState(0);
   const ready = useReady();
+  const [dose,setDose]=useState("18");
   const [index, choose] = useState(1),
     [grams, size] = useState<100 | 150 | 200>(200),
     [weight, weigh] = useState("600");
@@ -236,7 +237,20 @@ export default function OS({
                     {menu[tab]}　/　{s.batch}
                   </small>
                   <h3>{b.name}</h3>
-                  {tab === 1 ? (
+                  {tab===5 ? (
+                    <div className="osMeasure">
+                      <label>单杯粉量（克）<input inputMode="decimal" value={dose} onChange={e=>setDose(e.target.value)}/></label>
+                      <output>{/^\d+(\.\d{1,2})?$/.test(dose)&&+dose>=1&&+dose<=600?"本锅 600 g 可制作 "+Math.floor(600/+dose)+" 杯":"请输入 1 至 600 克，最多两位小数"}</output>
+                      <p>按演示批次出豆量估算，未扣除磨豆损耗。</p>
+                    </div>
+                  ) : tab===6 ? (
+                    <div className="osMeasure" aria-live="polite">
+                      <p>批次出库 {s.dispatched * grams} g</p>
+                      <p>成品在库 {s.onHand * grams} g，其中预留 {s.reserved * grams} g</p>
+                      <p>散装余量 {s.bulk} g</p>
+                      <p>发货时扣减实物库存，取消订单只释放预留。</p>
+                    </div>
+                  ) : tab === 1 ? (
                     <>
                       <p>
                         生豆批号　G-0{index}　 /　{b.origin}
