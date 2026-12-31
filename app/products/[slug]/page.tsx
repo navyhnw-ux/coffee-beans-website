@@ -24,15 +24,6 @@ export async function generateMetadata({
   };
 }
 
-export async function generateStaticParams() {
-  const { prisma } = await import("@/lib/prisma");
-  const products = await prisma.product.findMany({
-    where: { published: true },
-    select: { slug: true },
-  });
-  return products.map((p) => ({ slug: p.slug }));
-}
-
 export default async function ProductDetailPage({
   params,
 }: {

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="三兄弟咖啡数字展馆。从产地、风味到烘焙曲线，探索一杯咖啡如何形成。">
+<meta name="robots" content="noindex">
+<title>三兄弟咖啡 · Digital Coffee Gallery</title>
+<link rel="stylesheet" href="/gallery/gallery.css">
+<script type="module" src="/gallery/gallery.js"></script>
+<script type="module" src="/gallery/catalog-ui.js"></script>
+<script type="module" src="/gallery/batch-story.js"></script>
+</head>
+<body id="season-home">
+<a class="skip" href="#main">跳到内容</a>
+<header class="mast"><a class="wordmark" href="#opening"><span class="mark" aria-hidden="true">◒◒◒</span><span>THREE BROTHERS<br>COFFEE ROASTERS</span></a>
+<nav aria-label="展馆导航"><a href="#exhibit">豆单</a><a href="#flavor">风味</a><a href="#origin">产地</a><a href="#roast">烘焙</a><a href="#os">Coffee OS</a><a href="#journal">生活志</a><a href="#partner">合作</a></nav></header>
+<main id="main">
+<section id="opening" class="hero">
+<picture><source media="(max-width: 680px)" srcset="/gallery/media/hero-small.webp"><img src="/gallery/media/hero.webp" alt="" fetchpriority="high" width="1500" height="1000"></picture>
+<div class="hero-inner">
+<p class="label">三兄弟咖啡烘焙工作室</p>
+<h1 class="season-hero-title"><span>应季咖啡，</span><span><i>小批量烘焙。</i></span></h1>
+<p class="hero-note">本季焦点 · <a id="feature-name" data-feature-link href="/gallery/bean.html?bean=ethiopia-sidama">应季 · 埃塞西达摩</a> <span id="feature-roast"></span></p>
+<div class="hero-actions"><a class="season-primary" href="/gallery/catalog.html">看本季豆单</a><a href="#batch-story" class="enter">跟着这一锅走 <span aria-hidden="true">↓</span></a></div>
+<div id="hero-film"></div>
+</div>
+<div class="hero-index"><span>ORIGIN / FLAVOR / ROAST</span><span>01 — 08</span></div>
+</section>
+<section id="exhibit" class="section exhibit">
+<div class="chapter"><span>02 / THE EXHIBITION</span><a href="#partner">咨询当季供货 ↗</a></div>
+<div class="editorial-heading"><h2>应季咖啡展览</h2><p>用处理法、香气和口感认识每一支豆。展品来自品牌豆单，批次与当季供应请向工作室确认。</p></div>
+<div class="season-entries" aria-label="选豆入口">
+<a href="/gallery/catalog.html?kind=单品"><strong>应季单品</strong><span>沿产地探索 →</span></a>
+<a href="/gallery/catalog.html?kind=拼配"><strong>日常拼配</strong><span>按饮用方式选 →</span></a>
+<a href="/gallery/catalog.html#blind-box"><strong>风味盲盒</strong><span>18g × 4 包随机 →</span></a></div>
+<div id="feature-card" class="feature-card"></div>
+<div class="gallery-toolbar"><span id="gallery-position" aria-live="polite"></span><div><button id="previous-bean" type="button" aria-label="上一支咖啡">←</button><button id="next-bean" type="button" aria-label="下一支咖啡">→</button></div></div>
+<div class="bean-rail" id="bean-rail" aria-label="咖啡展品"></div>
+</section>
+<section id="flavor" class="section flavor">
+<div class="chapter"><span>03 / FLAVOR LABORATORY</span></div>
+<div class="lab-layout"><div><h2>风味探索<br>实验室</h2><p>选择你喜欢的主调，找到可以从豆单开始尝试的一支咖啡。</p>
+<div id="flavor-controls" class="choice-list" role="group" aria-label="选择风味"></div><div id="flavor-result" class="flavor-result" aria-live="polite"></div></div>
+<div id="flavor-wheel" class="wheel" aria-hidden="true"><div></div><div></div><div></div><b>FLAVOR<br><i>ATLAS</i></b><span></span></div></div>
+</section>
+<section id="origin" class="section origin">
+<div class="chapter"><span>04 / ORIGIN ATLAS</span></div>
+<div class="editorial-heading"><h2>咖啡产地之旅</h2><p>沿赤道附近的咖啡产区移动，从地理位置读到杯中风味。</p></div>
+<div class="origin-layout"><div class="map">
+<svg viewBox="0 0 720 350" aria-hidden="true">
+<path d="M43 105L61 78 101 62 133 45 176 55 203 37 237 58 219 79 186 87 166 111 167 138 145 157 165 174 189 181 179 195 147 186 126 163 105 142 85 141 77 119Z M190 184L227 183 257 204 279 220 265 252 241 277 230 312 212 329 201 302 200 264 189 239 176 210Z M305 94L324 78 343 77 353 58 379 44 404 58 398 74 426 80 456 66 475 49 511 61 561 47 614 66 663 69 689 88 674 105 646 104 626 123 603 115 581 136 557 139 541 163 522 156 494 171 475 145 454 148 438 137 414 137 401 155 378 145 358 129 335 132 318 116Z M331 148L363 144 386 166 410 176 420 196 398 220 386 246 366 262 351 254 345 227 320 204 313 182Z M570 247L595 226 622 225 642 245 667 250 671 274 645 281 625 269 603 274 579 260Z" />
+<path class="equator" d="M0 190H720"/>
+</svg><div id="map-markers" role="group" aria-label="地图上的咖啡产地"></div></div>
+<div class="origin-copy"><div class="choice-list" id="origin-controls" role="group" aria-label="选择产地"></div><div id="origin-content" aria-live="polite"></div></div></div>
+<div class="trace"><h3>查找真实批次</h3><p>扫描包装上的溯源码，或打开包装标注的批次链接。这里的地图展示豆单产地，产地与批次记录以包装为准。</p><details><summary>在哪里找到批次信息？</summary><p>查看袋身的批次号、烘焙日期和二维码。进入批次页后先核对豆名与包装，再查看公开的烘焙和杯测节点。包装没有链接时，可把批次号发给工作室核对。</p><a href="#partner">联系工作室 ↗</a></details></div>
+</section>
+<section id="roast" class="section roast">
+<div class="chapter"><span>05 / THE ROAST SEQUENCE</span></div>
+<div class="editorial-heading"><h2>烘焙的艺术与科学</h2><p>滚动查看变化，也可以直接选择任一阶段。影像用于说明烘焙过程。</p></div>
+<div id="batch-story" class="batch-story">
+<h3>跟着这一锅走</h3>
+<p>以埃塞西达摩为主线。以下影像用于说明各步骤。该豆的实拍、公开批次与杯测记录待补。</p>
+<div class="batch-layout">
+<figure class="batch-frame"><img id="batch-image" src="/gallery/media/stage-0.webp" width="512" height="512" alt="" loading="lazy"><figcaption id="batch-current">01 / 选豆</figcaption></figure>
+<ol id="batch-steps">
+<li data-frame="stage-0.webp"><button type="button" aria-pressed="true">01 / 选豆</button><p>豆单所列产区为埃塞俄比亚西达摩。本批的处理站、品种与生豆照片待确认。</p></li>
+<li data-frame="stage-2.webp"><button type="button" aria-pressed="false">02 / 样烘</button><p>记录每锅的转黄、一爆与下豆，再把同批样品编号后比较。这支豆的公开样烘曲线待补。</p></li>
+<li data-frame="stage-5.webp"><button type="button" aria-pressed="false">03 / 杯测</button><p>同一条件品尝不同样烘，比较香气、酸甜和余韵。该批的杯测发现及烘焙调整，需以工作室原始记录核实后公开。</p></li>
+<li data-frame="stage-4.webp"><button type="button" aria-pressed="false">04 / 成品</button><p>豆单标注为中浅烘。成品批次、实拍及供应状态待工作室核对。</p><a data-feature-link href="/gallery/bean.html?bean=ethiopia-sidama">看同款豆详情 ↗</a></li>
+</ol></div>
+<div class="batch-recipe"><h3>这支西达摩怎么冲</h3><p>工作室实测配方待公开。可先读生活志的通用手冲指南。</p><a href="#journal">阅读手冲指南</a> · <a data-feature-link href="/gallery/bean.html?bean=ethiopia-sidama">查看西达摩详情 ↗</a></div>
+</div><details class="roast-reference"><summary>了解六个通用烘焙阶段</summary><div class="roast-layout"><div class="roast-view"><img id="roast-image" src="/gallery/media/stage-0.webp" width="640" height="420" alt="烘焙阶段示意" loading="lazy"><div id="roast-caption"></div></div><ol id="roast-steps"></ol></div></details>
+</section>
+<section id="os" class="section os">
+<div class="chapter"><span>06 / COFFEE OS</span></div>
+<div class="editorial-heading"><h2>数字实验室</h2><p>试着阅读曲线、核对杯测或检查库存。这里使用演示数据。</p></div>
+<div class="os-layout"><img src="/gallery/media/studio.webp" width="840" height="560" alt="三兄弟咖啡工作室的烘焙机" loading="lazy"><div class="console"><div class="console-head"><strong>Three Brothers / Coffee OS</strong><span>演示工作台</span></div><div class="choice-list" id="os-controls" role="group" aria-label="Coffee OS 演示功能"></div><div id="os-panel" aria-live="polite"></div></div></div>
+</section>
+<section id="journal" class="section journal">
+<div class="chapter"><span>07 / THE COFFEE JOURNAL</span></div>
+<div class="journal-layout"><img src="/gallery/media/brew.webp" alt="晨光下用陶瓷滤杯冲煮咖啡的示意图" width="720" height="500" loading="lazy"><div><h2>咖啡生活志</h2><p>从一次手冲，到工作室的一锅烘焙。</p><div id="journal-articles"></div></div></div>
+</section>
+<section id="partner" class="section partner">
+<div class="chapter"><span>08 / WORK WITH US</span></div>
+<div class="editorial-heading"><h2>和我们一起<br><i>做咖啡。</i></h2><p>一起讨论日常门店用豆、定制拼配、委托烘焙或未来的工作室体验。</p></div>
+<div class="season-entries partner-actions"><a href="/gallery/catalog.html"><strong>选购咖啡豆</strong><span>查看豆单 →</span></a><a href="/gallery/cooperation.html"><strong>咖啡店合作</strong><span>试喝、需求与供货 →</span></a></div>
+<div class="partner-layout"><div id="partner-details"></div><div class="contact"><img src="/gallery/media/contact.jpg" alt="三兄弟咖啡主理人微信二维码" width="152" height="152" loading="lazy"><p>用微信扫码联系工作室</p></div></div>
+</section>
+</main>
+<footer class="foot"><span>© 三兄弟咖啡 · THREE BROTHERS COFFEE ROASTERS</span><a href="#opening">回到开场 ↑</a></footer>
+<noscript><p class="no-script">展品切换需要 JavaScript。可通过页末二维码咨询豆单和批次。</p></noscript>
+</body>
+</html>

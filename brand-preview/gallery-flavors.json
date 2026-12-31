@@ -1,0 +1,107 @@
+[
+  {
+    "id": "sidamo",
+    "name": "西达摩",
+    "notes": []
+  },
+  {
+    "id": "yirgacheffe",
+    "name": "耶加雪菲",
+    "notes": [
+      "茉莉花",
+      "柠檬柑橘",
+      "伯爵红茶"
+    ]
+  },
+  {
+    "id": "nyeri",
+    "name": "涅里",
+    "notes": [
+      "乌梅",
+      "黑布林",
+      "圣女果",
+      "黄糖"
+    ]
+  },
+  {
+    "id": "nyamasheke",
+    "name": "尼亚马谢凯",
+    "notes": []
+  },
+  {
+    "id": "huila",
+    "name": "薇拉",
+    "notes": []
+  },
+  {
+    "id": "antigua",
+    "name": "安提瓜",
+    "notes": [
+      "烤杏仁",
+      "黑巧克力",
+      "轻微烟熏"
+    ]
+  },
+  {
+    "id": "tarrazu",
+    "name": "塔拉珠",
+    "notes": [
+      "红色浆果",
+      "榛果",
+      "蜂蜜甜"
+    ]
+  },
+  {
+    "id": "cerrado",
+    "name": "喜拉多",
+    "notes": [
+      "花生酱",
+      "焦糖",
+      "牛奶巧克力"
+    ]
+  },
+  {
+    "id": "sumatra",
+    "name": "苏门答腊",
+    "notes": [
+      "奶油木香",
+      "黑糖",
+      "草本香料"
+    ]
+  },
+  {
+    "id": "baoshan",
+    "name": "保山",
+    "notes": []
+  },
+  {
+    "id": "spark-blend",
+    "name": "星火拼配",
+    "notes": []
+  },
+  {
+    "id": "northfield-blend",
+    "name": "Northfield 拼配",
+    "notes": []
+  },
+  {
+    "id": "rock-blend-1",
+    "name": "岩石拼配 1",
+    "notes": []
+  },
+  {
+    "id": "rock-blend-2",
+    "name": "岩石拼配 2",
+    "notes": []
+  },
+  {
+    "id": "morning-blend",
+    "name": "Morning 拼配",
+    "notes": []
+  },
+  {
+    "id": "deep-lane-blend",
+    "name": "Deep Lane 拼配",
+    "notes": []
+  }
+]

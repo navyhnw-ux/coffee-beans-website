@@ -1,0 +1,51 @@
+a [
+  [ 3576, 'IMG', 'hero.webp' ],
+  2057.399999976158,
+  [
+    [ 'hero.webp', 3510, 78198 ],
+    [ 'roastery.webp', 4134, 202636 ],
+    [ '6ff585f70bdf3661.css', 3511, 4809 ],
+    [ 'yirgacheffe-beans.webp', 4958, 17242 ],
+    [ 'stage-0.webp', 4876, 31958 ],
+    [ 'stage-1.webp', 4876, 24756 ],
+    [ 'stage-2.webp', 5489, 28926 ],
+    [ 'stage-3.webp', 5490, 32548 ],
+    [ 'stage-5.webp', 5493, 21814 ],
+    [ 'stage-4.webp', 5567, 33238 ],
+    [ 'cupping.webp', 5911, 205436 ]
+  ]
+]
+b [
+  [ 3984, 'IMG', 'stage-3.webp' ],
+  2484.2000000476837,
+  [
+    [ 'stage-0.webp', 3405, 31958 ],
+    [ 'stage-1.webp', 3916, 24756 ],
+    [ 'stage-2.webp', 3914, 28926 ],
+    [ 'stage-3.webp', 3919, 32548 ],
+    [ '6ff585f70bdf3661.css', 3916, 4809 ],
+    [ 'stage-4.webp', 3995, 33238 ],
+    [ 'stage-5.webp', 3995, 21814 ],
+    [ 'yirgacheffe-beans.webp', 4594, 17242 ],
+    [ 'sidamo-beans.webp', 4887, 16014 ],
+    [ 'cupping.webp', 4887, 205436 ],
+    [ 'nyeri-beans.webp', 4887, 14568 ]
+  ]
+]
+c [
+  [ 3196, 'IMG', 'hero-green.webp' ],
+  1192,
+  [
+    [ 'hero-green.webp', 2585, 142714 ],
+    [ '6ff585f70bdf3661.css', 3123, 4809 ],
+    [ 'roastery.webp', 3124, 202636 ],
+    [ 'nyeri-packaging.webp', 3745, 9202 ],
+    [ 'yirgacheffe-packaging.webp', 3745, 9610 ],
+    [ 'sidamo-packaging.webp', 3746, 10340 ],
+    [ 'nyamasheke-packaging.webp', 3985, 10062 ],
+    [ 'antigua-packaging.webp', 3984, 9538 ],
+    [ 'huila-packaging.webp', 4128, 10042 ],
+    [ 'tarrazu-packaging.webp', 4365, 8842 ],
+    [ 'sumatra-packaging.webp', 4535, 9172 ]
+  ]
+]

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Coffee OS · 从生豆到交付</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="os.css">
+  <script defer src="/cms-content.js"></script>
+  <script defer src="os-demo.js"></script>
+</head>
+<body>
+  <header class="site-nav">
+    <a class="site-brand" href="index.html"><img src="assets/logo.png" alt="" width="44" height="44">三兄弟咖啡</a>
+    <nav aria-label="全站导航">
+      <a href="index.html">首页</a><a href="coffee.html">咖啡豆</a><a href="index.html#flavor">风味探索</a><a href="roastery.html">烘焙</a><a href="studio.html">工作室</a><a href="wholesale.html">商业合作</a><a href="os.html" aria-current="page">Coffee OS</a><a href="membership.html">软件会员</a><a href="studio.html#contact">联系我们</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Three Brothers Coffee OS</p>
+          <h1>一颗豆。<br>一套工作系统。</h1>
+          <p class="intro" data-cms-os-description>为独立烘焙工作室连接库存、烘焙、杯测、包装和销售。</p>
+          <div class="actions"><a class="button primary" href="#workflow">体验三端演示 ↓</a><a class="button" href="membership.html">查看软件会员</a></div>
+        </div>
+        <div class="hero-media">
+          <img src="assets/story.webp" alt="咖啡烘焙工作室" width="900" height="700" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="demo wrap" id="workflow" aria-labelledby="demo-title">
+      <div class="section-intro">
+        <h2 id="demo-title">同一批豆，三个工作台。</h2>
+        <p data-cms-demo-description>在 Web 放行批次，在 iPad 称重出库，在小程序查看余量和自己的订单。</p>
+      </div>
+      <div class="demo-shell">
+        <div class="console-header">
+          <div><p class="eyebrow">虚拟批次 <span data-demo-field="batch">DEMO-A001</span></p><h3>从收货到交付</h3></div>
+          <div class="actions demo-actions" aria-label="演示控制">
+            <button class="button primary" type="button" id="play">自动播放</button>
+            <button class="button" type="button" id="next">下一步</button>
+            <button class="button" type="button" id="reset">重置</button>
+          </div>
+        </div>
+        <ol class="steps" id="demo-steps" aria-label="跳转至演示步骤">
+          <li><button type="button" data-step="0" aria-current="step">收货</button></li>
+          <li><button type="button" data-step="1">领料</button></li>
+          <li><button type="button" data-step="2">烘焙</button></li>
+          <li><button type="button" data-step="3">杯测放行</button></li>
+          <li><button type="button" data-step="4">包装</button></li>
+          <li><button type="button" data-step="5">门店交付</button></li>
+          <li><button type="button" data-step="6">小程序预留</button></li>
+          <li><button type="button" data-step="7">小程序发货</button></li>
+        </ol>
+        <p class="demo-status" id="demo-status" role="status">已收到 10 kg 生豆，等待生产。</p>
+        <div class="devices">
+          <article class="device web" aria-labelledby="web-heading">
+            <div class="device-bar"><h4 id="web-heading">Web OS</h4><span>生产工作台</span></div>
+            <div class="device-body">
+              <div class="breadcrumb">库存管理 / 批次台账</div>
+              <div class="device-title"><strong data-demo-field="batch">DEMO-A001</strong><span class="pill" data-demo-field="release">待烘焙</span></div>
+              <dl class="metrics">
+                <div><dt>生豆现存</dt><dd data-demo-field="green">10 kg</dd></div>
+                <div><dt>散熟豆</dt><dd data-demo-field="loose">0 g</dd></div>
+                <div><dt>可售库存</dt><dd data-demo-field="available">0 包</dd></div>
+              </dl>
+              <dl class="rows">
+                <div><dt>在库 / 预留</dt><dd data-demo-field="balance">0 / 0 包</dd></div>
+                <div><dt>已出库</dt><dd data-demo-field="delivered">0 包</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="device tablet" aria-labelledby="tablet-heading">
+            <div class="device-bar"><h4 id="tablet-heading">iPad</h4><span>门店工作台</span></div>
+            <div class="device-body">
+              <div class="breadcrumb">门店 / 称重销售</div>
+              <div class="device-title"><strong data-demo-field="batch">DEMO-A001</strong><span class="pill" data-demo-field="counter">待商品入库</span></div>
+              <dl class="counter-panels">
+                <div><dt>商品</dt><dd>演示咖啡豆</dd></div>
+                <div><dt>称重</dt><dd data-demo-field="scale">0.0 g</dd></div>
+                <div><dt>出库</dt><dd data-demo-field="counterUnits">0 包</dd></div>
+              </dl>
+              <dl class="rows">
+                <div><dt>规格</dt><dd>227 g / 包</dd></div>
+                <div><dt>门店可售</dt><dd data-demo-field="available">0 包</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="device phone" aria-labelledby="phone-heading">
+            <div class="device-bar"><h4 id="phone-heading">微信小程序</h4><span>顾客端</span></div>
+            <div class="device-body">
+              <div class="breadcrumb">豆单 / 我的订单</div>
+              <div class="listing">
+                <img src="assets/sidamo-packaging.webp" alt="" width="64" height="64" loading="lazy">
+                <div><strong>演示咖啡豆</strong><br><span data-demo-field="batch">DEMO-A001</span></div>
+              </div>
+              <dl class="rows">
+                <div><dt>可售</dt><dd data-demo-field="available">0 包</dd></div>
+                <div><dt>订单</dt><dd data-demo-field="mpOrder">暂无订单</dd></div>
+              </dl>
+              <p class="device-note">演示订单 · 在线支付待联调</p>
+            </div>
+          </article>
+        </div>
+        <p class="fine-print">所有操作仅在本页运行。实际库存、客户和配方数据不会出现在演示中。</p>
+      </div>
+    </section>
+
+    <section class="os-captures wrap" aria-labelledby="capture-title">
+      <h2 id="capture-title">三端界面</h2>
+      <p>使用合成库存和批次的验收截图。点击图片查看原图。</p>
+      <div class="os-capture-grid">
+        <figure>
+          <a href="assets/os-v1/web-inventory.png"><img src="assets/os-v1/web-inventory.png" loading="lazy" alt="Web 生豆库存与批次列表"></a>
+          <figcaption>Web · 生豆库存</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/os-v1/ipad-quality.png"><img src="assets/os-v1/ipad-quality.png" loading="lazy" alt="iPad 横屏杯测与放行工作台"></a>
+          <figcaption>iPad · 杯测放行</figcaption>
+        </figure>
+        <figure>
+          <a href="assets/os-v1/wechat-trace.png"><img src="assets/os-v1/wechat-trace.png" loading="lazy" alt="微信小程序 H5 的公开批次时间线"></a>
+          <figcaption>小程序 H5 · 公共溯源</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="business">
+      <div class="wrap business-grid">
+        <div><h2>把工作室的记录带到下一批。</h2><p>按批次回看库存、品质和交付，交接班时沿用同一份记录。</p></div>
+        <div class="actions"><a class="button primary" href="membership.html">比较软件会员</a><a class="button" href="https://app.tbcoffeeos.com/login">登录 Coffee OS ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a href="index.html">首页</a><a href="coffee.html">咖啡豆</a><a href="index.html#flavor">风味探索</a><a href="roastery.html">烘焙</a><a href="studio.html">工作室</a><a href="wholesale.html">商业合作</a><a href="os.html">Coffee OS</a><a href="membership.html">软件会员</a><a href="studio.html#contact">微信与小红书</a>
+  </footer>
+</body>
+</html>

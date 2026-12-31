@@ -1,0 +1,43 @@
+.roastLine {
+  margin: 22px 0;
+  max-width: 680px;
+  color: inherit;
+}
+.roastLine svg,
+.ccTrack .roastLine svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: none;
+  margin: 0;
+  overflow: visible;
+}
+.roastLine figcaption {
+  font:
+    14px/1.5 "Helvetica Neue",
+    Arial,
+    "Noto Sans CJK SC",
+    sans-serif;
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+}
+.roastLine figcaption span:last-child {
+  font-size: 13px;
+}
+.roastLine polyline {
+  transition: stroke-dashoffset 0.44s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.roastLine circle {
+  transition:
+    cx 0.44s,
+    cy 0.44s,
+    opacity 0.25s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roastLine * {
+    transition: none;
+  }
+}
