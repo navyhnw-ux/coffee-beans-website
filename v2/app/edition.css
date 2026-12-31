@@ -81,3 +81,37 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0 }
   html:has(.craft) { scroll-behavior:auto }
   .craft *, .osProduct * { transition:none; animation:none }
 }
+
+/* Category navigation shares the same baseline as the fine filters. */
+.ccKinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-bottom: 14px;
+  color: var(--secondary);
+}
+.ccKinds button {
+  min-height: 44px;
+  min-width: 44px;
+  border-bottom: 2px solid transparent;
+}
+.ccKinds button[aria-pressed="true"] {
+  color: var(--leaf);
+  border-bottom-color: currentColor;
+  font-weight: 600;
+}
+.ccCompareLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--leaf);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.ccCompare th button {
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 400;
+}
+.ccChoice span { min-width: 0; overflow-wrap: anywhere }
