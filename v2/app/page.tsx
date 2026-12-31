@@ -1,23 +1,10 @@
-import Journey from "./journey";
+import Craft from "./craft";
 import { publishedCatalog } from "./catalog";
+export const metadata = {
+  title: "THREE BROTHERS — COFFEE & CRAFT · 三兄弟咖啡",
+  description:
+    "关于咖啡，我们始终保持探索。探索本季咖啡、烘焙工艺和 Coffee OS。",
+};
 export default async function Home() {
-  return (
-    <>
-      {[
-        ["(max-width:760px)", "hero-green-mobile"],
-        ["(min-width:761px) and (max-width:1600px)", "hero-green-1080"],
-        ["(min-width:1601px)", "hero-green"],
-      ].map(([media, file]) => (
-        <link
-          key={media}
-          rel="preload"
-          as="image"
-          fetchPriority="high"
-          media={media}
-          href={"/" + file + ".webp"}
-        />
-      ))}
-      <Journey edition="studio" beans={await publishedCatalog()} />
-    </>
-  );
+  return <Craft base={await publishedCatalog()} />;
 }

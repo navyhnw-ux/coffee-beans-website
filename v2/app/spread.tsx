@@ -10,7 +10,13 @@ const links = [
   ["compare", "风味对比"],
   ["wholesale", "商业合作"],
 ];
-export function Header({ page }: { page: string }) {
+export function Header({
+  page,
+  labels,
+}: {
+  page: string;
+  labels?: Record<string, string>;
+}) {
   const menu = useRef<HTMLDialogElement>(null);
   const link = ([url, label]: string[]) => (
     <a
@@ -18,7 +24,7 @@ export function Header({ page }: { page: string }) {
       aria-current={page === url ? "page" : undefined}
       href={"/" + url + "/"}
     >
-      {label}
+      {labels?.[url] || label}
     </a>
   );
   return (
@@ -40,7 +46,12 @@ export function Header({ page }: { page: string }) {
           豆单
         </Link>
         <Link prefetch={false} href="/wholesale/">
-          <span className="longlink">商业</span>合作 ↗
+          {labels?.wholesale || (
+            <>
+              <span className="longlink">商业</span>合作
+            </>
+          )}{" "}
+          ↗
         </Link>
         <button aria-label="打开导航" onClick={() => menu.current?.showModal()}>
           <i />
@@ -56,7 +67,7 @@ export function Header({ page }: { page: string }) {
       >
         <button onClick={() => menu.current?.close()}>关闭　×</button>
         <Link prefetch={false} href="/">
-          品牌首页
+          {labels?.home || "品牌首页"}
         </Link>
         {links.map(link)}
       </dialog>
@@ -71,9 +82,13 @@ const images = [
 export function Cover({
   title,
   description,
+  heroImage,
+  flavor,
 }: {
   title?: string;
   description?: string;
+  heroImage?: string;
+  flavor?: string;
 }) {
   const [n, set] = useState(0);
   const [file, caption, en] = images[n];
@@ -120,18 +135,18 @@ export function Cover({
           <Link prefetch={false} className="primary" href="/coffee/">
             探索豆单　↗
           </Link>
-          <a href="#origin">从产地开始　↓</a>
+          <a href="#origin">{flavor || "从产地开始"}　↓</a>
         </div>
       </div>
       <figure>
         <picture key={file}>
-          {n === 0 && (
+          {n === 0 && !heroImage && (
             <source
               media="(min-width:761px) and (max-width:1600px)"
               srcSet="/hero-green-1080.webp"
             />
           )}
-          {n === 0 && (
+          {n === 0 && !heroImage && (
             <source
               media="(max-width: 760px)"
               srcSet="/hero-green-mobile.webp"
@@ -141,7 +156,8 @@ export function Cover({
             width="1536"
             height="1024"
             fetchPriority="high"
-            src={"/" + file + ".webp"}
+            referrerPolicy="no-referrer"
+            src={n === 0 && heroImage ? heroImage : "/" + file + ".webp"}
             alt={caption}
           />
         </picture>

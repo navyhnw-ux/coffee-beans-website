@@ -1,9 +1,12 @@
 "use client";
+import { Mast } from "./craft";
+import { OperatingStory, Plans } from "./product-story";
 import Link from "next/link";
+import { RoastLine } from "./roast-line";
 import { useState, useRef, useEffect } from "react";
 const OS = dynamic(() => import("./demo"));
 import { Sensory } from "./sensory";
-import { usePublished } from "./live";
+import { usePublished, detail, type Section } from "./live";
 import dynamic from "next/dynamic";
 import { Header, Cover } from "./spread";
 import type { Bean } from "./catalog";
@@ -31,7 +34,8 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
     dialog.current?.querySelector("button")?.focus();
   }
   useEffect(() => {
-    P((prev) => prev.map((v) => beans.find((x) => x.id === v.id) ?? v));
+    if (dialog.current?.open) dialog.current.close();
+    P((prev) => prev.flatMap((v) => beans.filter((x) => x.id === v.id)));
     S((prev) => beans.find((v) => v.id === prev?.id) ?? null);
   }, [beans]);
   const show = beans.filter(
@@ -136,7 +140,7 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
       >
         {show.map((b) => (
           <article key={b.id} id={b.id}>
-            <a className="open" href={"/product/" + b.id + "/"}>
+            <a className="open" href={detail(b.id)}>
               <img
                 width={310}
                 height={310}
@@ -209,7 +213,7 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
           style={{ marginRight: 16 }}
           href={
             selected
-              ? "/product/" + selected.id + "/"
+              ? detail(selected.id)
               : "/compare/?a=" + pair[0]?.id + "&b=" + pair[1]?.id
           }
         >
@@ -227,8 +231,8 @@ function Collection({ beans, edition }: { beans: Bean[]; edition: string }) {
   );
 }
 function Origin({ beans }: { beans: Bean[] }) {
-  const [id, set] = useState(beans[1].id);
-  const b = beans.find((x) => x.id === id) ?? beans[1];
+  const [id, set] = useState((beans[1] || beans[0]).id);
+  const b = beans.find((x) => x.id === id) ?? beans[0];
   return (
     <section className="part origins" id="origin">
       <small>02　/　ORIGIN</small>
@@ -266,14 +270,20 @@ function Origin({ beans }: { beans: Bean[] }) {
     </section>
   );
 }
-function Trace({ beans }: { beans: Bean[] }) {
+function Trace({ beans, data }: { beans: Bean[]; data?: Section }) {
   const [id, set] = useState("TB-01-P01"),
     [key, go] = useState("");
   const index = [1, 2, 5].find((n) => key === "TB-0" + n + "-P01");
   return (
     <section className="part editorial">
-      <small>TRACE　 /　模拟追溯</small>
-      <h2>从一袋豆，回看一炉。</h2>
+      <small>模拟追溯</small>
+      <h2>{data?.title || "从一袋豆，回看一炉。"}</h2>
+      <SectionBody data={data} />
+      <RoastLine
+        current={index ? 3 : 0}
+        total={4}
+        label={index ? "领料 · 烘焙 · 杯测 · 包装" : "从领料到包装"}
+      />
       <p>仅展示模拟档案，不查询真实订单。示例 TB-01-P01</p>
       <form
         onSubmit={(e) => {
@@ -319,7 +329,31 @@ function Trace({ beans }: { beans: Bean[] }) {
     </section>
   );
 }
-function Notes({ trade }: { trade: boolean }) {
+function SectionBody({ data }: { data?: Section }) {
+  return (
+    <>
+      {data?.description && <p>{data.description}</p>}
+      {data?.image && (
+        <img
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          alt="栏目配图"
+          src={data.image}
+        />
+      )}
+      {data?.entries?.map((item, k) => (
+        <article className="entry" key={k}>
+          <small>{num(k + 1)}</small>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        </article>
+      ))}
+    </>
+  );
+}
+function Notes({ trade, data }: { trade: boolean; data?: Section }) {
   const rows = trade
     ? [
         [
@@ -352,32 +386,41 @@ function Notes({ trade }: { trade: boolean }) {
   return (
     <section className="part editorial">
       <small>{trade ? "WHOLESALE" : "JOURNAL"}</small>
-      <h2>{trade ? "为店里选豆" : "工作室日志"}</h2>
-      <img src={trade ? "/roastery.webp" : "/cupping.webp"} alt="概念配图" />
-      <small>概念配图 · 非工作室实拍</small>
-      {rows.map(([title, text], i) => (
-        <article className="entry" key={title}>
-          <small>0{i + 1}</small>
-          <div>
-            <h3>{title}</h3>
-            <p>{text}</p>
-            <a
-              href={
-                (trade
-                  ? ["/coffee/", "#partner", "#partner"]
-                  : ["/coffee/", "/roast-lab/", "/compare/"])[i]
-              }
-            >
-              {
-                (trade
-                  ? ["浏览豆单", "申请样品", "联系工作室"]
-                  : ["浏览豆单", "烘焙实验室", "双豆对比"])[i]
-              }{" "}
-              ↗
-            </a>
-          </div>
-        </article>
-      ))}
+      <h2>{data?.title || (trade ? "为店里选豆" : "工作室日志")}</h2>
+      <SectionBody data={data} />
+      {!data?.image && (
+        <>
+          <img
+            src={trade ? "/roastery.webp" : "/cupping.webp"}
+            alt="概念配图"
+          />
+          <small>概念配图 · 非工作室实拍</small>
+        </>
+      )}
+      {!data?.entries?.length &&
+        rows.map(([title, text], i) => (
+          <article className="entry" key={title}>
+            <small>0{i + 1}</small>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <a
+                href={
+                  (trade
+                    ? ["/coffee/", "#partner", "#partner"]
+                    : ["/coffee/", "/roast-lab/", "/compare/"])[i]
+                }
+              >
+                {
+                  (trade
+                    ? ["浏览豆单", "申请样品", "联系工作室"]
+                    : ["浏览豆单", "烘焙实验室", "双豆对比"])[i]
+                }{" "}
+                ↗
+              </a>
+            </div>
+          </article>
+        ))}
     </section>
   );
 }
@@ -423,24 +466,69 @@ export default function Journey({
   productId?: string;
 }) {
   const home = ["studio", "a", "b", "c"].includes(e);
-  const { rows: beans, site } = usePublished(
-    initial,
-    !["a", "b", "c"].includes(e),
-  );
+  const {
+    rows: beans,
+    site,
+    loaded,
+    offline,
+  } = usePublished(initial, !["a", "b", "c"].includes(e));
   const c = site.contact;
+  const [slug, selectSlug] = useState("");
+  useEffect(() => {
+    if (e === "bean")
+      selectSlug(new URLSearchParams(location.search).get("id") || "");
+  }, [e]);
+  const product = beans.find((b) => b.id === (productId ?? slug));
+  useEffect(() => {
+    if (e === "bean" && product)
+      document.title = product.name + " · 三兄弟咖啡";
+  }, [product, e]);
+  const singles = beans.filter((b) => b.kind === "单品");
+  const waiting = (
+    <section className="part" role="status">
+      正在读取已发布豆单…
+    </section>
+  );
+  const unavailable = (
+    <section className="part">
+      <p>当前暂无可展示的豆款。</p>
+      <Link prefetch={false} href="/coffee/">
+        返回豆单
+      </Link>
+    </section>
+  );
+  const simulation = initial;
+  const nav = site.nav;
+
   return (
-    <main className="studio c">
-      <Header page={e} />
+    <main className={e === "os" ? "studio c osProduct" : "studio c"}>
+      {e === "os" ? (
+        <div className="craft osHead">
+          <Mast labels={nav} />
+        </div>
+      ) : (
+        <Header page={e} labels={nav} />
+      )}
+      {offline && (
+        <p role="status">
+          暂时无法同步最新豆单，以下为档案资料，请联系工作室确认。
+        </p>
+      )}
       <div id="top" />
       {home && (
         <>
-          <Cover {...site.home} />
-          <Origin beans={beans} />
+          <Cover flavor={nav?.flavor} {...site.home} />
+          {singles.length > 0 && <Origin beans={singles} />}
         </>
       )}
       {(home || e === "roast-lab") && (
         <>
-          <Lab />
+          <Lab title={site.lab?.title} />
+          {site.lab && (
+            <section className="part editorial">
+              <SectionBody data={site.lab} />
+            </section>
+          )}
           <section className="part quality">
             <img
               width={1536}
@@ -468,24 +556,48 @@ export default function Journey({
           </section>
         </>
       )}
-      {(home || e === "coffee") && <Collection beans={beans} edition={e} />}
-      {e === "product" && (
-        <Product bean={beans.find((b) => b.id === productId)!} beans={beans} />
-      )}
-      {e === "compare" && <Compare beans={beans} />}
-      {e === "trace" && <Trace beans={beans} />}
+      {(home || e === "coffee") &&
+        (loaded ? <Collection beans={beans} edition={e} /> : waiting)}
+      {(e === "bean" || e === "product") &&
+        (!loaded ? (
+          waiting
+        ) : product ? (
+          <Product key={product.id} bean={product} beans={beans} />
+        ) : (
+          unavailable
+        ))}
+      {e === "compare" &&
+        (!loaded ? (
+          waiting
+        ) : beans.length >= 2 ? (
+          <Compare key={beans.map((b) => b.id).join("-")} beans={beans} />
+        ) : (
+          <section className="part">需要两款在架咖啡豆才能对比。</section>
+        ))}
+      {e === "trace" && <Trace data={site.trace} beans={simulation} />}
       {(e === "wholesale" || e === "journal") && (
-        <Notes trade={e === "wholesale"} />
+        <Notes data={site[e]} trade={e === "wholesale"} />
       )}
       {home ? (
-        <DeferredOS beans={beans} site={site.os} />
+        <DeferredOS beans={simulation} site={site.os} />
       ) : (
-        e === "os" && <OS beans={beans} {...site.os} />
+        e === "os" && (
+          <>
+            <OperatingStory />
+            <OS beans={simulation} {...site.os} />
+            <Plans />
+          </>
+        )
+      )}
+      {(home || e === "os") && site.os?.trialEnabled && (
+        <div className="part">
+          <a href="#partner">{nav?.trial || "咨询 Coffee OS 入驻"} ↗</a>
+        </div>
       )}
       <footer id="partner" className="part">
         <div>
-          <small>07　/　PARTNERSHIP</small>
-          <h2>一起做一支咖啡。</h2>
+          {e !== "os" && <small>07　/　PARTNERSHIP</small>}
+          <h2>{nav?.contact || "一起做一支咖啡。"}</h2>
           <p>商用供豆　 /　定制烘焙　 /　样品申请　 /　系统合作</p>
           <p>
             {c?.description || "微信联系工作室，请附豆款、冲煮方式和所需规格。"}
