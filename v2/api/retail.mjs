@@ -12,6 +12,7 @@ export function project(item, data, manifest) {
         r.netWeightGrams === s.netWeightGrams &&
         r.unitLabel === s.unitLabel &&
         r.priceKind === "official" &&
+        (r.minOrderQty === undefined || r.minOrderQty === s.minOrderQty) &&
         r.priceText === "¥" + (s.priceMinor / 100).toFixed(2) &&
         ["in_stock", "out_of_stock"].includes(r.availability)
       )
@@ -100,7 +101,7 @@ export default async function retail(req, res) {
     Array.isArray(value.skus) && value.skus.length > 0 &&
     value.skus.every(row => item.skus.some(s => row?.skuId === s.skuId)) &&
     new Set(value.skus.map(row => row.skuId)).size === value.skus.length;
-  if (!known)
+  if (!known || Object.keys(result.skuState).length === 0)
     return res.status(200).json({ ...result, skuState: {}, catalogStatus: "unavailable" });
   for (const sku of item.skus) {
     if (!value.skus.some(row => row.skuId === sku.skuId))
