@@ -15,3 +15,8 @@ export function matchesFamily(notes: string[], family: string) {
       ?.words.some((word) => notes.includes(word))
   );
 }
+
+// Only the approved seasonal blind box has this identity. Keep future categories intact.
+export function menuKind(bean: { id: string; kind: string }) {
+  return bean.id === "blind-box" ? "盲盒" : bean.kind;
+}

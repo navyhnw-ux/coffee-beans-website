@@ -6,7 +6,7 @@ import "./craft.css";
 import "./edition.css";
 import { useRetail, useRetailSet, stockFor, stockText } from "./retail";
 import { Cover, Plates } from "./plates";
-import { families, matchesFamily } from "./flavour";
+import { families, matchesFamily, menuKind } from "./flavour";
 import { RoastLine } from "./roast-line";
 
 const chapters = [
@@ -289,13 +289,18 @@ function attributes(b: Bean) {
 function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
   const [filters, filter] = useState(facets.map(() => "")),
     [pair, set] = useState<string[]>([]);
+  const [kind, chooseKind] = useState("");
+  const kinds = [...new Set(beans.map(menuKind).filter(Boolean))];
+  const selectedKind = kinds.includes(kind) ? kind : "";
   const [pro, mode] = useState(list),
     [group, groupBy] = useState("");
   function clear() {
     filter(facets.map(() => ""));
     groupBy("");
+    chooseKind("");
   }
   const matching = beans
+    .filter((b) => !selectedKind || menuKind(b) === selectedKind)
     .filter((b) => matchesFamily(b.notes, group))
     .filter((b) => list || filters.some(Boolean) || b.notes.length > 0)
     .filter((b) => filters.every((f, i) => !f || attributes(b)[i].includes(f)));
@@ -333,6 +338,19 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
               }}
             >
               {n}
+            </button>
+          ))}
+        </div>
+      )}
+      {list && kinds.length > 1 && (
+        <div className="ccKinds" role="group" aria-label="咖啡类型">
+          {["", ...kinds].map((value) => (
+            <button
+              key={value}
+              aria-pressed={selectedKind === value}
+              onClick={() => chooseKind(value)}
+            >
+              {value || "全部"}
             </button>
           ))}
         </div>
@@ -416,7 +434,7 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
             <span>
               {compare.length === 1
                 ? "已选 " + compare[0].name + " · 再选一款"
-                : "已选两款"}
+                : compare.map((bean) => bean.name).join(" 与 ")}
             </span>
             {compare.length === 2 && (
               <button onClick={() => paired.current?.showModal()}>
@@ -437,7 +455,11 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
               {compare.map((b) => (
                 <th scope="col" key={b.id}>
                   <Cover bean={b} />
-                  {b.name}
+                  <a className="ccCompareLink" href={"/product/" + b.id + "/"} aria-label={"查看" + b.name + "详情"}>
+                    {b.name}
+                  </a>
+                  <button type="button" onClick={() => set(compare.filter((item) => item.id !== b.id).map((item) => item.id))}
+                    aria-label={"移除" + b.name}>换一款</button>
                 </th>
               ))}
             </tr>
@@ -472,6 +494,7 @@ function Explorer({ beans, list = false }: { beans: Bean[]; list?: boolean }) {
               )}
               <button
                 aria-pressed={active}
+                aria-label={(active ? "取消对比" : "对比") + b.name}
                 disabled={!active && compare.length === 2}
                 onClick={() =>
                   set(

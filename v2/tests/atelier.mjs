@@ -40,3 +40,11 @@ test("seasonal notes match the explorer, without implying blind box contents", (
     for (const word of words) assert(families.some((f) => matchesFamily([word], f.id)), word);
   }
 });
+
+test("seasonal categories distinguish blind boxes and preserve new types", async () => {
+  const { menuKind } = await import("../app/flavour.ts");
+  assert.equal(menuKind({ id: "blind-box", kind: "组合" }), "盲盒");
+  for (const kind of ["拼配", "单品", "挂耳", "组合"]) {
+    assert.equal(menuKind({ id: "other", kind }), kind);
+  }
+});
