@@ -1,0 +1,28 @@
+[
+  {
+    "version": "12.8.2",
+    "url": "https://tbcoffee-v2-studio-review.vercel.app/",
+    "formFactor": "mobile",
+    "throttling": "simulate",
+    "metrics": {
+      "largest-contentful-paint": 5877.907999999999,
+      "total-blocking-time": 643,
+      "cumulative-layout-shift": 0,
+      "speed-index": 5872.054913531886,
+      "first-contentful-paint": 5712.907999999999
+    }
+  },
+  {
+    "version": "12.8.2",
+    "url": "https://tbcoffee-v2-studio-review.vercel.app/",
+    "formFactor": "desktop",
+    "throttling": "simulate",
+    "metrics": {
+      "largest-contentful-paint": 1060.0345,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0,
+      "speed-index": 1858.584173147371,
+      "first-contentful-paint": 1028.0345
+    }
+  }
+]

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { beanIds, navLabels, type SiteContent } from "@/lib/cms/content";
+import { DraftPreview } from "./draft-preview";
 import beanImages from "../../brand-preview/bean-image-map.json";
 
 const cmsHeaders = { "Content-Type": "application/json", "X-Website-Cms": "1" };
@@ -52,6 +53,7 @@ function readDraft(form: HTMLFormElement): SiteContent {
     title: value("home-title") || undefined,
     description: value("home-description") || undefined,
     heroImage: value("home-image") || undefined,
+    heroVideo: value("home-video") || undefined,
   };
   const os = {
     title: value("os-title") || undefined,
@@ -68,14 +70,20 @@ function readDraft(form: HTMLFormElement): SiteContent {
   const nav = Object.fromEntries(
     Object.keys(navLabels).map(href => [href, value("nav-" + href)]).filter(([, label]) => label),
   );
-  const beans = Object.fromEntries(beanIds.flatMap(id => {
+  const ids = fields.getAll("bean-id").map(String);
+  if(new Set(ids).size!==ids.length)throw Error("豆款编号不能重复");
+  const beans = Object.fromEntries(ids.flatMap(id => {
     const name = value(id + "-name");
     const notes = value(id + "-notes").split("、").map(note => note.trim()).filter(Boolean);
     const packaging = value(id + "-packaging");
     const beans = value(id + "-beans");
     const cupping = value(id + "-cupping");
-    if (!name && !notes.length && !packaging && !beans && !cupping) return [];
+    const details=Object.fromEntries(["origin","spec","roast","process","brew","kind"].map(key=>[key,value(id+"-"+key)]).filter(([,v])=>v))
+    const price=value(id+"-price")
+    const hidden=fields.has(id+"-hidden")
+    if (!name && !notes.length && !packaging && !beans && !cupping && !price && !hidden && !Object.keys(details).length && beanIds.includes(id)) return [];
     return [[id, {
+      ...details, listed:hidden?false:undefined, price:price?Math.round(Number(price)*100):undefined,
       name: name || undefined,
       notes: notes.length ? notes : undefined,
       packaging: packaging || undefined,
@@ -83,15 +91,27 @@ function readDraft(form: HTMLFormElement): SiteContent {
       cupping: cupping || undefined,
     }]];
   }));
-  return { home, os, contact, nav, beans };
+  const sections=Object.fromEntries(Object.keys(chapters).map(key=>{
+    const entries=value(key+"-entries").split("\n").filter(Boolean).map(line=>{
+      const [title,...body]=line.split("｜")
+      return {title,text:body.join("｜")}
+    })
+    return [key,{title:value(key+"-title")||undefined,description:value(key+"-description")||undefined,image:value(key+"-image")||undefined,entries:entries.length?entries:undefined}]
+  }))
+  return { home, os, contact, nav, beans, sections };
 }
 
+const chapters={studio:"工作室空间与筹备记录",lab:"烘焙实验室",trace:"溯源说明",journal:"工作室日志",wholesale:"商业合作"}
 function DraftFields({ content }: { content: SiteContent }) {
+  const [ids,changeIds]=useState(()=>Array.from(new Set([...beanIds,...Object.keys(content.beans??{})])))
+  const [slug,edit]=useState("")
+  const nextId="coffee-"+slug
   return <>
     <fieldset className="grid gap-4 rounded-lg border border-sand p-4 sm:grid-cols-2">
       <legend className="px-2 font-semibold">首页</legend>
       <Field label="主标题" name="home-title" value={content.home?.title} />
       <Field label="首屏简介" name="home-description" value={content.home?.description} />
+      <Field label="首屏视频（公开 HTTPS MP4 或 WebM，不带查询参数）" name="home-video" value={content.home?.heroVideo} />
       <Field label="首图" name="home-image" value={content.home?.heroImage} placeholder="assets/v4/concept/hero-green.webp 或 HTTPS 图片地址" />
     </fieldset>
     <fieldset className="grid gap-4 rounded-lg border border-sand p-4 sm:grid-cols-2">
@@ -118,21 +138,39 @@ function DraftFields({ content }: { content: SiteContent }) {
     </fieldset>
     <fieldset className="grid gap-3 rounded-lg border border-sand p-4">
       <legend className="px-2 font-semibold">豆单和图片</legend>
-      {beanIds.map(id => {
+      <div className="flex flex-wrap gap-2"><label className="min-w-0">新豆款编号（固定前缀 coffee-）
+      <input type="text" className={inputStyle} placeholder="英文小写、数字、连字符" maxLength={40} value={slug} onChange={e=>edit(e.target.value.trim())}/></label>
+      <button type="button" disabled={!/^[a-z0-9][a-z0-9-]*$/.test(slug)||ids.includes(nextId)||ids.length>=120} className={buttonStyle} onClick={()=>{changeIds([nextId,...ids]);edit("")}}>新增豆款</button></div>
+      <p>新豆款需填名称、分类与三张图片。下架保留档案。公开售价需同时填写规格。</p>
+      {ids.map(id => {
         const bean = content.beans?.[id];
         const images = beanImages.images[id as keyof typeof beanImages.images];
         return <details key={id} className="rounded-md border border-sand bg-white p-3">
-          <summary className="cursor-pointer font-medium">{bean?.name ?? id}</summary>
+          <summary className="cursor-pointer font-medium break-all">{bean?.name ?? id} {bean?.listed===false?"· 已下架":""}</summary>
+          <input type="hidden" name="bean-id" value={id}/>
+          <label><input type="checkbox" name={id+"-hidden"} defaultChecked={bean?.listed===false}/> 从公开豆单下架</label>
+          {!beanIds.includes(id)&&!bean&&<button type="button" className={outlineStyle} onClick={()=>changeIds(ids.filter(k=>k!==id))}>取消新增</button>}
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            <label>分类<select className={inputStyle} name={id+"-kind"} defaultValue={bean?.kind??""} required={!beanIds.includes(id)}><option value="">沿用原分类</option><option>单品</option><option>拼配</option></select></label>
+            {([["origin","产区"],["roast","烘焙度"],["process","处理法"],["brew","冲煮方式"],["spec","销售规格"]] as const).map(([k,label])=><Field key={k} label={label} name={id+"-"+k} value={bean?.[k]}/>)}
+            <label>公开售价（元）<input className={inputStyle} name={id+"-price"} type="number" min="0.01" step="0.01" max="999999.99" defaultValue={bean?.price?bean.price/100:""}/></label>
             <Field label="豆款名称" name={id + "-name"} value={bean?.name} />
             <Field label="风味（用顿号分隔）" name={id + "-notes"} value={bean?.notes?.join("、")} />
-            <Field label="包装图" name={id + "-packaging"} value={bean?.packaging} placeholder={"assets/" + images.packaging} />
-            <Field label="熟豆图" name={id + "-beans"} value={bean?.beans} placeholder={"assets/" + images.beans} />
-            <Field label="杯测图" name={id + "-cupping"} value={bean?.cupping} placeholder={"assets/" + images.cupping} />
+            <Field label="包装图" name={id + "-packaging"} value={bean?.packaging} placeholder={images?"assets/" + images.packaging:"HTTPS 图片地址"} />
+            <Field label="熟豆图" name={id + "-beans"} value={bean?.beans} placeholder={images?"assets/" + images.beans:"HTTPS 图片地址"} />
+            <Field label="杯测图" name={id + "-cupping"} value={bean?.cupping} placeholder={images?"assets/" + images.cupping:"HTTPS 图片地址"} />
           </div>
         </details>;
       })}
     </fieldset>
+    {(Object.keys(chapters) as Array<keyof typeof chapters>).map(k=>{
+      const section=content.sections?.[k]
+      return <fieldset key={k} className="grid gap-3 rounded-lg border border-sand p-4"><legend>{chapters[k]}</legend>
+      <Field label="栏目标题" name={k+"-title"} value={section?.title}/>
+      <Field label="简介" name={k+"-description"} value={section?.description}/>
+      <Field label="配图" name={k+"-image"} value={section?.image}/>
+      <label>正文（每行一条，标题与正文用全角 ｜ 分隔）<textarea className={inputStyle} name={k+"-entries"} rows={4} defaultValue={section?.entries?.map(e=>e.title+"｜"+e.text).join("\n")}/></label></fieldset>
+    })}
   </>;
 }
 
@@ -221,11 +259,12 @@ export function SiteEditor() {
     {state && audit && <>
       <div className="grid gap-3 rounded-lg bg-sand/30 p-4">
         <p>草稿版本 {state.draftId?.slice(-8) ?? "尚未保存"} · 已发布版本 {state.publishedId?.slice(-8) ?? "V3 内置内容"}</p>
+        {draft&&<DraftPreview content={draft.content} dirty={dirty}/>}
         {state.draftId && <div className="flex flex-wrap gap-4">
           {Object.entries(previews).map(([path, label]) => {
             const [file, hash] = path.split("#");
             return <a key={path} className="underline" href={`/v3/${file}?cms-preview=1${hash ? "#" + hash : ""}`}
-              target="_blank" rel="noopener noreferrer">预览{label}</a>;
+              target="_blank" rel="noopener noreferrer">旧版预览{label}</a>;
           })}
         </div>}
         <div className="flex flex-wrap gap-3">
@@ -244,7 +283,7 @@ export function SiteEditor() {
           event.preventDefault();
           change({ action: "save", content: readDraft(event.currentTarget) }, "草稿已保存");
         }}>
-        <p className="text-sm">文本与图片留空时沿用 V3 默认内容。联系链接留空时隐藏。先保存，再预览。</p>
+        <p className="text-sm">文本与图片留空时沿用官网默认内容。微信和小红书链接留空时保留预设二维码。先保存，再预览。</p>
         <DraftFields content={draft?.content ?? {}} />
         <button className={buttonStyle} disabled={busy}>保存草稿</button>
       </form>

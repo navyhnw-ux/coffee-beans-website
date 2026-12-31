@@ -1,0 +1,117 @@
+/* Hallmark · v2.0.0 · genre: editorial · theme: brand · redesign: full */
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R4 V4 · weakest: S, separate the camera controls from the product catalogue. */
+:root {
+  --leaf: #223d30;
+  --page: #f5f6f2;
+  --secondary: #526057;
+}
+html, body { overflow-x: clip }
+h1, h2, h3 { overflow-wrap: break-word; min-width: 0 }
+.craft, .osProduct { max-width: 1640px; margin-inline: auto }
+.craft :focus-visible, .osProduct :focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--page);
+}
+.ccIndex { display:flex; align-items:center; gap:clamp(16px,2vw,40px) }
+.craft .ccIndex button {
+  font:inherit; letter-spacing:normal; min-height:44px; padding:0 4px;
+  text-decoration:none; color:var(--secondary)
+}
+.craft .ccIndex button[aria-pressed=true] {
+  font-weight:600; color:var(--leaf); box-shadow:inset 0 -2px currentColor
+}
+.ccBottom { letter-spacing:normal }
+.ccCapture i { width:clamp(36px,6vw,96px) }
+.ccIntro p { line-height:1.55 }
+.ccWork .ccDesc { gap:8px; flex-wrap:wrap }
+.ccWork .ccDesc strong { margin-left:auto }
+.ccGrid>div>button, .ccRows button, .ccCompare button, .ccFilters button, .ccModes button { min-height:44px }
+.ccArchive { display:block; font-size:14px; color:var(--secondary) }
+.ccFacts { margin:24px 0; border-top:1px solid var(--color-industrial) }
+.ccFacts>div {
+  border-bottom:1px solid var(--color-line); display:grid; gap:12px;
+  grid-template-columns:5em minmax(0,1fr); padding-block:8px
+}
+.ccFacts dt { color:var(--secondary) }
+.ccFacts dd { margin:0; font-weight:500 }
+.ccEnquiries { margin-top:24px; border-bottom:1px solid var(--color-industrial) }
+.ccEnquiries details { border-top:1px solid var(--color-industrial) }
+.ccEnquiries summary {
+  display:flex; justify-content:space-between; align-items:center;
+  list-style:none; cursor:pointer; min-height:60px; font-weight:500; font-size:clamp(18px,1.45vw,24px)
+}
+.ccEnquiries summary::-webkit-details-marker { display:none }
+.ccEnquiries summary::after { content:'+' }
+.ccEnquiries details[open] summary::after { content:'−' }
+.ccEnquiries details p { margin:0; max-width:34em }
+.ccEnquiries details a { display:inline-flex; align-items:center; border-bottom:1px solid currentColor; min-height:44px; margin-bottom:16px }
+.ccPartners>div { width:min(100%,46rem) }
+.ccPartners { gap:clamp(28px,5vw,72px) }
+.ccPartners>a { flex-shrink:0 }
+.ccPartners>a img { margin-inline:auto }
+.osMeasure { display:grid; gap:16px; padding-block:16px; font-variant-numeric:tabular-nums }
+.osMeasure input { width:6em; margin-inline:8px; border-bottom:1px solid currentColor; min-height:44px; font-size:16px }
+.osMeasure output { font-size:clamp(19px,1.6vw,24px) }
+@media(min-width:1640px) {
+  .craft { --edge:72px }
+  .craft .ccIntro h1 { font-size:88px }
+}
+@media(min-width:761px) {
+  .ccPlates { position:sticky; top:32px; align-self:start }
+}
+@media(max-width:680px) {
+  .ccBottom .ccCapture { position:absolute; width:1px; height:1px; overflow:clip; clip-path:inset(50%) }
+  .ccIndex { gap:16px }
+  .ccBottom .ccIndex button { font-size:15px }
+  .ccHero .ccIntro { padding-top:24px }
+  .ccHero .ccIntro h1 { font-size:clamp(31px,9.5vw,52px); margin-top:8px }
+  .ccHero .ccFilm { height:clamp(310px,min(121vw,54svh),560px); margin-left:5vw }
+  .ccHero .ccFilm img { object-position:65% 54% }
+  .ccHero .ccIntro p { font-size:16px }
+  .ccPlates .ccPlateBar { font-size:15px }
+  .ccPartners>a { display:flex; align-items:center; gap:16px; text-align:left; font-size:15px }
+  .ccPartners>a img { width:116px }
+  .ccDesc .ccWord { display:inline }
+  .ccWork .ccDesc { row-gap:4px }
+  .ccPartners .ccLinks { margin-top:20px }
+  .ccMast nav[data-show=true] { max-height:calc(100dvh - var(--head)); overflow-y:auto }
+}
+@media(prefers-reduced-motion:reduce) {
+  html:has(.craft) { scroll-behavior:auto }
+  .craft *, .osProduct * { transition:none; animation:none }
+}
+
+/* Category navigation shares the same baseline as the fine filters. */
+.ccKinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-bottom: 14px;
+  color: var(--secondary);
+}
+.ccKinds button {
+  min-height: 44px;
+  min-width: 44px;
+  border-bottom: 2px solid transparent;
+}
+.ccKinds button[aria-pressed="true"] {
+  color: var(--leaf);
+  border-bottom-color: currentColor;
+  font-weight: 600;
+}
+.ccCompareLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--leaf);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.ccCompare th button {
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 400;
+}
+.ccChoice span { min-width: 0; overflow-wrap: anywhere }
