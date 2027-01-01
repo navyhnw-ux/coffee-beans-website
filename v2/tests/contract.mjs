@@ -367,3 +367,22 @@ test("503 never supplies fake inventory and upstream requests are anonymous", as
     skuState: {},
   });
 });
+
+test("legacy CMS contact uses approved hosts and omits private contact fields", async (t) => {
+  const email = "hello@example.com";
+  const wechatUrl = "https://mp.weixin.qq.com/s/coffee";
+  t.mock.method(globalThis, "fetch", async () => Response.json({
+    content: {
+      contact: { email, wechatUrl, xiaohongshuUrl: "https://xiaohongshu.com.example.org", internal: "private" },
+      nav: { "coffee.html": "本季豆单" },
+    },
+  }));
+  const res = {
+    setHeader() {},
+    status(code) { assert.equal(code, 200); return this; },
+    json(data) { return data; },
+  };
+  assert.deepEqual(await legacy({ method: "GET" }, res), {
+    content: { contact: { email, wechatUrl }, nav: { "coffee.html": "本季豆单" } },
+  });
+});
