@@ -3,12 +3,12 @@ import { type NextRequest } from "next/server";
 import { z } from "zod";
 import { cmsDb } from "@/lib/cms/db";
 import {
-  cookieName, createSessionToken, isCmsMutation, json, sessionLifetime, setCmsCookie, tokenHash,
+  cookieName, createSessionToken, isCmsRole, isCmsMutation, json, sessionLifetime, setCmsCookie, tokenHash,
 } from "@/lib/cms/auth";
 
 const credentialsSchema = z.strictObject({
-  email: z.email().max(254).transform(email => email.trim().toLowerCase()),
-  password: z.string().max(72).refine(value => Buffer.byteLength(value, "utf8") <= 72),
+  email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
+  password: z.string().min(1).max(72).refine(value => Buffer.byteLength(value, "utf8") <= 72),
 });
 const dummyHash = "$2a$12$I.ZbZ2DMtFqRPqmv2TQKCeHHpmdhBhTm4mv8st.qp.P3DtFyEDqjK";
 
@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
   if (!credentials.success) return json({ error: "邮箱或密码无效" }, 400);
   const { email, password } = credentials.data;
   const editor = await db.cmsEditor.findUnique({ where: { email } });
-  if (!editor || editor.disabledAt) {
+  if (!editor || editor.disabledAt || !isCmsRole(editor.role)) {
     await bcrypt.compare(password, dummyHash);
     return json({ error: "邮箱或密码无效" }, 401);
   }

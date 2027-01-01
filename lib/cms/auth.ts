@@ -13,6 +13,10 @@ export function createSessionToken() {
   return randomBytes(32).toString("base64url");
 }
 
+export function isCmsRole(role: string) {
+  return role === "editor" || role === "publisher";
+}
+
 export async function getCmsEditor() {
   const db = cmsDb();
   const token = (await cookies()).get(cookieName)?.value;
@@ -23,7 +27,7 @@ export async function getCmsEditor() {
     include: { editor: { select: { id: true, email: true, role: true, disabledAt: true } } },
   });
   if (!session || session.expiresAt <= new Date() || session.editor.disabledAt) return null;
-  if (session.editor.role !== "editor" && session.editor.role !== "publisher") return null;
+  if (!isCmsRole(session.editor.role)) return null;
   return session.editor;
 }
 

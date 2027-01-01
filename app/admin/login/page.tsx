@@ -1,12 +1,15 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+
+import { adminDestination } from "@/lib/admin-destination";
 
 function AdminLoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const from = searchParams.get("from") || "/admin";
+  const from = adminDestination(searchParams.get("from"));
+  const pending = useRef(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -14,24 +17,26 @@ function AdminLoginForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (pending.current) return;
+    pending.current = true;
     setError("");
     setLoading(true);
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        headers: { "Content-Type": "application/json", "X-Admin-Session": "cookie" },
+        body: JSON.stringify({ email: email.trim(), password }),
       });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "登录失败");
         return;
       }
-      router.push(from);
-      router.refresh();
+      router.replace(from);
     } catch {
       setError("网络错误");
     } finally {
+      pending.current = false;
       setLoading(false);
     }
   }
@@ -51,6 +56,7 @@ function AdminLoginForm() {
             <label className="block text-sm font-medium text-roast/80">邮箱</label>
             <input
               type="email"
+              autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="mt-1 w-full rounded-lg border border-sand/60 px-3 py-2 text-espresso focus:border-bark focus:outline-none focus:ring-1 focus:ring-bark"
@@ -61,6 +67,7 @@ function AdminLoginForm() {
             <label className="block text-sm font-medium text-roast/80">密码</label>
             <input
               type="password"
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="mt-1 w-full rounded-lg border border-sand/60 px-3 py-2 text-espresso focus:border-bark focus:outline-none focus:ring-1 focus:ring-bark"
