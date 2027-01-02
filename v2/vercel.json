@@ -66,6 +66,21 @@
   "buildCommand": "npm run build",
   "redirects": [
     {
+      "source": "/cms/",
+      "destination": "https://tbcoffee-website-v1-rc.vercel.app/cms",
+      "permanent": false
+    },
+    {
+      "source": "/admin/",
+      "destination": "https://tbcoffee-website-v1-rc.vercel.app/admin",
+      "permanent": false
+    },
+    {
+      "source": "/admin/login/",
+      "destination": "https://tbcoffee-website-v1-rc.vercel.app/admin/login",
+      "permanent": false
+    },
+    {
       "source": "/cms/:path*",
       "destination": "https://tbcoffee-website-v1-rc.vercel.app/cms/:path*",
       "permanent": false
