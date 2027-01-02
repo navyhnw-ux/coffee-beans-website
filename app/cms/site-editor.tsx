@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { beanIds, navLabels, type SiteContent } from "@/lib/cms/content";
 import { DraftPreview } from "./draft-preview";
 import beanImages from "../../brand-preview/bean-image-map.json";
@@ -20,10 +20,13 @@ type Dashboard = {
   audit: Audit[];
 };
 
+class SessionExpired extends Error {}
+
 async function request<T>(url: string, options?: RequestInit) {
   const response = await fetch(url, { cache: "no-store", ...options });
   const payload = await response.json().catch(() => ({}));
   if (response.status === 401 && !options) return null;
+  if (response.status === 401 && url === "/api/cms") throw new SessionExpired("会话已失效，请重新登录。");
   if (!response.ok) {
     const fields = payload.fields?.length ? "（" + payload.fields.join("、") + "）" : "";
     throw new Error((payload.error ?? "请求失败，请重试") + fields);
@@ -185,14 +188,28 @@ export function SiteEditor() {
   const [dirty, setDirty] = useState(false);
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
-  const load = async () => setDashboard(await request<Dashboard>("/api/cms"));
+  const pending = useRef(false);
+  const initialRead = useRef<Promise<Dashboard | null> | null>(null);
+  const load = async () => {
+    const current = await request<Dashboard>("/api/cms");
+    if (!current) throw new SessionExpired("登录状态无效，请检查浏览器是否允许 Cookie 后重试。");
+    setDashboard(current);
+  };
 
   useEffect(() => {
-    load().catch(error => { setFailed(true); setMessage(statusMessage(error)); })
-      .finally(() => setLoading(false));
+    let active = true;
+    initialRead.current ??= request<Dashboard>("/api/cms");
+    initialRead.current.then(data => { if (active) setDashboard(data); })
+      .catch(error => { if (active) { setFailed(true); setMessage(statusMessage(error)); } })
+      .finally(() => {
+        if (active) { initialRead.current = null; setLoading(false); }
+      });
+    return () => { active = false; };
   }, []);
 
   async function run(action: () => Promise<unknown>, success?: string) {
+    if (pending.current) return;
+    pending.current = true;
     setMessage("");
     setFailed(false);
     setBusy(true);
@@ -200,9 +217,14 @@ export function SiteEditor() {
       await action();
       setMessage(success ?? "");
     } catch (error) {
+      if (error instanceof SessionExpired) {
+        setDashboard(null);
+        setDirty(false);
+      }
       setFailed(true);
       setMessage(statusMessage(error));
     } finally {
+      pending.current = false;
       setBusy(false);
     }
   }
