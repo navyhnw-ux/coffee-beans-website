@@ -1,3 +1,4 @@
+import { publicFields } from "../../app/projection.mjs";
 // Compatibility for the V1 public envelope. Never forward client credentials,
 // arbitrary paths or redirects to the CMS. Only published content crosses origins.
 export default async function handler(req, res) {
@@ -27,6 +28,11 @@ export default async function handler(req, res) {
               .filter((k) => Object.hasOwn(content, k))
               .map((k) => [k, content[k]]),
           );
+    // Keep legacy navigation and asset paths, but use the same contact rules as V2.
+    if (visible && Object.hasOwn(visible, "contact")) {
+      const safe = publicFields({ content: { contact: visible.contact } }, []);
+      visible.contact = safe.site?.contact ?? {};
+    }
     return res.status(200).json({ content: visible });
   } catch {
     return res.status(503).json({ error: "Published content unavailable" });

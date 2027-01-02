@@ -3,7 +3,7 @@ import { getSession } from "@/lib/auth";
 
 export async function GET() {
   const session = await getSession();
-  if (!session)
-    return NextResponse.json({ admin: null }, { status: 200 });
-  return NextResponse.json({ admin: { email: session.email } });
+  return NextResponse.json({ admin: session ? { email: session.email } : null }, {
+    headers: { "Cache-Control": "private, no-store" },
+  });
 }

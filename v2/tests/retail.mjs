@@ -62,3 +62,14 @@ test("stock-only requests distinguish omitted SKUs, stale prices and sellouts",a
     assert.equal(result.catalogStatus,"unavailable");
   }
 });
+
+test("invalid price or changed purchase minimum cannot imply a partial delisting", async t => {
+  let value;
+  t.mock.method(globalThis,"fetch",async()=>Response.json(value));
+  for (const change of [{priceText:"¥0.00"},{minOrderQty:2},{minOrderQty:null}]) {
+    value = product([{...rows[0],...change}]);
+    const result = await request({id,view:"stock"});
+    assert.deepEqual(result.skuState,{});
+    assert.equal(result.catalogStatus,"unavailable");
+  }
+});

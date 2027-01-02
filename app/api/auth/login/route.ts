@@ -38,7 +38,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
 
     // Validate input with Zod
     const parseResult = loginSchema.safeParse(body);
@@ -68,9 +68,12 @@ export async function POST(request: Request) {
 
     const token = await createSession(admin.email);
     await setSessionCookie(token);
-    return NextResponse.json({ ok: true, token });
-  } catch (e) {
-    console.error(e);
+    // The browser uses its HttpOnly cookie. Preserve the legacy miniapp bearer contract.
+    const cookieOnly = request.headers.get("x-admin-session") === "cookie";
+    return NextResponse.json(cookieOnly ? { ok: true } : { ok: true, token }, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  } catch {
     return NextResponse.json({ error: "登录失败" }, { status: 500 });
   }
 }
